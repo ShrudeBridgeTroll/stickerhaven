@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<meta name="robots"
+      content="noindex, nofollow">
+
+<meta name="referrer"
+      content="no-referrer">
+
+<title>Your Order | StickerHaven</title>
+
+<style>
+
+:root {
+    --cream: #f3eee7;
+    --paper: #fffdfa;
+    --sage: #e7ebdd;
+    --clay: #95523c;
+    --ink: #49372d;
+    --border: #e6d9ce;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px 16px;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: Arial, sans-serif;
+}
+
+.receipt {
+    max-width: 680px;
+    margin: 25px auto;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px #49372d12;
+}
+
+header {
+    padding: 35px 20px;
+    text-align: center;
+    background: var(--sage);
+}
+
+header h1 {
+    margin: 0;
+    font-family: Georgia, serif;
+    color: var(--clay);
+    font-size: 36px;
+}
+
+header p {
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+main {
+    padding: 30px;
+}
+
+h2 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    margin-top: 10px;
+}
+
+.kicker {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--clay);
+    font-weight: bold;
+}
+
+p {
+    line-height: 1.7;
+}
+
+.status-box {
+    background: var(--sage);
+    padding: 20px;
+    border-radius: 10px;
+    margin: 24px 0;
+}
+
+.reference {
+    padding: 18px;
+    background: #f5f0e9;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 17px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.item small {
+    display: block;
+    margin-top: 6px;
+    opacity: .8;
+}
+
+.amount {
+    white-space: nowrap;
+    font-weight: bold;
+}
+
+.totals {
+    margin-top: 25px;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    gap: 12px;
+}
+
+.grand-total {
+    border-top: 2px solid var(--clay);
+    margin-top: 10px;
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--clay);
+}
+
+.signature {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    color: var(--clay);
+}
+
+.button {
+    display: inline-block;
+    padding: 14px 25px;
+    background: var(--clay);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    border: 0;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.actions {
+    text-align: center;
+    margin: 25px 0;
+}
+
+footer {
+    padding: 25px;
+    background: var(--clay);
+    color: white;
+    text-align: center;
+}
+
+a {
+    color: var(--clay);
+}
+
+footer a {
+    color: white;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 480px) {
+
+    main {
+        padding: 22px;
+    }
+
+    header h1 {
+        font-size: 30px;
+    }
+
+    .item {
+        font-size: 14px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="receipt">
+
+<header>
+
+    <h1>✿ StickerHaven.</h1>
+
+    <p>Little stickers. Big personality.</p>
+
+</header>
+
+<main>
+
+    <div class="kicker" id="kicker">
+        VERIFYING YOUR ORDER
+    </div>
+
+    <h2 id="heading">
+        One little moment… ♡
+    </h2>
+
+    <p id="message" role="status" aria-live="polite">
+        We're securely confirming your payment.
+        Please do not submit another payment.
+    </p>
+
+    <div class="status-box" id="status-box">
+        Waiting for payment verification.
+    </div>
+
+    <section id="details" hidden>
+
+        <div class="reference">
+
+            <strong>Order number</strong>
+
+            <p id="reference"></p>
+
+            <strong>Fulfillment</strong>
+
+            <p id="fulfillment"></p>
+
+        </div>
+
+        <h2>Your little creations</h2>
+
+        <div id="items"></div>
+
+        <div class="totals">
+
+            <div class="total-row">
+                <span>Merchandise</span>
+                <span id="subtotal"></span>
+            </div>
+
+            <div class="total-row">
+                <span>Shipping</span>
+                <span id="shipping"></span>
+            </div>
+
+            <div class="total-row">
+                <span>Sales tax</span>
+                <span id="tax"></span>
+            </div>
+
+            <div class="total-row grand-total">
+                <span>Total paid</span>
+                <span id="total"></span>
+            </div>
+
+        </div>
+
+        <div class="status-box">
+
+            <strong>What's next?</strong>
+
+            <p id="next-step"></p>
+
+        </div>
+
+        <p>
+            Thank you for supporting my little shop.
+            Every sticker is made with care,
+            creativity, and a little bit of love.
+        </p>
+
+        <p>With love and gratitude,</p>
+
+        <div class="signature">
+            Lindsey ♡
+        </div>
+
+    </section>
+
+    <p>
+        Need help?
+        Contact
+        <a href="mailto:support@sticker-haven.com">
+            support@sticker-haven.com
+        </a>.
+    </p>
+
+    <div class="actions">
+
+        <button class="button"
+                id="retry"
+                type="button"
+                hidden>
+            Check Payment Again
+        </button>
+
+        <a class="button"
+           href="/shop.html">
+            Continue Shopping
+        </a>
+
+    </div>
+
+</main>
+
+<footer>
+
+    <strong>StickerHaven</strong>
+
+    <p>
+        <a href="/">
+            sticker-haven.com
+        </a>
+    </p>
+
+    <small>Made with heart. ♡</small>
+
+</footer>
+
+</div>
+
+<script>
+
+'use strict';
+
+const $ = id => document.getElementById(id);
+
+const params = new URLSearchParams(
+    window.location.search
+);
+
+const reference = params.get('ref') || '';
+
+const token = params.get('token') || '';
+
+let attempts = 0;
+
+let running = false;
+
+let timer = null;
+
+const maxAttempts = 20;
+
+const money = cents =>
+
+    new Intl.NumberFormat('en-US', {
+
+        style: 'currency',
+
+        currency: 'USD'
+
+    }).format(cents / 100);
+
+function showPaid(order) {
+
+    $('kicker').textContent = 'ORDER CONFIRMED';
+
+    $('heading').textContent =
+        'Thank you for your order! ♡';
+
+    $('message').textContent =
+        'Your payment has been verified. '
+        + 'Your order is officially in the works!';
+
+    $('status-box').textContent =
+        'Payment successfully confirmed.';
+
+    $('reference').textContent =
+        order.reference;
+
+    $('fulfillment').textContent =
+        order.fulfillment === 'pickup'
+        ? 'Local pickup'
+        : 'Shipping';
+
+    $('items').replaceChildren();
+
+    for (const item of order.items || []) {
+
+        const row = document.createElement('div');
+
+        row.className = 'item';
+
+        const description =
+            document.createElement('div');
+
+        const name =
+            document.createElement('strong');
+
+        name.textContent = item.title;
+
+        const quantity =
+            document.createElement('small');
+
+        quantity.textContent =
+            'Quantity: ' + item.qty
+            + ' · ' + money(item.priceCents)
+            + ' each';
+
+        description.append(name, quantity);
+
+        const amount =
+            document.createElement('div');
+
+        amount.className = 'amount';
+
+        amount.textContent =
+            money(item.priceCents * item.qty);
+
+        row.append(description, amount);
+
+        $('items').append(row);
+    }
+
+    $('subtotal').textContent =
+        money(order.subtotalCents);
+
+    $('shipping').textContent =
+        money(order.shippingCents);
+
+    $('tax').textContent =
+        money(order.taxCents);
+
+    $('total').textContent =
+        money(order.totalCents);
+
+    $('next-step').textContent =
+        order.fulfillment === 'pickup'
+
+        ? 'We will contact you when your order '
+          + 'is ready for pickup.'
+
+        : 'We will prepare your stickers '
+          + 'and contact you about shipping.';
+
+    $('details').hidden = false;
+
+    $('retry').hidden = true;
+}
+
+function showPending() {
+
+    $('heading').textContent =
+        'Your payment is being checked.';
+
+    $('message').textContent =
+        'We have not received final payment '
+        + 'verification yet. This does not '
+        + 'necessarily mean your payment failed.';
+
+    $('status-box').textContent =
+        'Please do not pay again. '
+        + 'Check your payment status below.';
+
+    $('retry').hidden = false;
+}
+
+async function checkOrder() {
+
+    if (running) return;
+
+    if (
+        !/^SH-[A-F0-9]{14}$/.test(reference) ||
+        !/^[a-f0-9]{48}$/.test(token)
+    ) {
+
+        $('heading').textContent =
+            'Order confirmation unavailable';
+
+        $('message').textContent =
+            'This confirmation link is incomplete.';
+
+        $('status-box').textContent =
+            'Please contact StickerHaven for help.';
+
+        return;
+    }
+
+    running = true;
+
+    attempts++;
+
+    try {
+
+        const url =
+            '/api/live-order-status.php'
+            + '?ref=' + encodeURIComponent(reference)
+            + '&token=' + encodeURIComponent(token);
+
+        const response = await fetch(url, {
+
+            cache: 'no-store',
+
+            credentials: 'omit',
+
+            referrerPolicy: 'no-referrer'
+
+        });
+
+        const order = await response.json();
+
+        if (response.status === 404 ||
+            response.status === 400) {
+
+            $('heading').textContent =
+                'Order confirmation unavailable';
+
+            $('message').textContent =
+                'We could not locate this order.';
+
+            $('status-box').textContent =
+                'Please contact StickerHaven '
+                + 'before submitting another payment.';
+
+            return;
+        }
+
+        if (
+            response.ok &&
+            order.ok &&
+            order.environment === 'production' &&
+            order.reference === reference &&
+            order.paid === true
+        ) {
+
+            showPaid(order);
+
+            return;
+        }
+
+    } catch (error) {
+
+        console.warn(
+            'Payment verification temporarily unavailable.'
+        );
+
+    } finally {
+
+        running = false;
+    }
+
+    if (attempts < maxAttempts) {
+
+        timer = setTimeout(checkOrder, 3000);
+
+    } else {
+
+        showPending();
+    }
+}
+
+$('retry').addEventListener('click', () => {
+
+    clearTimeout(timer);
+
+    attempts = 0;
+
+    $('retry').hidden = true;
+
+    checkOrder();
+});
+
+checkOrder();
+
+</script>
+
+</body>
+
+</html>

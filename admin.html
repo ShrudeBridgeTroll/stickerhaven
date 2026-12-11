@@ -1,0 +1,1904 @@
+<!doctype html>
+<!--
+    STICKERHAVEN STUDIO | admin.html
+    Complete replacement for public_html/admin.html
+
+    SOURCE MAP
+    01. Head: metadata, external CSS and Studio-specific styles
+    02. Body: header, login form and authenticated dashboard
+    03. Dashboard: overview, faith, products, Sandbox orders, tax,
+        business tools, custom requests, shows and settings
+    04. Script 1: session, custom requests, events and account settings
+    05. Script 2: panel navigation, faith, Sandbox orders, reporting and theme
+
+    MAINTENANCE NOTES
+    - Live orders and shipping settings open their existing standalone pages.
+    - Sandbox sales are not actual revenue or tax liabilities.
+    - Never put API keys, SMTP passwords or other secrets in this HTML file.
+    - The PHP endpoints, not the visibility of HTML panels, enforce access.
+    - Preserve element IDs and data-page/data-panel pairs when editing.
+    - This is the ENTIRE file, not an append-only upgrade snippet.
+-->
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <meta name="robots" content="noindex,nofollow">
+        <title>StickerHaven | Lindsey’s Studio</title>
+        <link rel="icon" href="assets/flower.svg" type="image/svg+xml">
+        <link rel="stylesheet" href="styles.css">
+        <link rel="stylesheet" href="admin.css">
+        <style>
+/* Studio theme tokens, layout, responsive styles and order cards. */
+:root {
+    --st-bg: #f8f3f1;
+    --st-card: #fffdfa;
+    --st-ink: #473a49;
+    --st-muted: #736575;
+    --st-line: #e6dbe1;
+    --st-accent: #76547c;
+    --st-side: #342a3c;
+    --st-grace: #f0e2f0;
+}
+
+body {
+    background: var(--st-bg);
+}
+
+.studio-shell {
+    display: grid;
+    grid-template-columns: 225px minmax(0,1fr);
+    gap: 28px;
+    color: var(--st-ink);
+    font-family: system-ui,sans-serif;
+    align-items: start;
+}
+
+.studio-side {
+    position: sticky;
+    top: 18px;
+    background: var(--st-side);
+    color: #f9eff9;
+    border-radius: 20px;
+    padding: 24px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 600px;
+}
+
+.studio-brand {
+    font: 700 24px Georgia,serif;
+    padding: 5px 8px 18px;
+}
+
+.studio-brand span {
+    display: block;
+    font: 600 9px system-ui;
+    letter-spacing: .18em;
+    margin-top: 8px;
+    color: #e1c3df;
+}
+
+.studio-side nav {
+    display: grid;
+    gap: 4px;
+}
+
+.studio-side button,.studio-side a {
+    display: block;
+    text-align: left;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    padding: 11px 12px;
+    border-radius: 9px;
+    font: 500 13px system-ui;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.studio-side button span {
+    display: inline-block;
+    width: 25px;
+    font-size: 17px;
+}
+
+.studio-side button[aria-current=page],.studio-side button:hover,.studio-side a:hover {
+    background: #67506e;
+    color: white;
+}
+
+.studio-side p {
+    margin: auto 9px 0;
+    color: #d9c0da;
+    font: italic 13px/1.6 Georgia,serif;
+}
+
+.studio-content {
+    min-width: 0;
+    padding: 8px 0;
+}
+
+.studio-content [hidden] {
+    display: none !important;
+}
+
+.studio-content h1 {
+    font: 500 clamp(34px,5vw,52px)/1.1 Georgia,serif;
+    letter-spacing: -.04em;
+    margin: 8px 0;
+    color: var(--st-ink);
+}
+
+.studio-content h1 span {
+    color: #ae7895;
+}
+
+.studio-content h2 {
+    font: 600 24px/1.25 Georgia,serif;
+    color: var(--st-ink);
+    margin: 0 0 12px;
+}
+
+.studio-content p {
+    line-height: 1.65;
+    color: var(--st-muted);
+}
+
+.kicker {
+    font: 700 10px system-ui;
+    letter-spacing: .18em;
+    color: var(--st-accent);
+    text-transform: uppercase;
+}
+
+.studio-sub {
+    margin-bottom: 24px;
+}
+
+.grace {
+    background: linear-gradient(125deg,var(--st-grace),var(--st-card));
+    border: 1px solid var(--st-line);
+    border-radius: 20px;
+    padding: clamp(20px,4vw,36px);
+    margin: 22px 0;
+    box-shadow: 0 12px 40px #59405a0b;
+}
+
+.grace h2 {
+    margin-top: 12px;
+    font-size: 30px;
+}
+
+.grace-sign {
+    border-top: 1px solid var(--st-line);
+    padding-top: 14px;
+    font: italic 17px Georgia,serif;
+}
+
+.verse-frame iframe {
+    width: 100%;
+    height: 180px;
+    border: 0;
+    border-radius: 8px;
+    background: white;
+}
+
+.studio-content a {
+    color: var(--st-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.studio-metrics,.studio-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 14px;
+    margin: 20px 0 28px;
+}
+
+.studio-metrics article,.studio-card,.studio-tile {
+    background: var(--st-card);
+    border: 1px solid var(--st-line);
+    border-radius: 14px;
+    padding: 22px;
+    color: var(--st-ink);
+    text-align: left;
+}
+
+.studio-metrics strong {
+    display: block;
+    font: 500 32px Georgia,serif;
+    margin-top: 8px;
+}
+
+.studio-metrics small,.studio-tile small {
+    color: var(--st-muted);
+}
+
+.studio-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+}
+
+.studio-tile {
+    cursor: pointer;
+    font: inherit;
+}
+
+.studio-tile:hover {
+    border-color: var(--st-accent);
+    transform: translateY(-2px);
+}
+
+.studio-tile span {
+    display: block;
+    color: var(--st-accent);
+    font-size: 27px;
+}
+
+.studio-tile strong {
+    display: block;
+    font: 600 21px Georgia,serif;
+    margin: 8px 0;
+}
+
+.studio-card {
+    margin: 16px 0;
+}
+
+.studio-action {
+    display: inline-block;
+    background: var(--st-accent);
+    color: white !important;
+    border: 0;
+    border-radius: 8px;
+    padding: 11px 16px;
+    font: 600 13px system-ui;
+    cursor: pointer;
+    text-decoration: none !important;
+}
+
+.studio-card textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 130px;
+    margin: 8px 0 14px;
+    padding: 12px;
+    border: 1px solid var(--st-line);
+    border-radius: 8px;
+    color: var(--st-ink);
+    background: var(--st-bg);
+    font: inherit;
+}
+
+.studio-record {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--st-line);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.studio-record button {
+    margin-left: 12px;
+}
+
+.love-note {
+    background: var(--st-grace);
+}
+
+.tax-scroll {
+    overflow: auto;
+}
+
+.studio-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--st-card);
+    font-size: 13px;
+}
+
+.studio-table td,.studio-table th {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid var(--st-line);
+}
+
+.studio-table th {
+    color: var(--st-muted);
+}
+
+.studio-dark {
+    --st-bg: #251f2b;
+    --st-card: #382e40;
+    --st-ink: #f3e8f3;
+    --st-muted: #d3bfd4;
+    --st-line: #59465f;
+    --st-accent: #c79acf;
+    --st-grace: #493650;
+    --st-side: #30253a;
+}
+
+.studio-dark .studio-action {
+    background: #795680;
+}
+
+.studio-dark .admin-header,.studio-dark .login-card,.studio-dark .order-card,.studio-dark .stat-grid>div,.studio-dark .event-panel,.studio-dark .settings-panel {
+    background: var(--st-card);
+    color: var(--st-ink);
+    border-color: var(--st-line);
+}
+
+.studio-dark .admin-intro h1 {
+    color: var(--st-ink);
+}
+
+.studio-content button:focus-visible,.studio-side button:focus-visible,.studio-content a:focus-visible {
+    outline: 3px solid #b47ab0;
+    outline-offset: 3px;
+}
+
+@media (max-width:850px) {
+    .studio-shell {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+    .studio-side {
+        position: static;
+        min-height: 0;
+    }
+    .studio-side nav {
+        grid-template-columns: repeat(2,1fr);
+    }
+    .studio-side p {
+        margin-top: 8px;
+    }
+    .studio-metrics {
+        gap: 8px;
+    }
+    .studio-metrics article,.studio-card,.studio-tile {
+        padding: 15px;
+    }
+}
+
+@media (max-width:420px) {
+    .studio-grid {
+        grid-template-columns: 1fr;
+    }
+    .studio-metrics strong {
+        font-size: 22px;
+    }
+}
+
+/* ==========================================
+   STUDIO ORDER MANAGER
+   ========================================== */
+
+.paid-toolbar {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.paid-toolbar input,
+.paid-toolbar select,
+.paid-field input,
+.paid-field select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid var(--st-line);
+    border-radius: 9px;
+    background: var(--st-card);
+    color: var(--st-ink);
+    font: inherit;
+    min-height: 44px;
+}
+
+.paid-order-card {
+    padding: 26px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 24px #59405a0b;
+}
+
+.paid-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.paid-heading small {
+    color: #47866a;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.paid-badge {
+    padding: 8px 14px;
+    background: var(--st-grace);
+    color: var(--st-ink);
+    border: 1px solid var(--st-line);
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.paid-order-card h3 {
+    color: var(--st-ink);
+    font-family: Georgia, serif;
+    font-size: 21px;
+    margin: 24px 0 12px;
+}
+
+.paid-address {
+    background: var(--st-bg);
+    border: 1px solid var(--st-line);
+    padding: 18px;
+    border-radius: 12px;
+    line-height: 1.8;
+    color: var(--st-ink);
+}
+
+.paid-product {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--st-line);
+}
+
+.paid-product img {
+    width: 84px;
+    height: 84px;
+    object-fit: contain;
+    background: #fff;
+    border: 1px solid var(--st-line);
+    border-radius: 10px;
+    padding: 5px;
+}
+
+.paid-product strong {
+    display: block;
+    color: var(--st-ink);
+    font-size: 15px;
+}
+
+.paid-product small {
+    display: block;
+    color: var(--st-muted);
+    margin-top: 5px;
+}
+
+.paid-product p {
+    margin: 5px 0 0;
+}
+
+.paid-totals {
+    margin: 22px 0;
+}
+
+.paid-totals td {
+    text-align: right;
+}
+
+.paid-totals tr:last-child {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.paid-controls {
+    background: var(--st-bg);
+    border: 1px solid var(--st-line);
+    border-radius: 14px;
+    padding: 20px;
+    margin-top: 24px;
+}
+
+.paid-controls h3 {
+    margin-top: 0;
+}
+
+.paid-field {
+    display: grid;
+    gap: 7px;
+    margin-bottom: 16px;
+}
+
+.paid-field span {
+    color: var(--st-muted);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.paid-controls .studio-action {
+    width: 100%;
+    min-height: 44px;
+}
+
+.paid-controls button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.paid-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.paid-actions button {
+    background: transparent;
+    border: 1px solid var(--st-accent);
+    color: var(--st-ink) !important;
+}
+
+.paid-actions button:hover {
+    background: var(--st-grace);
+}
+
+.paid-history {
+    border-top: 1px solid var(--st-line);
+    padding-top: 18px;
+    margin-top: 20px;
+}
+
+.paid-history summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--st-ink);
+}
+
+@media (max-width: 650px) {
+    .paid-toolbar {
+        grid-template-columns: 1fr;
+    }
+    .paid-order-card {
+        padding: 16px;
+    }
+    .paid-controls {
+        padding: 15px;
+    }
+    .paid-product img {
+        width: 60px;
+        height: 60px;
+    }
+    .paid-actions button {
+        width: 100%;
+    }
+}
+
+#dashboard.hidden {
+    display: none !important;
+}
+
+/* Studio links use the existing dashboard tile style. */
+
+.studio-content a.studio-tile {
+    display: block;
+    text-decoration: none;
+    color: var(--st-ink);
+    box-sizing: border-box;
+}
+
+.studio-content a.studio-tile:hover {
+    border-color: var(--st-accent);
+    transform: translateY(-2px);
+}
+</style>
+    </head>
+    <body>
+        <header class="admin-header">
+            <div class="shell">
+                <a class="brand" href="index.html"><span class="brand-mark">✿</span><span class="brand-copy"><strong>StickerHaven<span class="brand-dot">.</span></strong><small>Lindsey’s studio</small></span></a>
+                <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+                    <a class="text-link" href="manage-products.html">Manage products ↗</a>
+                    <a class="text-link" href="shop.html">View shop ↗</a>
+                    <a class="text-link" href="index.html">← Home</a>
+                </div>
+            </div>
+        </header>
+        <main class="shell admin-main">
+            <div class="admin-intro">
+                <p class="eyebrow">MADE WITH HEART, MANAGED WITH CARE</p>
+                <h1>Your StickerHaven <em>studio.</em></h1>
+                <p>One place for your products, customer orders, and upcoming craft shows.</p>
+            </div>
+            <!-- LOGIN — dashboard remains hidden until the session API accepts authentication. -->
+            <section class="login-card" id="login-panel">
+                <h2>Welcome back, Lindsey ♡</h2>
+                <p>Sign in once to manage stickers, orders, and craft shows. This dashboard is for the shop owner only.</p>
+                <form id="login-form">
+                    <label>Email<input name="email" type="email" placeholder="Admin login email" required autocomplete="username"></label>
+                    <label>Password<input name="password" type="password" placeholder="Password" required autocomplete="current-password"></label>
+                    <button type="submit" class="button button-primary button-wide">Enter my Studio ↗</button>
+                    <p class="admin-error" id="login-error" role="alert"></p>
+                </form>
+            </section>
+            <!-- AUTHENTICATED DASHBOARD — all business panels live inside this container. -->
+            <section class="dashboard hidden" id="dashboard">
+                <div class="studio-shell">
+                    <aside class="studio-side">
+                        <div class="studio-brand">StickerHaven
+                            <span>STUDIO · MADE FOR YOU</span>
+                        </div>
+                        <!-- NAVIGATION — internal panels use data-page; live tools use normal links. -->
+                        <nav aria-label="Studio navigation">
+                            <button type="button" data-page="home"><span>✿</span>Overview</button>
+                            <a href="/live-orders.html">▣ &nbsp; Live Orders</a>
+                            <button type="button" data-page="products"><span>◇</span>Products</button>
+                            <a href="/shipping-manager.html">▰ &nbsp; Shipping Manager</a>
+                            <button type="button" data-page="orders"><span>▤</span>Custom requests</button>
+                            <button type="button" data-page="tax"><span>◎</span>Tax Manager</button>
+                            <button type="button" data-page="shows"><span>▦</span>Shows &amp; markets</button>
+                            <button type="button" data-page="faith"><span>♡</span>Faith Corner</button>
+                            <button type="button" data-page="tools"><span>✧</span>Business tools</button>
+                            <button type="button" data-page="paid-orders"><span>⚗</span>Sandbox Orders</button>
+                            <button type="button" data-page="settings"><span>⚙</span>Settings</button>
+                        </nav>
+                        <a href="shop.html" target="_blank" rel="noopener">View storefront ↗</a>
+                        <button id="studio-theme" type="button">◐ &nbsp; Change theme</button>
+                        <button id="studio-logout" type="button">Sign out</button>
+                        <p>Built with love.<br>Made for Lindsey. ♡</p>
+                    </aside>
+                    <div class="studio-content">
+                        <!-- OVERVIEW — daily scripture, metrics and business shortcuts -->
+                        <section data-panel="home">
+                            <div class="kicker" id="studio-date">
+                            </div>
+                            <h1>Welcome, Lindsey. <span>♡</span></h1>
+                            <p class="studio-sub">A little creativity, a little courage, and a whole lot of grace.</p>
+                            <div class="grace">
+                                <div class="kicker">✧ &nbsp; A LITTLE GRACE FOR TODAY
+                                </div>
+                                <h2>Before the work, a moment of peace.</h2>
+                                <div class="verse-frame" id="verse-frame">
+                                </div>
+                                <a href="https://www.biblegateway.com/reading-plans/verse-of-the-day/today?version=NIV" target="_blank" rel="noopener noreferrer">Read today's NIV verse ↗</a>
+                                <p id="daily-reflection"></p>
+                                <p class="grace-sign">One day. One prayer. One little creation at a time.</p>
+                            </div>
+                            <div class="studio-metrics">
+                                <article>
+                                    <small>Custom requests</small>
+                                    <strong id="studio-requests">—</strong>
+                                </article>
+                                <article>
+                                    <small>New requests</small>
+                                    <strong id="studio-new">—</strong>
+                                </article>
+                                <article>
+                                    <small>Tax alerts (screening)</small>
+                                    <strong id="studio-alerts">—</strong>
+                                </article>
+                            </div>
+                            <h2>Your creative headquarters</h2>
+                            <div class="studio-grid">
+                                <a href="/live-orders.html" class="studio-tile"><span>▣</span><strong>Live Orders</strong><small>Manage verified customer payments and order fulfillment.</small></a>
+                                <button type="button" data-page="products" class="studio-tile"><span>✿</span><strong>Products</strong><small>Upload, edit and organize your stickers.</small></button>
+                                <a href="/shipping-manager.html" class="studio-tile"><span>▰</span><strong>Shipping Manager</strong><small>Manage envelopes, bubble mailers, USPS rates and local pickup.</small></a>
+                                <button type="button" data-page="tax" class="studio-tile"><span>◎</span><strong>Tax Manager</strong><small>Tax screening and Sandbox sales reports.</small></button>
+                                <button type="button" data-page="orders" class="studio-tile"><span>▤</span><strong>Custom Requests</strong><small>Review customer artwork and requests.</small></button>
+                                <button type="button" data-page="shows" class="studio-tile"><span>▦</span><strong>Shows &amp; Markets</strong><small>Plan your upcoming craft shows.</small></button>
+                                <button type="button" data-page="faith" class="studio-tile"><span>♡</span><strong>Faith Corner</strong><small>A quiet place for your heart.</small></button>
+                                <button type="button" data-page="tools" class="studio-tile"><span>✧</span><strong>Business Tools</strong><small>Manage and test your business systems.</small></button>
+                            </div>
+                        </section>
+                        <!-- FAITH CORNER — readings, favorites and private prayer journal -->
+                        <section data-panel="faith" hidden>
+                            <div class="kicker">A QUIET PLACE FOR YOUR HEART
+                            </div>
+                            <h1>Faith Corner</h1>
+                            <div class="grace">
+                                <h2>Today's reading & reflection</h2>
+                                <a id="faith-reading" target="_blank" rel="noopener noreferrer"></a>
+                                <p id="faith-reflection"></p>
+                                <button type="button" class="studio-action" id="favorite-add">♡ Save reading</button>
+                            </div>
+                            <article class="studio-card">
+                                <div class="kicker">PERSON OF THE BIBLE · THIS WEEK
+                                </div>
+                                <h2 id="person-title"></h2>
+                                <p id="person-text"></p>
+                                <a id="person-link" target="_blank" rel="noopener noreferrer">Read their story (NIV) ↗</a>
+                            </article>
+                            <article class="studio-card">
+                                <h2>Favorite readings</h2>
+                                <div id="favorite-list">
+                                </div>
+                            </article>
+                            <article class="studio-card">
+                                <h2>My prayer journal</h2>
+                                <p>Private to the signed-in Studio owner. Stored on the server, not shared with scripture providers. Hosting administrators may have access.</p>
+                                <form id="journal-form">
+                                    <label for="journal-text">What's on your heart?</label>
+                                    <textarea id="journal-text" maxlength="5000" required placeholder="Dear Lord…"></textarea>
+                                    <button class="studio-action" type="submit">Save prayer</button>
+                                </form>
+                                <p id="faith-status" role="status"></p>
+                                <div id="journal-list">
+                                </div>
+                            </article>
+                            <article class="studio-card love-note">
+                                <div class="kicker">FOR LINDSEY, ALWAYS
+                                </div>
+                                <h2>You are loved.</h2>
+                                <p>Some days, simply showing up is enough. Never forget that your worth is not measured by what you accomplish, that your life has purpose, and that God is near, even when He feels far away.</p>
+                                <p>This little corner of the world was built for you. Take it one day, one prayer, and one little creation at a time.</p>
+                                <em>With all my love, Jeff.</em>
+                            </article>
+                        </section>
+                        <!-- PRODUCT MANAGEMENT — link to the existing catalog manager -->
+                        <section data-panel="products" hidden>
+                            <h1>Product Manager</h1>
+                            <article class="studio-card">
+                                <h2>Make something wonderful</h2>
+                                <p>Upload photos, edit products, prices and categories, or bulk upload with your existing inventory manager.</p>
+                                <a class="studio-action" href="manage-products.html">Open product manager ↗</a>
+                            </article>
+                        </section>
+                        <!-- SANDBOX ORDERS — test transactions only, not real revenue -->
+                        <section data-panel="paid-orders" hidden>
+                            <div class="kicker">SQUARE · SANDBOX
+                            </div>
+                            <h1>Order Manager</h1>
+                            <p>Verified test purchases only. No real revenue, tax liability or inventory changes.</p>
+                            <button class="studio-action" id="paid-refresh" type="button">Refresh orders</button>
+                            <p id="paid-status" role="status"></p>
+                            <div id="paid-summary" class="studio-metrics">
+                            </div>
+                            <div id="paid-list">
+                            </div>
+                        </section>
+                        <!-- TAX MANAGER — preliminary nexus monitoring and Sandbox sales reports -->
+                        <section data-panel="tax" hidden>
+                            <div class="kicker">BUSINESS WITH CONFIDENCE
+                            </div>
+                            <h1>Tax Manager</h1>
+                            <p>Preliminary monitoring only. Sales history and state rules must be verified before relying on alerts. Square payments are not yet connected.</p>
+                            <button class="studio-action" id="tax-refresh" type="button">Refresh tax overview</button>
+                            <p id="tax-status" role="status"></p>
+                            <article class="studio-card">
+                                <div class="kicker">
+        FINANCIAL OVERVIEW · SANDBOX
+    
+                                </div>
+                                <h2>Sales & Revenue</h2>
+                                <p>
+        Every little creation counts. Keep track of
+        your sales, revenue and collected taxes
+        all in one place.
+    </p>
+                                <div id="sales-metrics"
+         class="studio-metrics">
+                                </div>
+                                <div class="paid-actions">
+                                    <button type="button"
+                class="studio-action"
+                id="sales-refresh">
+            Refresh sales
+        </button>
+                                    <button type="button"
+                class="studio-action"
+                id="sales-sync">
+            Sync verified sales
+        </button>
+                                    <button type="button"
+                class="studio-action"
+                id="sales-export">
+            Export CSV
+        </button>
+                                </div>
+                                <p id="sales-status" role="status"></p>
+                                <h2>Sales by state</h2>
+                                <div class="tax-scroll">
+                                    <table class="studio-table">
+                                        <thead>
+                                            <tr>
+                                                <th>State</th>
+                                                <th>Orders</th>
+                                                <th>Merchandise</th>
+                                                <th>Shipping</th>
+                                                <th>Tax collected</th>
+                                                <th>Total paid</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="sales-rows">
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <p>
+        <small>
+            Sandbox transactions only.
+            These amounts are not actual business
+            revenue or tax liabilities.
+        </small>
+    </p>
+                            </article>
+                            <h2>Economic Nexus Monitoring</h2>
+                            <div id="tax-summary" class="studio-metrics">
+                            </div>
+                            <div class="tax-scroll">
+                                <table class="studio-table">
+                                    <thead>
+                                        <tr>
+                                            <th>State</th>
+                                            <th>Collection</th>
+                                            <th>Screening progress</th>
+                                            <th>Alert</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tax-rows">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                        <!-- BUSINESS TOOLS — separate live and Sandbox checkout links -->
+                        <section data-panel="tools" hidden>
+                            <div class="kicker">STICKERHAVEN BUSINESS MANAGEMENT
+                            </div>
+                            <h1>Business Tools</h1>
+                            <p>Manage your StickerHaven business from one place.</p>
+                            <div class="studio-grid">
+                                <a href="/live-orders.html" class="studio-tile"><span>▣</span><strong>Live Square Orders</strong><small>Verified production payments.</small></a>
+                                <a href="/shipping-manager.html" class="studio-tile"><span>▰</span><strong>Shipping Settings</strong><small>Packaging, postage and delivery options.</small></a>
+                                <a href="/shop.html?live_test=1" class="studio-tile" target="_blank" rel="noopener noreferrer"><span>⚙</span><strong>Production Checkout Test</strong><small>Administrator testing. Uses real Square payments.</small></a>
+                                <a href="/shop.html?square_test=1" class="studio-tile" target="_blank" rel="noopener noreferrer"><span>⚗</span><strong>Sandbox Checkout</strong><small>Test checkout without real payments.</small></a>
+                                <button type="button" class="studio-tile" data-page="paid-orders"><span>▤</span><strong>Sandbox Order History</strong><small>Review previous test transactions.</small></button>
+                                <button type="button" class="studio-tile" data-page="tax"><span>◎</span><strong>Sales &amp; Tax Reports</strong><small>Tax screening and Sandbox sales reports.</small></button>
+                            </div>
+                        </section>
+                        <!-- CUSTOM REQUESTS — customer artwork and status management -->
+                        <section data-panel="orders" hidden>
+                            <div id="orders-section" class="admin-toolbar">
+                                <div>
+                                    <h2>Order inbox <span id="order-count">0</span></h2>
+                                    <p>New requests appear here as customers submit them.</p>
+                                </div>
+                                <div class="admin-toolbar-actions">
+                                    <button class="button button-outline" id="refresh-orders">↻ Refresh</button>
+                                    <a class="button button-outline" id="export-orders" href="api/admin.php?action=export">Export CSV ↓</a>
+                                    <button class="button button-outline" id="logout">Log out</button>
+                                </div>
+                            </div>
+                            <div class="stat-grid">
+                                <div>
+                                    <span>All requests</span>
+                                    <strong id="stat-all">0</strong>
+                                </div>
+                                <div>
+                                    <span>New</span>
+                                    <strong id="stat-new">0</strong>
+                                </div>
+                                <div>
+                                    <span>In progress</span>
+                                    <strong id="stat-progress">0</strong>
+                                </div>
+                                <div>
+                                    <span>Completed</span>
+                                    <strong id="stat-done">0</strong>
+                                </div>
+                            </div>
+                            <div class="order-list-head">
+                                <label for="status-filter">Filter status</label>
+                                <select id="status-filter"><option value="all">All requests</option><option value="new">New</option><option value="reviewing">Reviewing</option><option value="quoted">Quoted</option><option value="approved">Approved</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select>
+                                <input id="order-search" placeholder="Search name, email, or ID" aria-label="Search orders">
+                            </div>
+                            <div id="order-list" class="order-list">
+                            </div>
+                            <div id="admin-feedback" role="status" aria-live="polite">
+                            </div>
+                        </section>
+                        <!-- SHOWS AND MARKETS — public craft-show event management -->
+                        <section data-panel="shows" hidden>
+                            <section class="event-panel" id="shows-section">
+                                <div class="admin-toolbar">
+                                    <div>
+                                        <h2>Upcoming shows & markets</h2>
+                                        <p>Add the real events where Lindsey will be selling stickers. They appear on the home page.</p>
+                                    </div>
+                                </div>
+                                <div id="events-list" class="events-list">
+                                </div>
+                                <form id="event-form" class="event-form">
+                                    <h3>Add a craft-show date</h3>
+                                    <div class="event-fields">
+                                        <label>Show / market name<input name="title" maxlength="100" required placeholder="e.g. Downtown Holiday Market"></label>
+                                        <label>Date<input name="date" type="date" required></label>
+                                        <label>Start time<input name="startTime" type="time"></label>
+                                        <label>End time<input name="endTime" type="time"></label>
+                                        <label>Venue / address<input name="venue" maxlength="150" placeholder="Building or location"></label>
+                                        <label>City<input name="city" maxlength="80" placeholder="City, state"></label>
+                                        <label class="full">Additional details<input name="notes" maxlength="250" placeholder="Booth number, indoor/outdoor, pickup instructions…"></label>
+                                    </div>
+                                    <button type="submit" class="button button-primary">Add show date ↗</button>
+                                    <p class="admin-error" id="event-feedback" role="status"></p>
+                                </form>
+                            </section>
+                        </section>
+                        <!-- ACCOUNT SETTINGS — password change form -->
+                        <section data-panel="settings" hidden>
+                            <div class="settings-panel">
+                                <h3>Account security</h3>
+                                <p>Change the temporary password after your first login.</p>
+                                <form id="password-form">
+                                    <label>Current password<input name="oldPassword" type="password" required autocomplete="current-password"></label>
+                                    <label>New password (14+ characters)<input name="newPassword" type="password" minlength="14" required autocomplete="new-password"></label>
+                                    <button class="button button-outline" type="submit">Update password</button>
+                                    <span id="password-feedback" role="status"></span>
+                                </form>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <script>
+// ============================================================
+// ADMIN SESSION, CUSTOM REQUESTS, EVENTS AND ACCOUNT SETTINGS
+// ============================================================
+(() => {
+    'use strict';
+    const $ = (s, root = document) => root.querySelector(s);
+    const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+    let csrf = '';
+    let orders = [];
+    const api = action => `api/admin.php?action=${encodeURIComponent(action)}`;
+    const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const dateTime = value => { try {
+        return new Date(value).toLocaleString();
+    }
+    catch {
+        return String(value);
+    } };
+    // Toggle the login and dashboard views. Server-side authentication remains authoritative.
+    function showDashboard(visible) { $('#dashboard').classList.toggle('hidden', !visible); $('#login-panel').classList.toggle('hidden', visible); }
+    // Send authenticated requests to the administrator API and handle JSON errors.
+    async function request(action, options = {}) {
+        const res = await fetch(api(action), { credentials: 'same-origin', ...options });
+        let result;
+        try {
+            result = await res.json();
+        }
+        catch {
+            throw new Error('The server is not returning JSON. Check that your web host supports PHP.');
+        }
+        if (!res.ok || !result.ok)
+            throw new Error(result.error || 'Unexpected server error.');
+        return result;
+    }
+    // Fetch custom requests, then update the inbox and dashboard counts.
+    async function loadOrders() {
+        $('#admin-feedback').textContent = 'Refreshing requests…';
+        try {
+            const result = await request('orders');
+            orders = result.orders || [];
+            renderOrders();
+            $('#admin-feedback').textContent = `Last refreshed ${new Date().toLocaleTimeString()}`;
+        }
+        catch (err) {
+            $('#admin-feedback').textContent = err.message;
+            if (/sign in/i.test(err.message))
+                showDashboard(false);
+        }
+    }
+    // Build a server-authorized download URL for customer artwork.
+    function linkFor(order, kind) { return `api/admin.php?action=download&id=${encodeURIComponent(order.id)}&file=${encodeURIComponent(kind)}`; }
+    // Filter custom requests and render escaped customer data.
+    function renderOrders() {
+        $('#order-count').textContent = orders.length;
+        $('#stat-all').textContent = orders.length;
+        $('#stat-new').textContent = orders.filter(r => r.status === 'new').length;
+        $('#stat-progress').textContent = orders.filter(r => ['reviewing', 'quoted', 'approved'].includes(r.status)).length;
+        $('#stat-done').textContent = orders.filter(r => r.status === 'completed').length;
+        const search = $('#order-search').value.trim().toLowerCase();
+        const filter = $('#status-filter').value;
+        const filtered = orders.filter(o => (filter === 'all' || o.status === filter) && [o.id, o.customer?.name, o.customer?.email, o.design?.type].some(v => String(v || '').toLowerCase().includes(search)));
+        const list = $('#order-list');
+        if (!filtered.length) {
+            list.innerHTML = '<div class="empty"><strong>No matching requests yet ♡</strong>New custom sticker submissions will appear here.</div>';
+            return;
+        }
+        list.innerHTML = filtered.map(o => {
+            const c = o.customer || {}, d = o.design || {}, f = o.files || {};
+            const opt = ['new', 'reviewing', 'quoted', 'approved', 'completed', 'cancelled'].map(v => `<option value="${v}" ${v === o.status ? 'selected' : ''}>${v.charAt(0).toUpperCase() + v.slice(1)}</option>`).join('');
+            const item = (key, value) => `<dt>${key}</dt><dd>${escapeHTML(value ?? '—') || '—'}</dd>`;
+            return `<article class="order-card" data-order-id="${escapeHTML(o.id)}"><div class="order-head"><div class="order-head-main"><h3>${escapeHTML(c.name)}</h3><div class="order-meta">${escapeHTML(o.id)} · ${escapeHTML(dateTime(o.createdAt))} · ${escapeHTML(d.type)}</div></div><div class="order-head-right"><span class="order-status ${escapeHTML(o.status)}">${escapeHTML(o.status)}</span><button type="button" class="expand-button" aria-expanded="false">Details ↓</button></div></div>
+      <div class="order-body hidden"><div class="order-details"><div class="detail-group"><h4>Customer</h4><dl>${item('Name', c.name)}${item('Email', c.email)}${item('Phone', c.phone)}${item('Needed by', c.neededBy)}${item('Delivery', d.fulfillment)}${item('Pickup', d.showPickup)}</dl><p class="order-notes"><a href="mailto:${encodeURIComponent(c.email)}?subject=${encodeURIComponent('Your StickerHaven request ' + o.id)}" class="text-link">Email this customer ↗</a></p></div><div class="detail-group"><h4>Sticker details</h4><dl>${item('Type', d.type)}${item('Shape', d.shape)}${item('Size (in)', d.size)}${item('Quantity', d.quantity)}${item('Finish', d.finish)}${item('Weather resistant', d.weatherResistantRequested ? 'Requested' : 'No')}${item('Text', d.overlayText)}${item('Text style', d.textStyle)}${item('Text color', d.textColor)}${item('Text size', d.textSize)}${item('Image zoom', d.artworkZoom + '%')}${item('Image rotation', d.artworkRotation + '°')}</dl></div></div><p class="order-notes"><strong>Customer notes:</strong> ${escapeHTML(d.notes || 'None')}</p><div class="order-controls"><label for="status-${escapeHTML(o.id)}">Status:</label><select id="status-${escapeHTML(o.id)}" class="status-select">${opt}</select><button type="button" class="save-status">Save status</button>${f.artwork ? `<a class="download-link" href="${linkFor(o, 'artwork')}">Download artwork ↓</a>` : ''}${f.mockup ? `<a class="download-link" href="${linkFor(o, 'mockup')}">Download preview ↓</a>` : ''}</div></div></article>`;
+        }).join('');
+        $$('.expand-button', list).forEach(button => button.addEventListener('click', () => {
+            const body = $('.order-body', button.closest('.order-card'));
+            const expanded = body.classList.toggle('hidden') === false;
+            button.setAttribute('aria-expanded', String(expanded));
+            button.textContent = expanded ? 'Hide details ↑' : 'Details ↓';
+        }));
+        $$('.save-status', list).forEach(button => button.addEventListener('click', async () => {
+            const card = button.closest('.order-card');
+            const id = card.dataset.orderId, status = $('.status-select', card).value;
+            const data = new FormData();
+            data.append('csrf', csrf);
+            data.append('id', id);
+            data.append('status', status);
+            button.disabled = true;
+            button.textContent = 'Saving…';
+            try {
+                await request('update', { method: 'POST', body: data });
+                const o = orders.find(o => o.id === id);
+                if (o)
+                    o.status = status;
+                renderOrders();
+                $('#admin-feedback').textContent = `Updated ${id} to ${status}.`;
+            }
+            catch (err) {
+                button.disabled = false;
+                button.textContent = 'Save status';
+                $('#admin-feedback').textContent = err.message;
+            }
+        }));
+    }
+    // Load and manage public craft-show listings.
+    async function loadShows() {
+        try {
+            const result = await request('shows');
+            const target = $('#events-list');
+            const shows = (result.shows || []).sort((a, b) => a.date.localeCompare(b.date));
+            if (!shows.length) {
+                target.innerHTML = '<div class="empty">No dates added yet. Add your next real craft show below.</div>';
+                return;
+            }
+            target.innerHTML = shows.map(e => `<div class="event-item" data-event-id="${escapeHTML(e.id)}"><div><strong>${escapeHTML(e.title)}</strong><small>${escapeHTML(e.date)} ${escapeHTML(e.startTime || '')}${e.endTime ? ' – ' + escapeHTML(e.endTime) : ''} · ${escapeHTML([e.venue, e.city].filter(Boolean).join(', '))}</small>${e.notes ? `<small>${escapeHTML(e.notes)}</small>` : ''}</div><button type="button" class="delete-show">Remove date</button></div>`).join('');
+            $$('.delete-show', target).forEach(button => button.addEventListener('click', async () => {
+                const id = button.closest('.event-item').dataset.eventId;
+                if (!confirm('Remove this event from the public website?'))
+                    return;
+                const data = new FormData();
+                data.append('csrf', csrf);
+                data.append('id', id);
+                try {
+                    await request('delete-show', { method: 'POST', body: data });
+                    await loadShows();
+                }
+                catch (err) {
+                    $('#event-feedback').textContent = err.message;
+                }
+            }));
+        }
+        catch (err) {
+            $('#event-feedback').textContent = err.message;
+        }
+    }
+    $('#event-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const data = new FormData(e.target);
+        data.append('csrf', csrf);
+        $('#event-feedback').textContent = 'Saving show date…';
+        try {
+            await request('save-show', { method: 'POST', body: data });
+            e.target.reset();
+            $('#event-feedback').textContent = 'Show added to the website.';
+            await loadShows();
+        }
+        catch (err) {
+            $('#event-feedback').textContent = err.message;
+        }
+    });
+    $('#login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        $('#login-error').textContent = '';
+        const button = $('#login-form button');
+        button.disabled = true;
+        button.textContent = 'Signing in…';
+        try {
+            const result = await request('login', { method: 'POST', body: new FormData(e.target) });
+            csrf = result.csrf;
+            showDashboard(true);
+            await Promise.all([loadOrders(), loadShows()]);
+        }
+        catch (err) {
+            $('#login-error').textContent = err.message;
+        }
+        finally {
+            button.disabled = false;
+            button.textContent = 'Enter my Studio ↗';
+        }
+    });
+    $('#logout').addEventListener('click', async () => {
+        const data = new FormData();
+        data.append('csrf', csrf);
+        try {
+            await request('logout', { method: 'POST', body: data });
+            csrf = '';
+            orders = [];
+            showDashboard(false);
+        }
+        catch (err) {
+            $('#admin-feedback').textContent = err.message;
+        }
+    });
+    $('#refresh-orders').addEventListener('click', loadOrders);
+    $('#status-filter').addEventListener('change', renderOrders);
+    $('#order-search').addEventListener('input', renderOrders);
+    $('#password-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const data = new FormData(e.target);
+        data.append('csrf', csrf);
+        try {
+            await request('password', { method: 'POST', body: data });
+            $('#password-feedback').textContent = 'Password changed. Keep it somewhere secure.';
+            e.target.reset();
+        }
+        catch (err) {
+            $('#password-feedback').textContent = err.message;
+        }
+    });
+    request('session').then(result => { csrf = result.csrf; showDashboard(true); loadOrders(); loadShows(); }).catch(() => showDashboard(false));
+})();
+</script>
+        <script>
+// ============================================================
+// STUDIO PANELS, FAITH, SANDBOX ORDERS, TAX AND REPORTING
+// ============================================================
+(() => {
+    'use strict';
+    const $ = s => document.querySelector(s), dashboard = $('#dashboard');
+    const readings = [['Psalm 34:18', 'God is near in sorrow. You do not need to pretend today is easy. Give yourself room to grieve and room to rest.'], ['Romans 8:38-39', 'Nothing you encounter today can separate you from the love of God in Christ. Your worth is not earned by your productivity.'], ['Matthew 11:28', 'Rest is not a failure. Bring your weariness to Jesus, and give yourself permission to take the day slowly.'], ['Isaiah 41:10', 'You do not have to face every uncertainty at once. Ask God for strength for the next small step.'], ['Psalm 46:1', 'When the world feels unsteady, God remains a refuge. Take a moment to breathe, pray, and remember you are not alone.'], ['1 John 4:19', 'God loved us first. Let that truth shape the kindness you extend to others and to yourself today.'], ['Lamentations 3:22-23', 'A new morning is not a demand to be okay. It is an invitation to receive mercy again.'], ['John 14:27', 'Peace in Christ is not dependent on a perfect day. May you find moments of quiet even amid uncertainty.'], ['Psalm 139:14', 'Your life has value beyond what you make, sell, or accomplish. You are wonderfully made.'], ['Philippians 4:6-7', 'You can bring every concern to God in prayer, including the ones you cannot put into words easily.'], ['2 Corinthians 12:9', 'You do not need to hide your weakness from God. His grace is sufficient even on difficult days.'], ['Psalm 23:4', 'Even in a dark valley, the Shepherd is present. May that promise accompany you through today.'], ['Isaiah 40:31', 'Waiting and weariness are not the end of the story. Allow yourself to receive strength without rushing.'], ['Zephaniah 3:17', 'God is not indifferent to you. Remember His presence and love before you measure the success of this day.']];
+    const people = [['Ruth', 'Ruth 1-4', 'Ruth chose faithful companionship in a season of loss. Her story shows the importance of loyalty, kindness and providence.'], ['Esther', 'Esther 4-8', 'Esther faced a frightening decision with courage. Her story invites us to consider how we can act faithfully when the outcome is uncertain.'], ['Hannah', '1 Samuel 1-2', 'Hannah brought deep sorrow to God in honest prayer. Her story reminds us that we can approach God with our real feelings.'], ['Mary, mother of Jesus', 'Luke 1-2', 'Mary responded to an unexpected calling with faith. Her story includes both wonder and uncertainty.'], ['Joseph', 'Genesis 37-50', 'Joseph experienced betrayal and hardship. His story explores perseverance, providence and forgiveness without denying the reality of suffering.'], ['Deborah', 'Judges 4-5', 'Deborah served Israel as a judge and prophet. Her story highlights wisdom, leadership and courage.'], ['Martha', 'John 11', 'Martha spoke honestly to Jesus in her grief and confessed her faith. Her story makes room for sorrow and belief together.'], ['Mary Magdalene', 'John 20', 'Mary came to the tomb grieving and encountered the risen Jesus. Her story is a witness to the hope of the resurrection.']];
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+    const part = t => Number(today.find(x => x.type === t).value);
+    const day = Math.floor(Date.UTC(part('year'), part('month') - 1, part('day')) / 86400000);
+    const reading = readings[day % readings.length], person = people[Math.floor(day / 7) % people.length];
+    const bible = ref => 'https://www.biblegateway.com/passage/?search=' + encodeURIComponent(ref) + '&version=NIV';
+    let csrf = '', active = false, revision = 0;
+    // Call the Studio API; include the CSRF token for writes.
+    async function api(action, params) { const options = { credentials: 'same-origin', cache: 'no-store' }; if (params) {
+        options.method = 'POST';
+        options.body = new URLSearchParams({ ...params, csrf });
+    } const res = await fetch('api/studio.php?action=' + encodeURIComponent(action), options); const data = await res.json(); if (!res.ok || !data.ok)
+        throw Error(data.error || 'Studio tool unavailable.'); return data; }
+    // Create a DOM element using textContent to avoid interpreting user text as HTML.
+    function el(tag, txt) { const e = document.createElement(tag); e.textContent = txt; return e; }
+    // Update visible text without injecting HTML.
+    function setText(s, v) { $(s).textContent = v; }
+    // Switch between dashboard panels and load the corresponding data on demand.
+    function showPage(page) {
+        if (!active)
+            return;
+        const valid = [...dashboard.querySelectorAll('[data-panel]')].some(p => p.dataset.panel === page);
+        if (!valid)
+            page = 'home';
+        dashboard.querySelectorAll('[data-panel]').forEach(p => p.hidden = p.dataset.panel !== page);
+        dashboard.querySelectorAll('.studio-side [data-page]').forEach(b => b.dataset.page === page ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+        if (page === 'faith')
+            loadFaith();
+        if (page === 'tax') {
+            loadTax();
+            loadSalesReport();
+        }
+        ;
+        if (page === 'paid-orders')
+            loadPaidOrders();
+        if (page === 'home')
+            updateCounts();
+    }
+    // Mirror custom request counts into the overview.
+    function updateCounts() { setText('#studio-requests', $('#stat-all').textContent); setText('#studio-new', $('#stat-new').textContent); }
+    // Render saved readings and private prayer journal entries.
+    function renderFaith(data) { const favorites = $('#favorite-list'), journal = $('#journal-list'); favorites.replaceChildren(); journal.replaceChildren(); if (!data.favorites.length)
+        favorites.append(el('p', 'No saved readings yet.')); if (!data.journal.length)
+        journal.append(el('p', 'Your journal is ready whenever you are.')); for (const f of data.favorites) {
+        const r = el('div', '');
+        r.className = 'studio-record';
+        const a = el('a', f.reference + ' · NIV');
+        a.href = bible(f.reference);
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        const b = el('button', 'Remove');
+        b.type = 'button';
+        b.onclick = () => change('favorite-delete', { reference: f.reference });
+        r.append(a, b);
+        favorites.append(r);
+    } for (const j of data.journal) {
+        const r = el('div', '');
+        r.className = 'studio-record';
+        r.append(el('small', new Date(j.created).toLocaleString()), el('p', j.body));
+        const b = el('button', 'Delete');
+        b.type = 'button';
+        b.onclick = () => { if (confirm('Delete this prayer permanently?'))
+            change('journal-delete', { id: j.id }); };
+        r.append(b);
+        journal.append(r);
+    } }
+    // Load journal and favorites; ignore stale responses after sign-out.
+    async function loadFaith() { const rev = revision; try {
+        const d = await api('faith');
+        if (active && rev === revision)
+            renderFaith(d);
+    }
+    catch (e) {
+        if (active && rev === revision)
+            setText('#faith-status', e.message);
+    } }
+    // Save or remove faith records through the authenticated API.
+    async function change(action, params) { const rev = revision; try {
+        const d = await api(action, params);
+        if (!active || rev !== revision)
+            return;
+        renderFaith(d);
+        setText('#faith-status', 'Saved.');
+        return true;
+    }
+    catch (e) {
+        if (active && rev === revision)
+            setText('#faith-status', e.message);
+        return false;
+    } }
+    // Load preliminary nexus screening; this is not a production tax ledger.
+    async function loadTax() { const rev = revision; setText('#tax-status', 'Loading preliminary monitoring…'); try {
+        const d = await api('tax');
+        if (!active || rev !== revision)
+            return;
+        const rows = $('#tax-rows');
+        rows.replaceChildren();
+        const alerts = d.rows.filter(r => ['warning', 'critical', 'registration_review'].includes(r.warningLevel)).length;
+        setText('#studio-alerts', String(alerts));
+        const summary = $('#tax-summary');
+        summary.replaceChildren();
+        for (const [label, n] of [['Collecting', d.rows.filter(r => r.collectionStatus === 'collect').length], ['Monitoring', d.rows.filter(r => r.collectionStatus === 'monitor').length], ['Screening alerts', alerts]]) {
+            const a = el('article', '');
+            a.append(el('small', label), el('strong', String(n)));
+            summary.append(a);
+        }
+        for (const r of d.rows) {
+            const tr = el('tr', '');
+            for (const v of [r.state, r.collectionStatus, r.collectionStatus === 'monitor' ? Number(r.progressPercent).toFixed(2) + '%' : '—', r.warningLevel.replaceAll('_', ' ')])
+                tr.append(el('td', String(v)));
+            rows.append(tr);
+        }
+        setText('#tax-status', 'Screening results only; missing historical sales can cause understated alerts.');
+    }
+    catch (e) {
+        if (active && rev === revision) {
+            setText('#tax-status', e.message);
+            setText('#studio-alerts', '—');
+        }
+    } }
+    const orderMoney = n => new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD'
+    }).format(Number(n) / 100);
+    const orderStatuses = {
+        new: 'New order',
+        processing: 'Processing',
+        ready: 'Ready to ship / collect',
+        shipped: 'Shipped',
+        completed: 'Completed',
+        hold: 'On hold'
+    };
+    let paidOrders = [];
+    function createOrderSelect(options, selected) {
+        const select = document.createElement('select');
+        for (const [value, label] of Object.entries(options)) {
+            const option = document.createElement('option');
+            option.value = value;
+            option.textContent = label;
+            select.append(option);
+        }
+        select.value = selected;
+        return select;
+    }
+    function orderField(label, control) {
+        const wrapper = document.createElement('label');
+        wrapper.className = 'paid-field';
+        wrapper.append(el('span', label), control);
+        return wrapper;
+    }
+    // ==========================================
+    // LOAD VERIFIED ORDERS
+    // ==========================================
+    // Load verified Sandbox payments only; live orders have a separate manager.
+    async function loadPaidOrders() {
+        const rev = revision;
+        const list = $('#paid-list');
+        const summary = $('#paid-summary');
+        list.replaceChildren();
+        summary.replaceChildren();
+        setText('#paid-status', 'Loading verified orders…');
+        try {
+            const data = await api('paid-orders');
+            if (!active || rev !== revision)
+                return;
+            paidOrders = data.rows;
+            const metrics = [
+                ['Test orders', data.summary.orders],
+                ['Merchandise', orderMoney(data.summary.merchandiseCents)],
+                ['Shipping', orderMoney(data.summary.shippingCents)],
+                ['Test tax', orderMoney(data.summary.taxCents)],
+                ['Verified payments', orderMoney(data.summary.paidCents)]
+            ];
+            for (const [label, value] of metrics) {
+                const article = el('article', '');
+                article.append(el('small', label), el('strong', String(value)));
+                summary.append(article);
+            }
+            renderPaidOrders();
+            setText('#paid-status', `Showing ${paidOrders.length} of ${data.summary.orders} verified Sandbox orders.`
+                + (data.skipped
+                    ? ` ${data.skipped} inconsistent records require review.`
+                    : ''));
+        }
+        catch (error) {
+            if (active && rev === revision) {
+                setText('#paid-status', error.message);
+            }
+        }
+    }
+    // ==========================================
+    // RENDER ORDER MANAGER
+    // ==========================================
+    // Build the Sandbox order list and search/filter controls.
+    function renderPaidOrders() {
+        const list = $('#paid-list');
+        list.replaceChildren();
+        const toolbar = el('div', '');
+        toolbar.className = 'paid-toolbar';
+        const search = document.createElement('input');
+        search.type = 'search';
+        search.placeholder = 'Search orders or customers…';
+        search.setAttribute('aria-label', 'Search paid orders');
+        const filter = createOrderSelect({
+            all: 'All order statuses',
+            ...orderStatuses
+        }, 'all');
+        filter.setAttribute('aria-label', 'Filter fulfillment status');
+        toolbar.append(search, filter);
+        const results = el('div', '');
+        list.append(toolbar, results);
+        function refreshResults() {
+            results.replaceChildren();
+            const query = search.value.trim().toLowerCase();
+            const filtered = paidOrders.filter(order => {
+                const status = order.fulfillmentDetails?.status || 'new';
+                const searchable = [
+                    order.reference,
+                    order.shippingAddress?.name,
+                    order.shippingAddress?.city,
+                    order.destinationState,
+                    ...order.items.map(item => item.title || item.id)
+                ].join(' ').toLowerCase();
+                return (filter.value === 'all' ||
+                    filter.value === status) && searchable.includes(query);
+            });
+            if (!filtered.length) {
+                results.append(el('p', 'No matching orders.'));
+                return;
+            }
+            filtered.forEach(order => {
+                results.append(buildPaidOrder(order));
+            });
+        }
+        search.addEventListener('input', refreshResults);
+        filter.addEventListener('change', refreshResults);
+        refreshResults();
+    }
+    // ==========================================
+    // BUILD INDIVIDUAL ORDER CARD
+    // ==========================================
+    // Render a Sandbox order, fulfillment controls and activity history.
+    function buildPaidOrder(order) {
+        const card = el('article', '');
+        card.className = 'studio-card paid-order-card';
+        const meta = order.fulfillmentDetails || {
+            status: 'new',
+            carrier: '',
+            tracking: '',
+            history: []
+        };
+        const heading = el('div', '');
+        heading.className = 'paid-heading';
+        const headingText = el('div', '');
+        headingText.append(el('h2', order.reference), el('small', 'PAID · SANDBOX'));
+        const badge = el('span', orderStatuses[meta.status] || 'New order');
+        badge.className = 'paid-badge';
+        heading.append(headingText, badge);
+        card.append(heading, el('p', order.paidAt
+            ? new Date(order.paidAt).toLocaleString()
+            : 'Payment date unavailable'));
+        const isPickup = order.fulfillment === 'pickup';
+        card.append(el('h3', isPickup ? 'Local pickup' : 'Shipping details'));
+        if (order.shippingAddress) {
+            const s = order.shippingAddress;
+            const address = el('div', '');
+            address.className = 'paid-address';
+            [
+                s.name,
+                s.street,
+                s.unit,
+                [s.city, s.state, s.zip]
+                    .filter(Boolean)
+                    .join(' ')
+            ].filter(Boolean).forEach(line => {
+                address.append(el('div', line));
+            });
+            card.append(address);
+        }
+        // Products
+        card.append(el('h3', 'Purchased stickers'));
+        for (const item of order.items) {
+            const product = el('div', '');
+            product.className = 'paid-product';
+            if (item.imageUrl) {
+                try {
+                    const url = new URL(item.imageUrl, window.location.href);
+                    if (url.origin === window.location.origin) {
+                        const image = document.createElement('img');
+                        image.src = url.href;
+                        image.alt = item.title || item.id;
+                        image.loading = 'lazy';
+                        image.onerror = () => image.remove();
+                        product.append(image);
+                    }
+                }
+                catch { }
+            }
+            const details = el('div', '');
+            details.append(el('strong', item.title || item.id), el('small', item.id), el('p', `${item.qty} × ${orderMoney(item.priceCents)}`));
+            product.append(details);
+            card.append(product);
+        }
+        // Payment summary
+        const table = el('table', '');
+        table.className = 'studio-table paid-totals';
+        const totals = [
+            ['Merchandise', order.subtotalCents],
+            ['Shipping', order.shippingCents],
+            ['Sales tax', order.taxCents],
+            ['Verified payment', order.verifiedAmountCents]
+        ];
+        for (const [label, value] of totals) {
+            const row = el('tr', '');
+            row.append(el('th', label), el('td', orderMoney(value)));
+            table.append(row);
+        }
+        card.append(table);
+        // Fulfillment controls
+        const controls = el('div', '');
+        controls.className = 'paid-controls';
+        controls.append(el('h3', 'Manage fulfillment'));
+        const statuses = { ...orderStatuses };
+        if (isPickup)
+            delete statuses.shipped;
+        const status = createOrderSelect(statuses, meta.status || 'new');
+        controls.append(orderField('Order status', status));
+        const carrier = createOrderSelect({
+            '': 'Select carrier',
+            USPS: 'USPS',
+            UPS: 'UPS',
+            FedEx: 'FedEx',
+            Other: 'Other'
+        }, meta.carrier || '');
+        const tracking = document.createElement('input');
+        tracking.type = 'text';
+        tracking.maxLength = 100;
+        tracking.placeholder = 'Enter tracking number';
+        tracking.value = meta.tracking || '';
+        if (!isPickup) {
+            controls.append(orderField('Shipping carrier', carrier), orderField('Tracking number', tracking));
+        }
+        const feedback = el('p', '');
+        feedback.setAttribute('role', 'status');
+        const save = el('button', 'Save order changes');
+        save.type = 'button';
+        save.className = 'studio-action';
+        save.onclick = async () => {
+            if (!active)
+                return;
+            const rev = revision;
+            save.disabled = true;
+            save.textContent = 'Saving…';
+            feedback.textContent = '';
+            try {
+                const response = await api('order-save', {
+                    reference: order.reference,
+                    status: status.value,
+                    carrier: isPickup ? '' : carrier.value,
+                    tracking: isPickup ? '' : tracking.value
+                });
+                if (!active || rev !== revision)
+                    return;
+                order.fulfillmentDetails = response.fulfillment;
+                badge.textContent =
+                    orderStatuses[status.value];
+                renderHistory(response.fulfillment.history || []);
+                feedback.textContent =
+                    'Order changes saved successfully.';
+            }
+            catch (error) {
+                feedback.textContent = error.message;
+            }
+            finally {
+                save.disabled = false;
+                save.textContent = 'Save order changes';
+            }
+        };
+        controls.append(save, feedback);
+        card.append(controls);
+        // Printable records
+        const actions = el('div', '');
+        actions.className = 'paid-actions';
+        const packing = el('button', 'Print packing slip');
+        packing.type = 'button';
+        packing.className = 'studio-action';
+        packing.onclick = () => printPaidOrder(order, false);
+        const invoice = el('button', 'Print payment summary');
+        invoice.type = 'button';
+        invoice.className = 'studio-action';
+        invoice.onclick = () => printPaidOrder(order, true);
+        actions.append(packing, invoice);
+        card.append(actions);
+        // Fulfillment history
+        const history = document.createElement('details');
+        history.className = 'paid-history';
+        history.append(el('summary', 'Order activity history'));
+        const historyList = el('div', '');
+        history.append(historyList);
+        function renderHistory(entries) {
+            historyList.replaceChildren();
+            if (!entries.length) {
+                historyList.append(el('p', 'No fulfillment changes yet.'));
+                return;
+            }
+            [...entries].reverse().forEach(entry => {
+                const row = el('div', '');
+                row.className = 'studio-record';
+                row.append(el('strong', orderStatuses[entry.status] || entry.status), el('p', new Date(entry.updatedAt).toLocaleString()), el('small', [entry.carrier, entry.tracking]
+                    .filter(Boolean)
+                    .join(' · ')));
+                historyList.append(row);
+            });
+        }
+        renderHistory(meta.history || []);
+        card.append(history);
+        return card;
+    }
+    // ==========================================
+    // PRINT PACKING SLIP OR PAYMENT SUMMARY
+    // ==========================================
+    // Open a printable Sandbox packing slip or payment summary.
+    function printPaidOrder(order, includePrices) {
+        const popup = window.open('', '_blank', 'width=850,height=900');
+        if (!popup) {
+            alert('Allow popups to print this order.');
+            return;
+        }
+        const doc = popup.document;
+        doc.title = 'StickerHaven - ' + order.reference;
+        const style = doc.createElement('style');
+        style.textContent = `
+        body {
+            font-family: Arial, sans-serif;
+            color: #49372d;
+            padding: 40px;
+            line-height: 1.6;
+        }
+        h1 {
+            font-family: Georgia, serif;
+            color: #76547c;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 24px;
+        }
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        .notice {
+            background: #f5e9db;
+            padding: 12px;
+            font-weight: bold;
+        }
+        @media print {
+            button { display: none; }
+        }
+    `;
+        doc.head.append(style);
+        function add(tag, text, parent = doc.body) {
+            const element = doc.createElement(tag);
+            element.textContent = text;
+            parent.append(element);
+            return element;
+        }
+        add('h1', 'StickerHaven ♡');
+        add('h2', includePrices ? 'Payment Summary' : 'Packing Slip');
+        add('p', 'SANDBOX — TEST ORDER ONLY').className = 'notice';
+        add('p', 'Order: ' + order.reference);
+        add('p', order.fulfillment === 'pickup'
+            ? 'Local pickup'
+            : 'Shipping');
+        if (order.shippingAddress) {
+            const s = order.shippingAddress;
+            [
+                s.name,
+                s.street,
+                s.unit,
+                [s.city, s.state, s.zip]
+                    .filter(Boolean)
+                    .join(' ')
+            ].filter(Boolean).forEach(line => add('div', line));
+        }
+        const table = doc.createElement('table');
+        doc.body.append(table);
+        const header = doc.createElement('tr');
+        add('th', 'Product', header);
+        add('th', 'Quantity', header);
+        if (includePrices)
+            add('th', 'Amount', header);
+        table.append(header);
+        for (const item of order.items) {
+            const row = doc.createElement('tr');
+            add('td', item.title || item.id, row);
+            add('td', String(item.qty), row);
+            if (includePrices) {
+                add('td', orderMoney(item.priceCents * item.qty), row);
+            }
+            table.append(row);
+        }
+        if (includePrices) {
+            add('p', 'Merchandise: ' + orderMoney(order.subtotalCents));
+            add('p', 'Shipping: ' + orderMoney(order.shippingCents));
+            add('p', 'Sales tax: ' + orderMoney(order.taxCents));
+            add('h2', 'Verified payment: ' + orderMoney(order.verifiedAmountCents));
+        }
+        const meta = order.fulfillmentDetails || {};
+        if (meta.tracking) {
+            add('p', `Tracking: ${meta.carrier || ''} ${meta.tracking}`);
+        }
+        add('p', 'Made with heart. Thank you for supporting StickerHaven!');
+        const print = add('button', 'Print');
+        print.onclick = () => popup.print();
+    }
+    // ==========================================
+    // STICKERHAVEN SALES & TAX REPORTING
+    // ==========================================
+    let salesReport = null;
+    // Load or reconcile Sandbox financial records, excluding real business revenue.
+    async function loadSalesReport(reconcile = false) {
+        if (!active)
+            return;
+        const rev = revision;
+        const refresh = $('#sales-refresh');
+        const syncButton = $('#sales-sync');
+        refresh.disabled = true;
+        syncButton.disabled = true;
+        setText('#sales-status', reconcile
+            ? 'Reconciling verified payments…'
+            : 'Loading financial records…');
+        try {
+            const data = await api('sandbox-sales', reconcile ? {} : undefined);
+            if (!active || rev !== revision)
+                return;
+            salesReport = data;
+            const s = data.summary;
+            const revenue = Number(s.merchandiseCents) +
+                Number(s.shippingCents);
+            const metrics = [
+                [
+                    'Total verified payments',
+                    orderMoney(s.paidCents)
+                ],
+                [
+                    'Revenue before sales tax',
+                    orderMoney(revenue)
+                ],
+                [
+                    'Sales tax collected',
+                    orderMoney(s.taxCents)
+                ],
+                [
+                    'Merchandise revenue',
+                    orderMoney(s.merchandiseCents)
+                ],
+                [
+                    'Shipping revenue',
+                    orderMoney(s.shippingCents)
+                ],
+                [
+                    'Verified orders',
+                    String(s.orders)
+                ]
+            ];
+            const container = $('#sales-metrics');
+            container.replaceChildren();
+            for (const [label, value] of metrics) {
+                const article = el('article', '');
+                article.append(el('small', label), el('strong', value));
+                container.append(article);
+            }
+            const rows = $('#sales-rows');
+            rows.replaceChildren();
+            for (const state of data.states) {
+                const tr = el('tr', '');
+                const values = [
+                    state.state,
+                    String(state.orders),
+                    orderMoney(state.merchandiseCents),
+                    orderMoney(state.shippingCents),
+                    orderMoney(state.taxCents),
+                    orderMoney(state.paidCents)
+                ];
+                for (const value of values) {
+                    tr.append(el('td', value));
+                }
+                rows.append(tr);
+            }
+            if (!data.states.length) {
+                const tr = el('tr', '');
+                const td = el('td', 'No verified sales recorded yet.');
+                td.colSpan = 6;
+                tr.append(td);
+                rows.append(tr);
+            }
+            if (data.sync) {
+                setText('#sales-status', 'Reconciliation complete. ' +
+                    data.sync.added +
+                    ' new records, ' +
+                    data.sync.existing +
+                    ' existing records, ' +
+                    data.sync.errors +
+                    ' errors.');
+            }
+            else {
+                setText('#sales-status', 'Last refreshed ' +
+                    new Date().toLocaleString());
+            }
+        }
+        catch (error) {
+            if (active && rev === revision) {
+                setText('#sales-status', error.message);
+            }
+        }
+        finally {
+            refresh.disabled = false;
+            syncButton.disabled = false;
+        }
+    }
+    // ==========================================
+    // EXPORT FINANCIAL REPORT
+    // ==========================================
+    // Export the current Sandbox report as a CSV file.
+    function exportSalesReport() {
+        if (!active || !salesReport) {
+            alert('Load the sales report first.');
+            return;
+        }
+        const csv = [
+            [
+                'Environment',
+                'State',
+                'Orders',
+                'Merchandise',
+                'Shipping',
+                'Sales Tax',
+                'Total Paid'
+            ].join(',')
+        ];
+        const dollars = cents => (Number(cents) / 100).toFixed(2);
+        for (const state of salesReport.states) {
+            csv.push([
+                'SANDBOX',
+                state.state,
+                state.orders,
+                dollars(state.merchandiseCents),
+                dollars(state.shippingCents),
+                dollars(state.taxCents),
+                dollars(state.paidCents)
+            ].join(','));
+        }
+        const blob = new Blob([csv.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download =
+            'StickerHaven-SANDBOX-Sales-' +
+                new Date().toISOString().slice(0, 10) +
+                '.csv';
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    // ==========================================
+    // FINANCIAL DASHBOARD BUTTONS
+    // ==========================================
+    $('#sales-refresh').onclick =
+        () => loadSalesReport(false);
+    $('#sales-sync').onclick =
+        () => loadSalesReport(true);
+    $('#sales-export').onclick =
+        exportSalesReport;
+    // React to login/logout, clear private content on sign-out, and initialize Studio on sign-in.
+    async function sync() {
+        const visible = !dashboard.classList.contains('hidden');
+        if (visible === active)
+            return;
+        active = visible;
+        revision++;
+        if (!active) {
+            salesReport = null;
+            $('#sales-metrics').replaceChildren();
+            $('#sales-rows').replaceChildren();
+            setText('#sales-status', '');
+            csrf = '';
+            $('#paid-list').replaceChildren();
+            $('#paid-summary').replaceChildren();
+            setText('#paid-status', '');
+            $('#verse-frame').replaceChildren();
+            $('#journal-list').replaceChildren();
+            $('#favorite-list').replaceChildren();
+            $('#journal-text').value = '';
+            $('#tax-rows').replaceChildren();
+            $('#tax-summary').replaceChildren();
+            setText('#faith-status', '');
+            setText('#tax-status', '');
+            setText('#studio-alerts', '—');
+            return;
+        }
+        const rev = revision;
+        try {
+            const res = await fetch('api/admin.php?action=session', { credentials: 'same-origin', cache: 'no-store' });
+            const data = await res.json();
+            if (!data.ok || !active || rev !== revision)
+                return;
+            csrf = data.csrf;
+            const frame = document.createElement('iframe');
+            frame.title = 'Bible Gateway NIV verse of the day';
+            frame.referrerPolicy = 'no-referrer';
+            frame.sandbox = 'allow-popups allow-popups-to-escape-sandbox';
+            frame.src = 'https://www.biblegateway.com/votd/get/?format=html&version=NIV';
+            $('#verse-frame').replaceChildren(frame);
+            showPage('home');
+            loadTax();
+        }
+        catch {
+            setText('#tax-status', 'Session unavailable. Refresh Studio.');
+        }
+    }
+    setText('#studio-date', new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', dateStyle: 'full' }).format(new Date()));
+    setText('#daily-reflection', 'A separate reading for your heart today: ' + reading[0] + '. ' + reading[1]);
+    setText('#faith-reading', reading[0] + ' · NIV ↗');
+    $('#faith-reading').href = bible(reading[0]);
+    setText('#faith-reflection', reading[1]);
+    setText('#person-title', person[0]);
+    setText('#person-text', person[2]);
+    $('#person-link').href = bible(person[1]);
+    dashboard.addEventListener('click', e => { const b = e.target.closest('[data-page]'); if (b)
+        showPage(b.dataset.page); });
+    $('#studio-logout').onclick = () => $('#logout').click();
+    $('#tax-refresh').onclick = loadTax;
+    $('#paid-refresh').onclick = loadPaidOrders;
+    $('#favorite-add').onclick = () => change('favorite-add', { reference: reading[0] });
+    $('#journal-form').onsubmit = async (e) => { e.preventDefault(); const field = $('#journal-text'); if (await change('journal-add', { body: field.value }))
+        field.value = ''; };
+    try {
+        document.body.classList.toggle('studio-dark', localStorage.getItem('sh-studio-theme') === 'dark');
+    }
+    catch { }
+    $('#studio-theme').onclick = () => { const dark = document.body.classList.toggle('studio-dark'); try {
+        localStorage.setItem('sh-studio-theme', dark ? 'dark' : 'light');
+    }
+    catch { } };
+    new MutationObserver(sync).observe(dashboard, { attributes: true, attributeFilter: ['class'] });
+    for (const id of ['#stat-all', '#stat-new'])
+        new MutationObserver(updateCounts).observe($(id), { childList: true, subtree: true, characterData: true });
+    sync();
+})();
+</script>
+    </body>
+</html>

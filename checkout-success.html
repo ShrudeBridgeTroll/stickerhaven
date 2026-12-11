@@ -1,0 +1,306 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+
+  <title>Order Confirmation | StickerHaven</title>
+  <link rel="stylesheet" href="styles.css?v=1">
+
+  <style>
+    body {
+      margin: 0;
+      background: #fcfaf6;
+      color: #49372d;
+    }
+
+    .receipt-wrap {
+      max-width: 660px;
+      margin: 75px auto;
+      padding: 0 18px;
+    }
+
+    .receipt-card {
+      background: white;
+      border: 1px solid #e8d9cc;
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: 0 14px 40px #4b34220c;
+    }
+
+    .receipt-label {
+      color: #a15d42;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      font-size: 11px;
+    }
+
+    .receipt-card h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(28px, 5vw, 40px);
+      margin: 12px 0;
+    }
+
+    .receipt-card p {
+      line-height: 1.7;
+    }
+
+    .receipt-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      border-top: 1px solid #eee1d6;
+      padding: 14px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .receipt-line span {
+      color: #8a7565;
+    }
+
+    .receipt-actions {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .receipt-link,
+    .receipt-retry {
+      display: inline-block;
+      background: #2f6654;
+      color: white;
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .receipt-retry {
+      background: #a45f46;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 600px) {
+      .receipt-wrap {
+        margin: 28px auto;
+      }
+
+      .receipt-card {
+        padding: 23px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="receipt-wrap">
+
+    <article class="receipt-card">
+
+      <a
+        href="index.html"
+        style="text-decoration:none;color:#a15d42;font-weight:800"
+      >
+        StickerHaven
+      </a>
+
+      <p class="receipt-label">
+        Square Sandbox Checkout
+      </p>
+
+      <h1 id="receipt-heading">
+        Checking your payment...
+      </h1>
+
+      <p
+        id="receipt-message"
+        role="status"
+        aria-live="polite"
+      >
+        We're checking the order status securely
+        with StickerHaven.
+      </p>
+
+      <div id="receipt-details" hidden>
+
+        <div class="receipt-line">
+          <span>Order reference</span>
+          <strong id="receipt-reference"></strong>
+        </div>
+
+        <div class="receipt-line">
+          <span>Fulfillment</span>
+          <strong id="receipt-fulfillment"></strong>
+        </div>
+
+        <div class="receipt-line">
+          <span>Verified payment</span>
+          <strong id="receipt-amount"></strong>
+        </div>
+
+      </div>
+
+      <div class="receipt-actions">
+
+        <button
+          id="receipt-retry"
+          class="receipt-retry"
+          type="button"
+          hidden
+        >
+          Check payment again
+        </button>
+
+        <a class="receipt-link" href="shop.html">
+          Back to stickers
+        </a>
+
+      </div>
+
+      <p style="font-size:12px;color:#8a7565">
+        Sandbox only. No real money has been charged.
+      </p>
+
+    </article>
+
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const $ = id => document.getElementById(id);
+
+      const params = new URLSearchParams(
+        location.search
+      );
+
+      const ref = params.get("ref");
+      const token = params.get("token");
+
+      const heading = $("receipt-heading");
+      const message = $("receipt-message");
+      const retry = $("receipt-retry");
+      const details = $("receipt-details");
+
+      let checks = 0;
+      const maxChecks = 20;
+
+      if (
+        !/^SH-[A-F0-9]{14}$/.test(ref || "") ||
+        !/^[a-f0-9]{48}$/.test(token || "")
+      ) {
+        heading.textContent = "Confirmation link missing";
+
+        message.textContent =
+          "Please use the link provided after checkout, " +
+          "or contact StickerHaven with your Square receipt.";
+
+        return;
+      }
+
+      async function checkPayment() {
+        retry.hidden = true;
+
+        try {
+          const url =
+            "api/order-status.php?ref=" +
+            encodeURIComponent(ref) +
+            "&token=" +
+            encodeURIComponent(token);
+
+          const response = await fetch(url, {
+            cache: "no-store"
+          });
+
+          const result = await response.json();
+
+          if (!response.ok || !result.ok) {
+            throw new Error(
+              result.error || "Unable to check payment."
+            );
+          }
+
+          if (result.status === "paid_sandbox") {
+
+            heading.textContent = "Payment confirmed!";
+
+            message.textContent =
+              "Your Square Sandbox payment is verified. " +
+              "Thank you for supporting StickerHaven!";
+
+            $("receipt-reference").textContent =
+              result.reference;
+
+            $("receipt-fulfillment").textContent =
+              result.fulfillment;
+
+            $("receipt-amount").textContent =
+              (result.amountCents / 100).toLocaleString(
+                "en-US",
+                {
+                  style: "currency",
+                  currency: "USD"
+                }
+              );
+
+            details.hidden = false;
+            return;
+          }
+
+          heading.textContent =
+            "Waiting for payment confirmation";
+
+          message.textContent =
+            "Square checkout returned us here, but " +
+            "the payment has not been verified yet. " +
+            "Please do not place another order while we check.";
+
+          checks++;
+
+          if (checks < maxChecks) {
+            setTimeout(checkPayment, 3000);
+          } else {
+            retry.hidden = false;
+
+            message.textContent =
+              "We haven't confirmed payment yet. " +
+              "You can check again or contact StickerHaven " +
+              "with your Square receipt.";
+          }
+
+        } catch (error) {
+          heading.textContent =
+            "Unable to confirm payment yet";
+
+          message.textContent = error.message;
+          retry.hidden = false;
+        }
+      }
+
+      retry.addEventListener("click", () => {
+        checks = 0;
+        checkPayment();
+      });
+
+      checkPayment();
+
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,315 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Sticker Inventory | Lindsey’s Studio</title><link rel="icon" href="assets/flower.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=1"><link rel="stylesheet" href="admin.css?v=1"><style>
+.inventory-intro{display:flex;align-items:end;justify-content:space-between;gap:16px}.inventory-intro h1{font-size:clamp(37px,5vw,60px);line-height:1.15;letter-spacing:-.045em;margin-bottom:10px}.inventory-intro h1 em{color:var(--terra)}.inventory-intro p:not(.eyebrow){font-size:13px;color:#87766a}.inventory-workspace{display:grid;grid-template-columns:minmax(290px,.82fr) minmax(0,1.18fr);gap:25px;align-items:start;margin-top:34px}.inventory-form,.inventory-list-panel{background:white;border:1px solid #e2d5c7;border-radius:13px;padding:27px;box-shadow:var(--shadow)}.inventory-form h2,.inventory-list-panel h2{font-size:26px;margin-bottom:5px}.inventory-form p,.inventory-list-panel p{font-size:12px;color:#86756b}.inventory-form label{display:flex;flex-direction:column;font-weight:700;font-size:11px;gap:6px;margin-top:15px}.inventory-form input:not([type=checkbox]),.inventory-form select,.inventory-form textarea{border:1px solid #dacdbf;background:#fff;border-radius:6px;width:100%;min-height:43px;padding:11px;font-size:12px}.inventory-form textarea{min-height:98px;resize:vertical}.inventory-form .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.inventory-form .checks{display:flex;gap:20px;align-items:center;flex-wrap:wrap;padding-top:16px}.inventory-form .checks label{margin:0;flex-direction:row;align-items:center;gap:7px}.inventory-form .checks input{width:16px;height:16px;accent-color:var(--terra)}.inventory-form .form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.inventory-form .form-actions button{min-height:43px}.inventory-form .file-preview{margin-top:10px;background:#f5ede4;border-radius:8px;min-height:105px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#89796b;overflow:hidden}.file-preview img{height:158px;width:100%;object-fit:contain}.inventory-list{display:flex;flex-direction:column;gap:13px;margin-top:21px}.inventory-item{border:1px solid #ebe0d4;border-radius:10px;padding:11px;display:flex;align-items:center;gap:14px}.inventory-item img{width:85px;height:85px;flex:0 0 85px;border-radius:8px;object-fit:contain;object-position:center;padding:4px;box-sizing:border-box;background:#f4ebe0}.inventory-item-info{flex:1;min-width:0}.inventory-item h3{font:700 19px/1.3 'Playfair Display',Georgia,serif;margin:0}.inventory-item p{margin:5px 0 0;color:#87766a;font-size:11px}.inventory-item strong{font-size:12px;color:#98604b}.inventory-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.inventory-actions button{border:1px solid #cbb9a8;border-radius:6px;background:#fffdf9;padding:8px 10px;color:#785344;font-weight:700;font-size:10px}.inventory-actions .delete{color:#9b453c}.inventory-pill{font-size:9px;padding:3px 7px;border-radius:15px;background:#e8efdf;color:#556a4d}.inventory-pill.draft{background:#f1e3dc;color:#936249}.inventory-empty{background:#faf6f0;border:1px dashed #d9c5b4;border-radius:10px;padding:34px;text-align:center;color:#77675e;font-size:12px}.inventory-status{min-height:20px;color:#7c5542;font-size:12px;margin-top:12px}.inventory-summary{border-radius:8px;background:#f4ebe1;padding:10px 14px;font-size:11px;font-weight:700;color:#7b5d4b;margin-top:14px}.inventory-helper{color:#76685e;font-size:11px;background:#f6ede4;border-radius:8px;padding:11px 14px;margin:12px 0}.inventory-toplinks{display:flex;gap:13px;align-items:center;flex-wrap:wrap}.inventory-toplinks a{font-size:11px}.inventory-login{margin-top:34px}@media(max-width:940px){.inventory-workspace{grid-template-columns:1fr}.inventory-intro{display:block}}@media(max-width:590px){.inventory-form,.inventory-list-panel{padding:18px}.inventory-item{flex-wrap:wrap}.inventory-actions{width:100%;justify-content:flex-start}.inventory-item img{width:74px;height:74px;flex-basis:74px}}
+
+/* Quick-list: keep a busy craft-show seller out of code entirely. */
+.quick-panel{margin-top:27px;background:#fff;border:1px solid #e2d5c7;border-radius:14px;padding:24px;box-shadow:var(--shadow)}
+.quick-head{display:flex;align-items:start;justify-content:space-between;gap:14px;margin-bottom:16px}
+.quick-head h2{font-size:clamp(27px,3vw,35px);line-height:1.2;margin:2px 0 6px}
+.quick-head p:not(.eyebrow){font-size:13px;color:#806f63;margin:0}
+.quick-kicker{background:#e8ede0;color:#526348;font-size:11px;font-weight:700;border-radius:999px;padding:7px 11px;white-space:nowrap}
+.quick-steps{display:grid;grid-template-columns:1.15fr .85fr .85fr .7fr;gap:12px;align-items:end}
+.quick-steps label{font-size:12px;font-weight:700;color:#665346;display:flex;flex-direction:column;gap:7px}
+.quick-steps input,.quick-steps select,.quick-product input{background:#fffdf9;border:1px solid #d9cab9;border-radius:8px;padding:10px 11px;min-height:44px;width:100%;font:inherit;color:#4e443d}
+.quick-steps input[type=file]{padding:9px 6px;font-size:12px}
+.quick-hint{font-size:12px;color:#746b63;margin:10px 0}
+.quick-product-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:17px}
+.quick-product{border:1px solid #e6d8cb;border-radius:10px;padding:11px;background:#fcf8f3;display:grid;gap:9px}
+.quick-product img{width:100%;height:150px;object-fit:contain;border-radius:7px;background:#f3e7da}
+.quick-product label{font-size:11px;font-weight:700;display:grid;gap:5px;color:#675448}
+.quick-product small{font-size:10px;color:#8a7768;overflow-wrap:anywhere}
+.quick-product .quick-remove{background:transparent;border:0;text-decoration:underline;color:#995c4a;font-size:11px;cursor:pointer;justify-self:start;padding:4px 0}
+.quick-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.quick-actions .button:disabled{opacity:.55;cursor:wait}
+.quick-actions label{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700}
+.quick-actions input{accent-color:var(--terra);width:17px;height:17px}
+.quick-message{font-size:13px;font-weight:600;min-height:20px;color:#79503c;margin-top:10px;white-space:pre-line}
+.quick-progress{width:100%;max-width:420px;accent-color:var(--terra);height:12px}
+@media(max-width:890px){.quick-steps{grid-template-columns:repeat(2,minmax(0,1fr))}} 
+@media(max-width:540px){.quick-steps{grid-template-columns:1fr}.quick-head{flex-direction:column}.quick-panel{padding:16px}}
+
+/* Optional extra categories: same friendly flow for batch and individual edits */
+.category-extras{border:1px solid #ded0c1;border-radius:11px;background:#fffaf5;margin-top:14px;overflow:hidden}
+.category-extras summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;font-size:13px;font-weight:800;color:#7e4f3c;padding:15px 16px}
+.category-extras summary::-webkit-details-marker{display:none}
+.category-extras summary::before{content:'+';border:1px solid #d1ad9c;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:17px;line-height:1;margin-right:2px}
+.category-extras[open] summary::before{content:'−'}
+.category-extras .extras-note{font-size:11px;font-weight:500;color:#8b7669}
+.category-options{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:8px;padding:0 15px 12px}
+.category-options .category-chip,.inventory-form .category-options .category-chip{font-size:12px;font-weight:600;line-height:1.4;display:flex;flex-direction:row;align-items:center;gap:9px;margin:0;background:#fff;border:1px solid #e9d9ca;border-radius:8px;padding:10px;cursor:pointer}
+.category-chip input,.inventory-form .category-options input{width:17px;height:17px;flex:0 0 17px;accent-color:var(--terra)}
+.category-chip:has(input:checked){border-color:#bf8d73;background:#f9eee7}
+.category-chip:has(input:disabled){opacity:.55;cursor:not-allowed}
+.category-tip{color:#8a756a;font-size:11px;margin:0 15px 13px}
+@media(max-width:540px){.category-extras summary{flex-wrap:wrap}.category-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){.category-options{grid-template-columns:1fr}}
+</style></head><body>
+<header class="admin-header"><div class="shell"><a class="brand" href="index.html"><span class="brand-mark">✿</span><span class="brand-copy"><strong>StickerHaven<span class="brand-dot">.</span></strong><small>studio · inventory</small></span></a><div class="inventory-toplinks"><a class="text-link" href="shop.html">View public shop ↗</a><a class="text-link" href="studio.html">Back to Studio ↗</a></div></div></header>
+<main class="shell admin-main"><div class="inventory-intro"><div><p class="eyebrow">YOUR DESIGNS, YOUR STOREFRONT</p><h1>Made by Lindsey. <em>Listed by you.</em></h1><p>Upload your existing sticker designs, set the price and stock, and control what shows in the shop.</p></div><a href="shop.html" class="button button-outline">See the collection ↗</a></div>
+<section class="login-card inventory-login" id="product-login-panel"><h2>Owner sign in ♡</h2><p>Use the same account you use for StickerHaven's order dashboard.</p><form id="product-login"><label>Email<input name="email" type="email" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button class="button button-primary button-wide" type="submit">Sign in to my products ↗</button><p class="admin-error" id="product-login-error" role="alert"></p></form></section>
+<section id="inventory-dashboard" class="hidden"><div class="inventory-summary" id="inventory-summary">Loading listings…</div>
+<section class="quick-panel" id="quick-add" aria-labelledby="quick-heading">
+  <div class="quick-head"><div><p class="eyebrow">THE FAST WAY TO ADD STICKERS</p><h2 id="quick-heading">Select photos. <em>Publish.</em></h2><p>Add a whole batch in one go. Same price and main category across the batch; add extra categories if you like. Change names below if needed.</p></div><span class="quick-kicker">♡ 3 easy steps</span></div>
+  <div class="quick-steps">
+    <label>1. Sticker pictures <input id="quick-files" type="file" accept="image/png,image/jpeg,image/webp" multiple aria-describedby="quick-file-help"></label>
+    <label>2. Price each ($) <input id="quick-price" type="number" min="0.01" max="99999.99" step="0.01" inputmode="decimal" placeholder="4.00" required></label>
+    <label>3. Category <select id="quick-category" required><option value="">Choose category</option><option>Cute &amp; fun</option><option>Animals &amp; nature</option><option>Faith &amp; inspiration</option><option>Seasonal &amp; holidays</option><option>Names &amp; lettering</option><option>Business &amp; branding</option><option>TV Shows &amp; Movies</option><option>X-Mas</option><option>Mother&#x27;s Day / Mom Stickers</option><option>Father&#x27;s Day / Dad Stickers</option><option>Humor / Comedy</option><option>Reading / Book Lover</option><option>Naughty Stickers</option><option>Other</option></select></label>
+    <label>Stock (optional) <input id="quick-stock" type="number" min="0" max="999999" step="1" inputmode="numeric" placeholder="Made to order"></label>
+  </div>
+  <details class="category-extras" id="quick-extras" open><summary>Choose additional categories <span class="extras-note">Optional · select up to 3</span></summary><div class="category-options"><label class="category-chip"><input type="checkbox" name="quick-categories[]" value="Cute &amp; fun"> <span>Cute &amp; fun</span></label><label class="category-chip"><input type="checkbox" name="quick-categories[]" value="Animals &amp; nature"> <span>Animals &amp; nature</span></label><label class="category-chip"><input type="checkbox" name="quick-categories[]" value="Faith &amp; inspiration"> <span>Faith &amp; inspiration</span></label><label class="category-chip"><input type="checkbox" name="quick-categories[]" value="Seasonal &amp; holidays"> <span>Seasonal &amp; holidays</span></label><label class="category-chip"><input type="checkbox" name="quick-categories[]" value="Names &amp; lettering"> <span>Names &amp; lettering</span></label><label class="category-chip"><input type="checkbox" name="quick-categories[]" value="Business &amp; branding"> <span>Business &amp; branding</span></label><label class="category-chip"><input type="checkbox" name="quick-categories[]" value="TV Shows &amp; Movies"> <span>TV Shows &amp; Movies</span></label><label class="category-chip"><input type="checkbox" name="quick-categories[]" value="X-Mas"> <span>X-Mas</span></label><label class="category-chip"><input type="checkbox" name="quick-categories[]" value="Mother&#x27;s Day / Mom Stickers"> <span>Mother&#x27;s Day / Mom Stickers</span></label><label class="category-chip"><input type="checkbox" name="quick-categories[]" value="Father&#x27;s Day / Dad Stickers"> <span>Father&#x27;s Day / Dad Stickers</span></label><label class="category-chip"><input type="checkbox" name="quick-categories[]" value="Humor / Comedy"> <span>Humor / Comedy</span></label><label class="category-chip"><input type="checkbox" name="quick-categories[]" value="Reading / Book Lover"> <span>Reading / Book Lover</span></label><label class="category-chip"><input type="checkbox" name="quick-categories[]" value="Naughty Stickers"> <span>Naughty Stickers</span></label><label class="category-chip"><input type="checkbox" name="quick-categories[]" value="Other"> <span>Other</span></label></div><p class="category-tip">Your sticker appears in every selected category in the shop. Choose the main category above first.</p></details>
+  <p id="quick-file-help" class="quick-hint">PNG, JPG, or WEBP • 20 MB per original image • up to 20 at a time. Large catalog photos are optimized automatically. Product names are suggested from file names. Stock left blank means made to order.</p>
+  <div id="quick-product-list" class="quick-product-list" aria-live="polite"></div>
+  <div class="quick-actions"><button type="button" id="quick-publish" class="button button-primary" disabled>Publish selected stickers ↗</button><label><input type="checkbox" id="quick-draft"> Keep as drafts instead</label><button type="button" id="quick-clear" class="button button-outline">Clear photos</button></div>
+  <progress id="quick-progress" class="quick-progress hidden" max="100" value="0" aria-label="Batch upload progress"></progress>
+  <div id="quick-message" class="quick-message" role="status" aria-live="polite">Only signed-in owners can add or change products.</div>
+</section>
+<div class="inventory-workspace"><section class="inventory-form"><p class="eyebrow">ADD OR UPDATE A LISTING</p><h2 id="editor-title">Add a sticker</h2><p>Every product needs a photo. Save as a draft until it's ready, or publish it immediately.</p><form id="product-editor" enctype="multipart/form-data"><input type="hidden" name="id" id="product-id"><label>Product name *<input name="title" maxlength="100" required placeholder="e.g. Happy Daisy Vinyl Sticker"></label><label>Category *<select name="category" required><option value="">Choose category</option><option>Cute &amp; fun</option><option>Animals &amp; nature</option><option>Faith &amp; inspiration</option><option>Seasonal &amp; holidays</option><option>Names &amp; lettering</option><option>Business &amp; branding</option><option>TV Shows &amp; Movies</option><option>X-Mas</option><option>Mother&#x27;s Day / Mom Stickers</option><option>Father&#x27;s Day / Dad Stickers</option><option>Humor / Comedy</option><option>Reading / Book Lover</option><option>Naughty Stickers</option><option>Other</option></select></label><details class="category-extras" id="editor-extras" open><summary>Choose additional categories <span class="extras-note">Optional · select up to 3</span></summary><div class="category-options"><label class="category-chip"><input type="checkbox" name="categories[]" value="Cute &amp; fun"> <span>Cute &amp; fun</span></label><label class="category-chip"><input type="checkbox" name="categories[]" value="Animals &amp; nature"> <span>Animals &amp; nature</span></label><label class="category-chip"><input type="checkbox" name="categories[]" value="Faith &amp; inspiration"> <span>Faith &amp; inspiration</span></label><label class="category-chip"><input type="checkbox" name="categories[]" value="Seasonal &amp; holidays"> <span>Seasonal &amp; holidays</span></label><label class="category-chip"><input type="checkbox" name="categories[]" value="Names &amp; lettering"> <span>Names &amp; lettering</span></label><label class="category-chip"><input type="checkbox" name="categories[]" value="Business &amp; branding"> <span>Business &amp; branding</span></label><label class="category-chip"><input type="checkbox" name="categories[]" value="TV Shows &amp; Movies"> <span>TV Shows &amp; Movies</span></label><label class="category-chip"><input type="checkbox" name="categories[]" value="X-Mas"> <span>X-Mas</span></label><label class="category-chip"><input type="checkbox" name="categories[]" value="Mother&#x27;s Day / Mom Stickers"> <span>Mother&#x27;s Day / Mom Stickers</span></label><label class="category-chip"><input type="checkbox" name="categories[]" value="Father&#x27;s Day / Dad Stickers"> <span>Father&#x27;s Day / Dad Stickers</span></label><label class="category-chip"><input type="checkbox" name="categories[]" value="Humor / Comedy"> <span>Humor / Comedy</span></label><label class="category-chip"><input type="checkbox" name="categories[]" value="Reading / Book Lover"> <span>Reading / Book Lover</span></label><label class="category-chip"><input type="checkbox" name="categories[]" value="Naughty Stickers"> <span>Naughty Stickers</span></label><label class="category-chip"><input type="checkbox" name="categories[]" value="Other"> <span>Other</span></label></div><p class="category-tip">Your sticker appears in every selected category in the shop. Choose the main category above first.</p></details><label>Description<textarea name="description" maxlength="600" placeholder="Design details, dimensions, care notes…"></textarea></label><div class="pair"><label>Price per sticker ($) *<input name="price" type="number" min="0.01" max="99999.99" step="0.01" placeholder="3.50" required></label><label>Available stock<input name="stock" type="number" min="0" max="999999" step="1" placeholder="Blank = made to order"></label></div><label>Product photo (PNG, JPG, WEBP) *<input name="image" id="product-photo" type="file" accept="image/png,image/jpeg,image/webp"></label><div class="file-preview" id="product-photo-preview">Choose a photo to preview it here.</div><p class="inventory-helper">Up to 20 MB per original photo. Large catalog pictures are automatically resized for faster browsing. When editing a listing, leave the photo field empty to keep the current photo.</p><div class="checks"><label><input type="checkbox" name="published" checked> Publish in the shop</label><label><input type="checkbox" name="featured"> Lindsey’s pick</label></div><div class="form-actions"><button type="submit" class="button button-primary" id="save-product">Save sticker ↗</button><button type="button" class="button button-outline" id="clear-product">Clear / new sticker</button></div><div class="inventory-status" id="editor-status" role="status" aria-live="polite"></div></form></section>
+<section class="inventory-list-panel"><div class="admin-toolbar" style="margin-top:0"><div><p class="eyebrow">YOUR PRODUCT LIBRARY</p><h2>Sticker collection</h2><p>Click Edit to update a listing. Drafts stay hidden from customers.</p></div><button type="button" id="refresh-products" class="button button-outline">↻ Refresh</button></div><div class="inventory-list" id="inventory-list"><div class="inventory-empty">Loading your stickers…</div></div><div class="inventory-status" id="list-status" role="status"></div><button class="button button-outline" id="products-logout" type="button" style="margin-top:25px">Log out</button></section></div></section></main>
+<script>
+(()=>{'use strict';const $=s=>document.querySelector(s);let csrf='',products=[];const api=act=>'api/manage-products.php?action='+encodeURIComponent(act);const admin=act=>'api/admin.php?action='+encodeURIComponent(act);const mk=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=String(text);return x;};const price=c=>(c/100).toLocaleString('en-US',{style:'currency',currency:'USD'});const extraChecked=id=>[...document.querySelectorAll('#'+id+' input[type="checkbox"]:checked')].map(x=>x.value);
+function syncExtras(id,primary){const panel=$('#'+id);for(const input of panel.querySelectorAll('input[type="checkbox"]')){if(input.value===primary){input.checked=false;input.disabled=true;}else input.disabled=false;}}
+function fillExtras(id,additional,primary){for(const input of $('#'+id).querySelectorAll('input[type="checkbox"]'))input.checked=additional.includes(input.value)&&input.value!==primary;syncExtras(id,primary);}
+function wireExtras(id,primarySelector,msgSelector){const primary=$(primarySelector);primary.addEventListener('change',()=>syncExtras(id,primary.value));$('#'+id).addEventListener('change',e=>{if(e.target.type!=='checkbox')return;if(extraChecked(id).length>3){e.target.checked=false;$(msgSelector).textContent='Choose up to 3 additional categories (4 total).';}});syncExtras(id,primary.value);}
+wireExtras('quick-extras','#quick-category','#quick-message');
+wireExtras('editor-extras','#product-editor select[name="category"]','#editor-status');
+async function getJson(url,opts={}){
+  let res;
+  try {res=await fetch(url,{credentials:'same-origin',cache:'no-store',...opts});}
+  catch {throw new Error('Cannot connect to '+url+'. Check your connection and SiteGround security settings.');}
+  const contentType=res.headers.get('content-type')||'';
+  const body=await res.text();
+  let val;
+  try {val=JSON.parse(body);}
+  catch {
+    const reason=res.status===404?'The PHP file was not found in public_html/api/.':
+      res.status===403?'The server denied access (check SiteGround Security settings).':
+      res.status>=500?'The PHP script crashed (check SiteGround Error Log).':
+      contentType.includes('text/html')?'The server returned an HTML page instead of PHP JSON. Check the API file path or any redirects.':
+      'The server did not return valid JSON.';
+    throw new Error('Inventory API: HTTP '+res.status+' at '+url+'. '+reason);
+  }
+  if(!res.ok||!val.ok)throw new Error(val.error||('Inventory API returned HTTP '+res.status+' from '+url));
+  return val;
+}function showIn(signed){$('#product-login-panel').classList.toggle('hidden',signed);$('#inventory-dashboard').classList.toggle('hidden',!signed);}async function loadProducts(){try{const data=await getJson(api('list'));products=data.products||[];render();$('#list-status').textContent='Updated '+new Date().toLocaleTimeString();}catch(e){$('#list-status').textContent=e.message;if(/sign in/i.test(e.message))showIn(false);}}function render(){const publ=products.filter(p=>p.published);$('#inventory-summary').textContent=products.length+' total listing'+(products.length===1?'':'s')+'  ·  '+publ.length+' published  ·  '+(products.length-publ.length)+' drafts';const wrap=$('#inventory-list');wrap.replaceChildren();if(!products.length){wrap.append(mk('div','inventory-empty','No products yet! Add your first sticker using the form, then it will appear in your public shop.'));return;}for(const p of products){const item=mk('article','inventory-item');const img=mk('img');img.src=p.imageUrl;img.alt=p.title;const info=mk('div','inventory-item-info');info.append(mk('h3','',p.title),mk('strong','',price(p.priceCents)));const state=mk('span','inventory-pill'+(p.published?'':' draft'),p.published?'Published':'Draft');info.append(document.createTextNode('  '));info.append(state);info.append(mk('p','',(Array.isArray(p.categories)?p.categories.join(' · '):p.category)+' · '+(p.stock===null?'Made to order':p.stock===0?'Sold out':p.stock+' in stock')));const controls=mk('div','inventory-actions');const edit=mk('button','','Edit');edit.type='button';edit.addEventListener('click',()=>editProduct(p));const del=mk('button','delete','Delete');del.type='button';del.addEventListener('click',()=>remove(p));controls.append(edit,del);item.append(img,info,controls);wrap.append(item);}}
+// Catalog images only: preserve transparent PNGs and auto-shrink very large
+// photos before upload. The original customer artwork form is not affected.
+// Fallback to the original file if this browser cannot optimize it.
+async function prepareListingPhoto(file){
+  if(!file || file.size>20*1048576) throw new Error('Choose a product photo up to 20 MB.');
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)) throw new Error('Product photos must be JPG, PNG or WEBP.');
+  let url;
+  try{
+    url=URL.createObjectURL(file);
+    const image=await new Promise((resolve,reject)=>{
+      const img=new Image();
+      img.onload=()=>resolve(img);
+      img.onerror=()=>reject(new Error('Unable to read the photo.'));
+      img.src=url;
+    });
+    const width=image.naturalWidth, height=image.naturalHeight;
+    if(!width||!height) return file;
+    const maxSide=2000;
+    if(file.size<=2*1048576 && Math.max(width,height)<=maxSide) return file;
+    const scale=Math.min(1,maxSide/Math.max(width,height));
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.max(1,Math.round(width*scale));
+    canvas.height=Math.max(1,Math.round(height*scale));
+    const context=canvas.getContext('2d');
+    if(!context)return file;
+    context.imageSmoothingEnabled=true;
+    context.imageSmoothingQuality='high';
+    context.drawImage(image,0,0,canvas.width,canvas.height);
+    // Keep PNG in PNG format so transparent sticker artwork retains transparency.
+    const mime=file.type;
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,mime,mime==='image/png'?undefined:0.86));
+    if(!blob || blob.type!==mime || blob.size>=file.size || blob.size<100)return file;
+    return new File([blob],file.name,{type:mime,lastModified:file.lastModified});
+  }catch(error){
+    // A decode/canvas failure must not prevent an otherwise valid photo upload.
+    return file;
+  }finally{if(url)URL.revokeObjectURL(url);}
+}
+function editProduct(p){const f=$('#product-editor');f.reset();f.elements.id.value=p.id;f.elements.title.value=p.title;f.elements.description.value=p.description||'';f.elements.category.value=p.category;fillExtras('editor-extras',(p.categories||[p.category]).filter(c=>c!==p.category),p.category);f.elements.price.value=(p.priceCents/100).toFixed(2);f.elements.stock.value=p.stock===null?'':p.stock;f.elements.published.checked=!!p.published;f.elements.featured.checked=!!p.featured;$('#editor-title').textContent='Edit this sticker';$('#product-photo-preview').replaceChildren();const img=mk('img');img.src=p.imageUrl;img.alt=p.title;$('#product-photo-preview').append(img);$('#editor-status').textContent='Editing '+p.title+'. Upload a new photo only if you want to replace it.';window.scrollTo({top:180,behavior:'smooth'});}function clear(){const f=$('#product-editor');f.reset();f.elements.id.value='';fillExtras('editor-extras',[],f.elements.category.value);f.elements.published.checked=true;$('#editor-title').textContent='Add a sticker';$('#product-photo-preview').textContent='Choose a photo to preview it here.';$('#editor-status').textContent='';}$('#clear-product').addEventListener('click',clear);$('#product-photo').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>20*1024*1024){$('#editor-status').textContent='Choose a JPG, PNG, or WEBP photo smaller than 20 MB.';e.target.value='';return;}const url=URL.createObjectURL(f);const img=mk('img');img.alt='Selected product photo';img.src=url;img.onload=()=>URL.revokeObjectURL(url);$('#product-photo-preview').replaceChildren(img);});$('#product-editor').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,data=new FormData(f);data.append('csrf',csrf);const btn=$('#save-product');btn.disabled=true;btn.textContent='Saving…';$('#editor-status').textContent='Saving your sticker…';try{const upload=f.elements.image.files?.[0];if(upload){const prepared=await prepareListingPhoto(upload);data.set('image',prepared,prepared.name);}await getJson(api('save'),{method:'POST',body:data});clear();$('#editor-status').textContent='Saved! Your sticker listing is updated.';await loadProducts();}catch(err){$('#editor-status').textContent=err.message;}finally{btn.disabled=false;btn.textContent='Save sticker ↗';}});async function remove(p){if(!confirm('Permanently delete "'+p.title+'" from the shop? This cannot be undone.'))return;const data=new FormData();data.set('csrf',csrf);data.set('id',p.id);try{await getJson(api('delete'),{method:'POST',body:data});if($('#product-id').value===p.id)clear();await loadProducts();$('#list-status').textContent='Deleted '+p.title;}catch(err){$('#list-status').textContent=err.message;}}$('#refresh-products').addEventListener('click',loadProducts);$('#product-login').addEventListener('submit',async e=>{e.preventDefault();const btn=$('#product-login button');btn.disabled=true;$('#product-login-error').textContent='';try{const r=await getJson(admin('login'),{method:'POST',body:new FormData(e.target)});csrf=r.csrf;showIn(true);await loadProducts();}catch(err){$('#product-login-error').textContent=err.message;}finally{btn.disabled=false;}});$('#products-logout').addEventListener('click',async()=>{const data=new FormData();data.set('csrf',csrf);try{await getJson(admin('logout'),{method:'POST',body:data});csrf='';showIn(false);}catch(e){$('#list-status').textContent=e.message;}});
+// Super-quick batch uploader uses the SAME authenticated, CSRF-protected PHP endpoint
+// as the single-product editor. No public upload permissions are added.
+const quickList=$('#quick-product-list');
+const quickFile=$('#quick-files');
+const quickPublish=$('#quick-publish');
+const quickMessage=$('#quick-message');
+const quickProgress=$('#quick-progress');
+let quickItems=[];
+let quickBusy=false;
+function quickRemember(){
+  try{localStorage.setItem('stickerhaven-listing-defaults',JSON.stringify({
+    price:$('#quick-price').value,category:$('#quick-category').value,stock:$('#quick-stock').value,extras:extraChecked('quick-extras')
+  }));}catch(_){/* private browser mode: still works without local storage */}
+}
+try{const d=JSON.parse(localStorage.getItem('stickerhaven-listing-defaults')||'{}');
+  if(d.price)$('#quick-price').value=d.price;
+  if(d.category)[...$('#quick-category').options].some(o=>o.value===d.category&& (o.selected=true));
+  if(d.stock!==undefined)$('#quick-stock').value=d.stock;
+  if(Array.isArray(d.extras))fillExtras('quick-extras',d.extras.filter(x=>typeof x==='string').slice(0,3),$('#quick-category').value);
+}catch(_){}
+['#quick-price','#quick-category','#quick-stock','#quick-extras'].forEach(sel=>$(sel).addEventListener('change',quickRemember));
+function suggestedName(filename){
+  let name=filename.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').replace(/\b(?:img|dsc|photo|image|sticker)\b/gi,' ').replace(/\s+/g,' ').trim();
+  if(!name)name='New sticker';
+  return name.slice(0,100);
+}
+function quickRender(){
+  quickList.replaceChildren();
+  for(const item of quickItems){
+    const row=mk('div','quick-product');
+    const image=mk('img');image.src=item.url;image.alt='New product preview';row.append(image);
+    const titleLabel=mk('label','', 'Sticker name');
+    const title=mk('input');title.type='text';title.maxLength=100;title.required=true;title.value=item.title;
+    title.addEventListener('input',()=>{item.title=title.value;});titleLabel.append(title);row.append(titleLabel);
+    const size=mk('small','',item.file.name+' · '+(item.file.size/1048576).toFixed(1)+' MB');row.append(size);
+    const remove=mk('button','quick-remove','Remove');remove.type='button';remove.disabled=quickBusy;
+    remove.addEventListener('click',()=>{if(quickBusy)return;URL.revokeObjectURL(item.url);quickItems=quickItems.filter(i=>i!==item);quickRender();});
+    row.append(remove);quickList.append(row);
+  }
+  quickPublish.disabled=quickBusy||quickItems.length===0;
+  quickPublish.textContent=quickBusy?'Uploading…':'Publish '+quickItems.length+' sticker'+(quickItems.length===1?'':'s')+' ↗';
+}
+quickFile.addEventListener('change',()=>{
+  if(quickBusy)return;
+  const incoming=[...quickFile.files];quickFile.value='';
+  const errors=[];
+  for(const file of incoming){
+    if(quickItems.length>=100){errors.push('Limit: 100 photos per batch.');break;}
+    if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>20*1048576||file.size<100){
+      errors.push(file.name+' must be a JPG, PNG or WEBP under 20 MB.');continue;
+    }
+    quickItems.push({file,title:suggestedName(file.name),url:URL.createObjectURL(file)});
+  }
+  quickRender();
+  quickMessage.textContent=errors.length?errors.join('\n'):(quickItems.length+' selected. Check their names, then click Publish.');
+});
+function quickClear(){for(const item of quickItems)URL.revokeObjectURL(item.url);quickItems=[];quickRender();}
+$('#quick-clear').addEventListener('click',()=>{if(quickBusy)return;quickClear();quickMessage.textContent='Ready for the next batch.';});
+quickPublish.addEventListener('click',async()=>{
+  if(quickBusy||!quickItems.length)return;
+  const priceVal=$('#quick-price').value.trim(),stockVal=$('#quick-stock').value.trim(),cat=$('#quick-category').value;
+  if(!/^\d{1,5}(?:\.\d{1,2})?$/.test(priceVal)||Number(priceVal)<=0){quickMessage.textContent='Enter the price per sticker, such as 4.00.';$('#quick-price').focus();return;}
+  if(!cat){quickMessage.textContent='Choose a category.';$('#quick-category').focus();return;}
+  if(stockVal!==''&&(!/^\d{1,6}$/.test(stockVal)||Number(stockVal)>999999)){quickMessage.textContent='Stock must be a whole number, or blank for made-to-order.';return;}
+  if(quickItems.some(i=>i.title.trim().length<2)){quickMessage.textContent='Every sticker needs a name of at least 2 characters.';return;}
+  quickRemember();quickBusy=true;quickRender();
+  const done=[],failed=[];quickProgress.value=0;quickProgress.classList.remove('hidden');
+  const total=quickItems.length;
+  for(let i=0;i<total;i++){
+    const item=quickItems[i];
+    quickMessage.textContent='Saving '+(i+1)+' of '+total+': '+item.title+'…';
+    const data=new FormData();
+    data.set('csrf',csrf);data.set('title',item.title.trim());data.set('category',cat);
+    for(const extra of extraChecked('quick-extras')) data.append('categories[]',extra);
+    data.set('price',priceVal);data.set('stock',stockVal);data.set('description','');
+    if(!$('#quick-draft').checked)data.set('published','on');
+    try{const prepared=await prepareListingPhoto(item.file);data.set('image',prepared,prepared.name);await getJson(api('save'),{method:'POST',body:data});done.push(item);}
+    catch(e){failed.push({item,error:e.message});}
+    quickProgress.value=Math.round((i+1)/total*100);
+  }
+  for(const item of done)URL.revokeObjectURL(item.url);
+  quickItems=failed.map(f=>f.item);
+  quickBusy=false;quickRender();
+  quickMessage.textContent=done.length+' sticker'+(done.length===1?'':'s')+' saved!'+(failed.length?' '+failed.length+' failed; they are still selected so you can retry. '+failed.slice(0,3).map(f=>f.item.title+': '+f.error).join(' | '):' All done! Select more photos whenever you are ready.');
+  await loadProducts();
+});
+
+getJson(admin('session')).then(r=>{csrf=r.csrf;showIn(true);loadProducts();}).catch(()=>showIn(false));})();
+</script>
+
+
+<script>
+(() => {
+  "use strict";
+
+  const names = [
+    "Christmas",
+    "Political",
+    "90s",
+    "HomeSchool",
+    "Pride"
+  ];
+
+  const selects = document.querySelectorAll(
+    '#quick-category, #product-editor select[name="category"]'
+  );
+
+  for (const select of selects) {
+    // Rename the old option.
+    for (const option of select.options) {
+      if (option.value === "X-Mas") {
+        option.value = "Christmas";
+        option.textContent = "Christmas";
+      }
+    }
+
+    const other = [...select.options].find(
+      option => option.value === "Other"
+    );
+
+    for (const name of names) {
+      if ([...select.options].some(
+        option => option.value === name
+      )) continue;
+
+      const option = document.createElement("option");
+      option.value = name;
+      option.textContent = name;
+      select.insertBefore(option, other || null);
+    }
+  }
+
+  // Update optional additional-category checkboxes too.
+  const boxes = document.querySelectorAll(
+    "#quick-extras .category-options, " +
+    "#editor-extras .category-options"
+  );
+
+  for (const box of boxes) {
+    const existing = [
+      ...box.querySelectorAll('input[type="checkbox"]')
+    ];
+
+    for (const input of existing) {
+      if (input.value === "X-Mas") {
+        input.value = "Christmas";
+        const label = input.closest("label");
+        const text = label?.querySelector("span");
+        if (text) text.textContent = "Christmas";
+      }
+    }
+
+    const groupName = existing[0]?.name;
+    if (!groupName) continue;
+
+    const other = [...box.querySelectorAll("label")]
+      .find(label =>
+        label.querySelector("input")?.value === "Other"
+      );
+
+    for (const name of names) {
+      if ([...box.querySelectorAll("input")].some(
+        input => input.value === name
+      )) continue;
+
+      const label = document.createElement("label");
+      label.className = "category-chip";
+
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.name = groupName;
+      input.value = name;
+
+      const text = document.createElement("span");
+      text.textContent = name;
+
+      label.append(input, text);
+      box.insertBefore(label, other || null);
+    }
+  }
+})();
+</script>
+
+</body></html>

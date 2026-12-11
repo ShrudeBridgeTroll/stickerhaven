@@ -1,0 +1,12 @@
+# Editor / deploy credentials
+.vscode/sftp.json
+
+# Server logs
+php_errorlog
+*.log
+
+# Archives / backups
+*.zip
+
+# Large raw tax import data (>100 MB, exceeds GitHub limit)
+tax/data/WIB112026.csv

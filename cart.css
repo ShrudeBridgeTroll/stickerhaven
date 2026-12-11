@@ -1,0 +1,354 @@
+
+/* StickerHaven Shopping Cart — Phase 1 */
+
+.shop-intro {
+  flex-wrap: wrap;
+}
+
+.shop-cart-open {
+  border: 1px solid #c89a7c;
+  background: #fff8ed;
+  color: #7a412f;
+  border-radius: 9px;
+  padding: 12px 18px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.shop-cart-open:focus-visible,
+.cart-drawer button:focus-visible,
+.cart-drawer a:focus-visible,
+.cart-add-button:focus-visible {
+  outline: 3px solid #a76e4b;
+  outline-offset: 2px;
+}
+
+.cart-add-button {
+  width: 100%;
+  min-height: 42px;
+  border: 0;
+  border-radius: 8px;
+  background: #a45f46;
+  color: white;
+  font-weight: 800;
+  font-size: 12px;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+.cart-add-button:hover:not(:disabled) {
+  background: #864734;
+}
+
+.cart-add-button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.cart-backdrop:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  z-index: 2100;
+  background: #251d19b8;
+}
+
+.cart-backdrop[hidden],
+.cart-drawer[hidden] {
+  display: none !important;
+}
+
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2101;
+  width: min(480px, 100vw);
+  background: #fffaf5;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -12px 0 40px #120c0a40;
+  color: #4c382c;
+}
+
+.cart-drawer-header {
+  padding: 25px 24px 14px;
+  border-bottom: 1px solid #e7d9ca;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.cart-drawer-header h2 {
+  font: 700 33px Georgia, serif;
+  margin: 0;
+}
+
+.cart-drawer-header .eyebrow {
+  font-size: 10px;
+  margin: 0 0 4px;
+}
+
+.cart-close {
+  background: none;
+  border: 0;
+  font-size: 34px;
+  cursor: pointer;
+  color: #6b4334;
+  line-height: 1;
+}
+
+.cart-scroll {
+  padding: 16px 22px;
+  overflow: auto;
+  flex: 1;
+}
+
+.cart-empty {
+  padding: 35px 15px;
+  text-align: center;
+  color: #846e5e;
+}
+
+.cart-line {
+  display: grid;
+  grid-template-columns: 82px 1fr;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid #eee2d5;
+}
+
+.cart-line img {
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+  background: #f3e9dd;
+  border-radius: 8px;
+  padding: 6px;
+  box-sizing: border-box;
+}
+
+.cart-line h3 {
+  font: 700 17px Georgia, serif;
+  margin: 0 0 4px;
+}
+
+.cart-line-price {
+  font-size: 13px;
+  font-weight: 700;
+  color: #9e563a;
+  margin: 0 0 9px;
+}
+
+.cart-line-controls {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.cart-line-controls button {
+  border: 1px solid #d6c6b6;
+  background: white;
+  border-radius: 7px;
+  min-width: 30px;
+  min-height: 30px;
+  cursor: pointer;
+}
+
+.cart-line-controls button:disabled {
+  opacity: .3;
+  cursor: default;
+}
+
+.cart-line-controls .cart-remove {
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  color: #876150;
+  margin-left: 4px;
+}
+
+.cart-footer {
+  padding: 18px 24px 28px;
+  border-top: 1px solid #e7d9ca;
+}
+
+.cart-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 17px;
+}
+
+.cart-summary strong {
+  font: 700 25px Georgia, serif;
+  color: #a45f46;
+}
+
+.cart-caveat {
+  font-size: 11px;
+  color: #806b5b;
+  line-height: 1.6;
+}
+
+.cart-checkout {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 8px;
+  min-height: 48px;
+  background: #2f6654;
+  color: white;
+  font-weight: 800;
+}
+
+.cart-checkout:disabled {
+  background: #a1aaa2;
+  cursor: not-allowed;
+}
+
+.cart-feedback {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #806b5b;
+}
+
+.cart-custom-link {
+  font-size: 12px;
+  color: #9a563c;
+  text-decoration: underline;
+}
+
+@media (max-width: 560px) {
+  .shop-cart-open {
+    width: 100%;
+  }
+
+  .cart-drawer-header {
+    padding: 18px;
+  }
+
+  .cart-footer {
+    padding: 15px 20px 22px;
+  }
+
+  .cart-scroll {
+    padding: 12px 18px;
+  }
+}
+
+
+
+/* Tax quote panel */
+.sh-tax-panel {margin:12px 0;color:inherit;font-size:13px;}
+.sh-tax-panel .sh-tax-kicker {font-size:10px;letter-spacing:1px;font-weight:700;color:#935c48;margin:0 0 10px;}
+.sh-tax-panel label {display:block;font-weight:600;margin:0 0 9px;}
+.sh-tax-panel input,.sh-tax-panel select {display:block;width:100%;box-sizing:border-box;padding:9px;border:1px solid #d6c6b6;border-radius:8px;background:white;color:#4c382c;font:inherit;margin-top:4px;}
+.sh-address-grid {display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.sh-tax-panel [hidden] {display:none!important;}
+.sh-quote-button {width:100%;padding:10px;border:1px solid #a45f46;border-radius:8px;background:#fff8ed;color:#7a412f;font-weight:700;cursor:pointer;}
+.sh-quote-summary {border-top:1px solid #e7d9ca;margin-top:12px;padding-top:8px;}
+.sh-quote-summary>div {display:flex;justify-content:space-between;gap:12px;padding:5px 0;}
+.sh-quote-summary>div:last-child {border-top:1px solid #e7d9ca;font-size:17px;margin-top:5px;padding-top:8px;}
+.cart-footer {overflow-y:auto;min-height:0;max-height:70vh;flex-shrink:0;}
+
+/* ==========================================
+   STICKERHAVEN DELIVERY & CHECKOUT
+   ========================================== */
+
+.sh-tax-panel [hidden] {
+    display: none !important;
+}
+
+.sh-tax-panel h3 {
+    margin: 8px 0 18px;
+    font-size: 1.2rem;
+    color: #493d35;
+}
+
+.sh-customer {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.sh-customer p {
+    font-size: 0.78rem;
+    color: #786e64;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.sh-shipping-section {
+    margin: 16px 0;
+}
+
+.sh-shipping-options {
+    display: grid;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.sh-tax-panel .sh-shipping-option {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid #d9d2c5;
+    border-radius: 12px;
+    background: #fffdf9;
+    cursor: pointer;
+  transition: background 0.2s,
+            border-color 0.2s;
+}
+
+.sh-shipping-option:hover {
+    border-color: #8e9d82;
+    background: #f2f5ee;
+}
+
+.sh-tax-panel .sh-shipping-option input {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    margin: 0;
+    accent-color: #788c6d;
+}
+
+.sh-shipping-option strong {
+    color: #493d35;
+    font-size: 0.9rem;
+}
+
+.sh-shipping-option small {
+    color: #786e64;
+    font-size: 0.75rem;
+}
+
+.sh-shipping-option:has(input:checked) {
+    background: #edf2e8;
+    border-color: #788c6d;
+}
+
+.sh-final-total {
+    padding-top: 14px;
+    margin-top: 8px;
+    border-top: 1px solid #d9d2c5;
+    font-size: 1.15rem;
+    color: #a15f49;
+}
+
+.sh-tax-panel button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.sh-tax-panel input,
+.sh-tax-panel select {
+    box-sizing: border-box;
+    max-width: 100%;
+}

@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f8f4ed" />
+  <meta name="description" content="StickerHaven — thoughtful stickers, little keepsakes, and custom artwork made just for you. Upload a design and request your very own sticker order." />
+  <title>StickerHaven | Small Stickers, Big Vibes</title>
+  <link rel="icon" href="assets/flower.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css?v=1" />
+
+  <style>
+    /* Live homepage product catalog: scoped so the custom designer stays unchanged. */
+    .home-shop-heading{align-items:end}
+    .home-product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;min-height:240px}
+    .home-product-card{min-width:0;background:#fff;border:1px solid #e7ded2;border-radius:16px;overflow:hidden;box-shadow:0 9px 26px rgba(63,44,30,.055);display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease}
+    .home-product-card:hover{transform:translateY(-4px);box-shadow:0 18px 32px rgba(63,44,30,.11)}
+    .home-product-photo{display:block;position:relative;aspect-ratio:1/1;background:#f3e7d9;overflow:hidden}
+    .home-product-photo img{width:100%;height:100%;object-fit:contain;object-position:center;padding:12px;box-sizing:border-box;transition:transform .3s ease}
+    .home-product-photo:hover img{transform:scale(1.04)}
+    .home-product-badge{position:absolute;top:12px;left:12px;background:#fff9f0;color:#715b48;padding:5px 11px;border-radius:40px;font-weight:700;font-size:10px;letter-spacing:.04em}
+    .home-product-info{display:flex;flex-direction:column;flex:1;padding:17px 17px 18px;gap:9px}
+    .home-product-category{font-size:10px;color:#8b7465;font-weight:700;text-transform:uppercase;letter-spacing:.08em;line-height:1.4}
+    .home-product-name{font-family:'Playfair Display',Georgia,serif;font-size:21px;line-height:1.25;margin:0;overflow-wrap:anywhere}
+    .home-product-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:10px}
+    .home-product-price{font-size:17px;font-weight:700;white-space:nowrap;color:#3d332d}
+    .home-product-action{background:#64715b;color:white;padding:9px 13px;border-radius:999px;font-size:11px;font-weight:700;line-height:1.3;text-align:center}
+    .home-product-action:hover,.home-product-action:focus-visible{background:#4e5b47;color:white}
+    .home-product-action.soldout{background:#d8d0c6;color:#594f47;pointer-events:none}
+    .home-shop-message{grid-column:1/-1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;text-align:center;background:#f4eee5;border:1px dashed #d3c5b6;border-radius:16px;padding:42px 24px;color:#64574b;min-height:240px}
+    .home-shop-message strong{font-family:'Playfair Display',Georgia,serif;font-size:25px;color:#3d332d}
+    .home-shop-message a{color:#9b543d;text-decoration:underline;font-weight:700}
+    .home-shop-footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:20px;font-size:12px;color:#776b60}
+    .home-shop-footer a{font-weight:700;color:#a45a43}
+    @media(max-width:1000px){.home-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.home-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.home-product-info{padding:12px 11px 14px}.home-product-name{font-size:17px}.home-product-bottom{align-items:flex-start;flex-direction:column;gap:8px}.home-product-action{width:100%}.home-product-price{font-size:15px}.home-product-category{font-size:9px}.home-shop-footer{font-size:11px}}
+    @media(max-width:360px){.home-product-grid{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){.home-product-card,.home-product-photo img{transition:none}}
+  </style>
+
+</head>
+<body>
+  <div class="announcement"><span aria-hidden="true">✦</span> Handmade with heart • See us at local markets & shows <span aria-hidden="true">✦</span></div>
+  <header class="site-header" id="top">
+    <div class="shell header-main">
+      <a class="brand" href="#home" aria-label="StickerHaven home">
+        <span class="brand-mark" aria-hidden="true">✿</span>
+        <span class="brand-copy"><strong>StickerHaven<span class="brand-dot">.</span></strong><small>small stickers, big vibes</small></span>
+      </a>
+      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="shop.html">Shop stickers</a>
+        <a class="nav-feature" href="#design">Custom stickers</a>
+        <a href="#shows">Find us at shows</a>
+        <a href="#faq">FAQs</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-small button-outline desktop-action" href="#design">Start an order <span aria-hidden="true">↗</span></a>
+        <button class="menu-button" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-photo" role="img" aria-label="Cozy craft fair booth with handmade stickers, wood signs, plants and engraved cutting boards"></div>
+      <div class="hero-shade"></div>
+      <div class="shell hero-inner">
+        <div class="hero-content">
+          <p class="eyebrow eyebrow-light"><span aria-hidden="true">✳</span> STICKERS MADE PERSONAL</p>
+          <h1 id="hero-title">Little details.<br/><em>Big personality.</em></h1>
+          <p>Make your laptop, water bottle, business, or big moment feel a little more <i>you</i>. Shop creative sticker ideas or turn your own image into something special.</p>
+          <div class="hero-buttons"><a class="button button-primary" href="#design">Create my sticker <span aria-hidden="true">↗</span></a><a class="button button-light" href="shop.html">Shop ready-made stickers</a></div>
+          <div class="hero-note">Made with love • Customized for you • Local market favorite</div>
+        </div>
+      </div>
+      <div class="hero-label">YOUR ART. YOUR STORY. YOUR STICKER. <span>♥</span></div>
+    </section>
+
+    <section class="benefits shell" aria-label="Our promises">
+      <div class="benefit"><span class="benefit-icon">♡</span><div><strong>Made to feel like you</strong><small>Your artwork, photos & personal touches</small></div></div>
+      <div class="benefit"><span class="benefit-icon">✂</span><div><strong>Thoughtfully customized</strong><small>Sizes, shapes & finishing options</small></div></div>
+      <div class="benefit"><span class="benefit-icon">✿</span><div><strong>Small-business love</strong><small>Find Lindsey at local events</small></div></div>
+    </section>
+
+    <section class="section section-ideas" id="shop" aria-labelledby="featured-shop-title">
+      <div class="shell">
+        <div class="section-heading home-shop-heading">
+          <div>
+            <p class="eyebrow">FRESH FROM LINDSEY’S STUDIO</p>
+            <h2 id="featured-shop-title">Made to make you <em>smile.</em></h2>
+            <p class="intro">Real stickers from Lindsey's shop, updated automatically when she publishes something new.</p>
+          </div>
+          <a href="shop.html" class="text-link">Shop the whole collection <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="home-product-grid" id="home-featured-products" aria-live="polite" aria-busy="true">
+          <div class="home-shop-message">Finding Lindsey's latest stickers…</div>
+        </div>
+        <div class="home-shop-footer"><span>Ready-made sticker orders are requests for now. Lindsey will confirm availability and payment details.</span><a href="shop.html">See all stickers ↗</a></div>
+      </div>
+    </section>
+
+    <section class="design-section section" id="design" aria-labelledby="design-title">
+      <div class="shell">
+        <div class="design-heading"><div><p class="eyebrow">THE CUSTOM STICKER STUDIO</p><h2 id="design-title">Your idea. <em>Made to stick.</em></h2><p class="intro">Upload an image, play with the details, and send Lindsey your custom request. You'll get a confirmation and a personalized quote before anything is printed.</p></div><div class="steps"><span class="step active"><b>01</b> Design</span><span class="step-sep">—</span><span class="step"><b>02</b> Send request</span><span class="step-sep">—</span><span class="step"><b>03</b> Approve quote</span></div></div>
+        <div class="designer-layout">
+          <div class="designer-panel">
+            <form id="custom-order-form" enctype="multipart/form-data" novalidate>
+              <div class="form-section"><div class="form-section-head"><span class="section-number">01</span><div><h3>Bring your idea to life</h3><p>Start with an image or create a text-based sticker.</p></div></div>
+                <div class="upload-zone" id="upload-zone" tabindex="0" role="button" aria-label="Upload your artwork"><input type="file" name="artwork" id="artwork" accept="image/png,image/jpeg,image/webp,application/pdf,.pdf" aria-label="Choose artwork file" /><div class="upload-icon">↑</div><strong id="upload-title">Click or drop your artwork here</strong><small id="upload-description">PNG, JPG, WEBP, or PDF • Up to 12 MB • Optional for text-only designs</small><span class="upload-action">Choose a file</span></div>
+                <button type="button" class="remove-file hidden" id="remove-file">Remove selected file ✕</button>
+                <div class="input-group"><label for="design-type">What's this sticker for?</label><select id="design-type" name="designType"><option>Personal / just for fun</option><option>Photo stickers</option><option>Name & text stickers</option><option>Business labels</option><option>Party & event favors</option><option>Other custom idea</option></select></div>
+                <div class="input-group"><label for="overlay-text">Add a word, name, or message <span class="optional">(optional)</span></label><input id="overlay-text" name="overlayText" maxlength="65" placeholder="e.g. The Adventure Club" /></div>
+                <div class="two-up preview-controls"><div class="input-group"><label for="text-style">Text style</label><select name="textStyle" id="text-style"><option value="handwritten">Handwritten</option><option value="classic">Classic serif</option><option value="bold">Bold & modern</option></select></div><div class="input-group"><label for="text-color">Text color</label><div class="color-control"><input type="color" value="#754c3e" id="text-color" name="textColor" /><span id="color-hex">#754C3E</span></div></div></div>
+                <div class="slider-row"><label for="text-size">Text size</label><input type="range" id="text-size" name="textSize" min="16" max="60" value="31" /><output id="text-size-value">31</output></div>
+              </div>
+              <div class="form-section"><div class="form-section-head"><span class="section-number">02</span><div><h3>Choose your sticker details</h3><p>Make it a perfect little fit.</p></div></div>
+                <label class="option-label">Shape</label><div class="choice-grid choice-shapes" role="group" aria-label="Sticker shape"><label class="choice"><input type="radio" name="shape" value="Die-cut" checked /><span><i class="shape-icon icon-diecut"></i>Die-cut</span></label><label class="choice"><input type="radio" name="shape" value="Circle" /><span><i class="shape-icon icon-circle"></i>Circle</span></label><label class="choice"><input type="radio" name="shape" value="Square" /><span><i class="shape-icon icon-square"></i>Square</span></label><label class="choice"><input type="radio" name="shape" value="Rounded" /><span><i class="shape-icon icon-rounded"></i>Rounded</span></label></div>
+                <div class="two-up"><div class="input-group"><label for="sticker-size">Approximate size</label><select name="size" id="sticker-size"><option value="2">2 × 2 inches</option><option value="3" selected>3 × 3 inches</option><option value="4">4 × 4 inches</option><option value="5">5 × 5 inches</option><option value="custom">Other size — describe below</option></select></div><div class="input-group"><label for="sticker-quantity">Quantity</label><select name="quantity" id="sticker-quantity"><option value="10">10 stickers</option><option value="25" selected>25 stickers</option><option value="50">50 stickers</option><option value="100">100 stickers</option><option value="250">250 stickers</option><option value="custom">Other quantity — describe below</option></select></div></div>
+                <label class="option-label">Finish</label><div class="finish-grid"><label class="choice finish-choice"><input type="radio" name="finish" value="Matte" checked/><span><b>Matte</b><small>Soft & smooth</small></span></label><label class="choice finish-choice"><input type="radio" name="finish" value="Glossy"/><span><b>Glossy</b><small>Bright & shiny</small></span></label><label class="choice finish-choice"><input type="radio" name="finish" value="Holographic"/><span><b>Holographic</b><small>A little extra sparkle</small></span></label></div>
+                <label class="toggle-row"><input type="checkbox" name="weatherproof" id="weatherproof" value="yes"/><span class="toggle-switch"></span><span><b>Ask about weather-resistant material</b><small>For water bottles, outdoor use & extra durability</small></span></label>
+                <div class="input-group"><label for="notes">Anything else Lindsey should know? <span class="optional">(optional)</span></label><textarea name="notes" id="notes" rows="3" maxlength="2000" placeholder="Colors, exact dimensions, cut lines, event date, or special instructions..."></textarea></div>
+              </div>
+              <div class="form-section"><div class="form-section-head"><span class="section-number">03</span><div><h3>Where should we reach you?</h3><p>We'll send your quote to the email below.</p></div></div>
+                <div class="two-up"><div class="input-group"><label for="customer-name">Your name <span class="required">*</span></label><input name="name" id="customer-name" placeholder="Full name" maxlength="100" autocomplete="name" required /></div><div class="input-group"><label for="customer-email">Email address <span class="required">*</span></label><input name="email" id="customer-email" type="email" placeholder="hello@example.com" autocomplete="email" maxlength="200" required /></div></div>
+                <div class="two-up"><div class="input-group"><label for="customer-phone">Phone <span class="optional">(optional)</span></label><input name="phone" id="customer-phone" type="tel" placeholder="(555) 123-4567" autocomplete="tel" maxlength="30" /></div><div class="input-group"><label for="needed-by">Needed by <span class="optional">(optional)</span></label><input name="neededBy" id="needed-by" type="date" /></div></div>
+                <label class="option-label">How would you like to receive your order?</label><div class="fulfillment-grid"><label class="choice fulfill-choice"><input type="radio" name="fulfillment" value="Shipping" checked/><span><b>↗ &nbsp; Ship to me</b><small>Shipping is quoted separately</small></span></label><label class="choice fulfill-choice"><input type="radio" name="fulfillment" value="Local show pickup"/><span><b>♡ &nbsp; Show pickup</b><small>Arrange at a local market</small></span></label></div>
+                <div class="input-group pickup-detail hidden" id="pickup-detail"><label for="pickup-show">Which show or area?</label><input name="pickupShow" id="pickup-show" placeholder="Show name or preferred pickup area" list="show-options" maxlength="120" /><datalist id="show-options"></datalist></div>
+                <label class="check-legal"><input type="checkbox" id="ownership" name="ownership" required /><span>I own this artwork or have permission to have it reproduced, and I understand this is a quote request, not a paid order. <span class="required">*</span></span></label>
+                <div class="honeypot" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+              </div>
+              <div class="submit-area"><p><strong>No payment today.</strong> Lindsey will review your request, confirm the design and final price, and contact you before production.</p><button type="submit" class="button button-primary button-wide" id="submit-order">Send my custom request <span aria-hidden="true">↗</span></button><div class="form-feedback" id="form-feedback" role="status" aria-live="polite"></div></div>
+            </form>
+          </div>
+          <aside class="preview-column" aria-label="Live sticker preview and order summary"><div class="preview-card"><div class="preview-heading"><div><p class="eyebrow">A LITTLE SNEAK PEEK</p><h3>Your sticker preview</h3></div><span class="preview-star">✳</span></div><div class="preview-stage" id="preview-stage"><div class="stage-doodles" aria-hidden="true">✦&nbsp; ♡</div><div class="sticker-preview shape-diecut" id="sticker-preview"><div class="sticker-inner" id="sticker-inner"><img id="uploaded-preview" alt="Uploaded sticker artwork preview" class="hidden"/><div id="placeholder-art" class="placeholder-art"><img src="assets/flower.svg" alt="" /><span>your happy<br/>little design</span></div><div id="preview-overlay-text" class="preview-overlay-text hidden"></div></div></div><small class="stage-caption">Illustrative mockup • final die-cut outline is confirmed with you</small></div><div class="preview-edit"><label for="image-scale">Artwork zoom <output id="image-scale-value">100%</output></label><input type="range" min="60" max="180" value="100" id="image-scale" /><label for="image-rotate">Artwork rotation <output id="image-rotate-value">0°</output></label><input type="range" min="-45" max="45" value="0" id="image-rotate" /></div><div class="summary"><h4>Your request summary</h4><div><span>Shape</span><strong id="summary-shape">Die-cut</strong></div><div><span>Size</span><strong id="summary-size">3 × 3 in</strong></div><div><span>Finish</span><strong id="summary-finish">Matte</strong></div><div><span>Quantity</span><strong id="summary-quantity">25</strong></div><div><span>Delivery</span><strong id="summary-fulfillment">Shipping</strong></div><div class="estimate-note"><span>Pricing</span><strong>Personalized quote</strong></div><p>We review your artwork, materials and quantity so you receive an accurate price before committing.</p></div></div><p class="preview-aside">♡ Need help with artwork? Describe your idea in the notes and Lindsey can review what's possible.</p></aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section story-section" id="story"><div class="shell story-grid"><div class="story-photo"><img src="assets/booth.webp" alt="StickerHaven-style craft show booth with colorful sticker sheets and handmade goods" loading="lazy"/><div class="photo-stamp">made with<br/><strong>♡</strong><br/>love</div></div><div class="story-text"><p class="eyebrow">BEHIND THE BOOTH</p><h2>A little shop with a <em>lot of heart.</em></h2><p>Some businesses start with a storefront. Ours starts with a creative idea, a craft-show table, and the joy of making something meaningful for someone else.</p><p>Whether you're dreaming up labels for your small business, remembering a special moment, or just wanting a sticker that makes you smile, we'd love to help bring it to life.</p><a href="#shows" class="button button-outline">Come say hello at a show <span aria-hidden="true">↗</span></a><small>Photo is a booth inspiration image; replace with Lindsey's actual booth photos anytime.</small></div></div></section>
+
+    <section class="section shows-section" id="shows"><div class="shell"><div class="shows-panel"><div class="shows-sparkle">✳</div><div><p class="eyebrow eyebrow-light">WE LOVE MEETING YOU IRL</p><h2>Catch us out <em>in the wild.</em></h2><p>StickerHaven loves a good craft market. Shop in person, talk through a custom idea, or arrange pickup at an upcoming show.</p><div class="show-status" id="show-status"><span class="status-dot"></span> Next market dates will be announced here</div><div class="show-event-list" id="show-event-list" aria-live="polite"></div></div><a href="#design" class="button button-cream">Plan a show pickup <span aria-hidden="true">↗</span></a></div></div></section>
+
+    <section class="section faq-section" id="faq"><div class="shell faq-grid"><div><p class="eyebrow">GOOD QUESTIONS, GREAT STICKERS</p><h2>Wondering about <em>something?</em></h2><p class="intro">Here's how our custom sticker requests work.</p><a class="text-link" href="#design" id="email-link">Send us your question <span aria-hidden="true">↗</span></a></div><div class="faq-list"><details open><summary>Can I upload my own photo or artwork?</summary><p>Yes! PNG, JPG, WEBP and PDF files up to 12 MB are accepted. You can also request a text-only sticker without uploading an image.</p></details><details><summary>Do I pay when I send my design?</summary><p>No. This is a custom quote request. Lindsey reviews the artwork and options, then confirms availability, a proof if needed, and final pricing before asking for payment.</p></details><details><summary>Can I request different sizes or quantities?</summary><p>Absolutely. Choose a common size or quantity, or pick “Other” and tell us what you need in the notes. Special cuts and finishes can be quoted individually.</p></details><details><summary>Are all stickers dishwasher-safe or weatherproof?</summary><p>No material is guaranteed for a particular use without confirmation. Tell us if your stickers need extra water or outdoor resistance so Lindsey can recommend suitable materials and care instructions.</p></details><details><summary>Can I pick up at a craft show?</summary><p>Choose “Show pickup” and describe your preferred location or event. Lindsey will confirm pickup arrangements when responding to your request.</p></details></div></div></section>
+
+    <section class="end-banner"><div class="shell"><span aria-hidden="true">✿</span><strong>YOUR IDEA LOOKS GOOD ON A STICKER.</strong><a href="#design">Let's make it happen ↗</a></div></section>
+  </main>
+  <footer class="footer"><div class="shell footer-main"><div><a class="brand footer-brand" href="#home"><span class="brand-mark">✿</span><span class="brand-copy"><strong>StickerHaven<span class="brand-dot">.</span></strong><small>small stickers, big vibes</small></span></a><p>Custom stickers, little joys, and heartfelt keepsakes. A handmade dream by Lindsey.</p></div><div><h4>Explore</h4><a href="shop.html">Shop ready-made stickers</a><a href="#design">Create your own</a><a href="#shows">Upcoming shows</a></div><div><h4>Need help?</h4><a href="#faq">FAQs</a><a href="#design">Custom quote</a><a href="#design" id="footer-email">Contact us</a></div><div><h4>Find us</h4><p>At local craft fairs & pop-up markets.<br/>Follow us for new show dates.</p><span class="footer-heart">♡</span></div></div><div class="shell footer-bottom"><span>© <span id="copyright-year">2026</span> StickerHaven. Made with heart.</span><span>Art with a personal touch ✦</span><a href="privacy.html">Privacy</a></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js?v=1" defer></script>
+
+  <script>
+    (() => {
+      'use strict';
+      const grid = document.getElementById('home-featured-products');
+      if (!grid) return;
+      const money = cents => (Number(cents) / 100).toLocaleString('en-US', {style:'currency',currency:'USD'});
+      function node(tag, className, content) {
+        const element = document.createElement(tag);
+        if (className) element.className = className;
+        if (content !== undefined) element.textContent = String(content);
+        return element;
+      }
+      function message(title, body, linkLabel, linkHref) {
+        const area = node('div', 'home-shop-message');
+        area.append(node('strong', '', title), node('span', '', body));
+        if (linkLabel) {
+          const link = node('a', '', linkLabel);
+          link.href = linkHref;
+          area.append(link);
+        }
+        grid.replaceChildren(area);
+      }
+      async function loadFeatured() {
+        try {
+          const response = await fetch('api/products.php', {cache:'no-store'});
+          if (!response.ok) throw new Error('The catalog is unavailable');
+          const payload = await response.json();
+          if (!payload.ok || !Array.isArray(payload.products)) throw new Error('The catalog is unavailable');
+          // The API already sorts featured products first, followed by newest.
+          const products = payload.products.filter(product =>
+            product && typeof product.id === 'string' && typeof product.title === 'string' &&
+            typeof product.imageUrl === 'string' && Number.isFinite(Number(product.priceCents))
+          ).slice(0, 4);
+          grid.replaceChildren();
+          if (!products.length) {
+            message('Fresh designs are on their way!', 'Lindsey is adding her stickers. You can still create a custom sticker today.', 'Design your own ↗', '#design');
+            return;
+          }
+          for (const product of products) {
+            const soldOut = product.stock === 0;
+            const url = 'shop.html?product=' + encodeURIComponent(product.id);
+            const card = node('article','home-product-card');
+            const photo = node('a','home-product-photo');
+            photo.href = url;
+            photo.setAttribute('aria-label','View '+product.title);
+            const image = node('img');
+            image.src = product.imageUrl;
+            image.alt = product.title + ' sticker';
+            image.loading = 'lazy';
+            photo.append(image);
+            if (product.featured) photo.append(node('span','home-product-badge','Lindsey’s pick'));
+            const content = node('div','home-product-info');
+            const cats = Array.isArray(product.categories) && product.categories.length ? product.categories : [product.category || 'Sticker'];
+            content.append(node('span','home-product-category',cats.slice(0,2).join(' · ')));
+            const title = node('h3','home-product-name');
+            const titleLink = node('a','',product.title);
+            titleLink.href = url;
+            title.append(titleLink);
+            content.append(title);
+            const bottom = node('div','home-product-bottom');
+            bottom.append(node('span','home-product-price',money(product.priceCents)));
+            const cta = node('a','home-product-action'+(soldOut?' soldout':''),soldOut?'Sold out':'View & order ↗');
+            cta.href = url;
+            if (soldOut) { cta.setAttribute('aria-disabled','true');cta.tabIndex=-1; }
+            bottom.append(cta);
+            content.append(bottom);
+            card.append(photo,content);
+            grid.append(card);
+          }
+        } catch (error) {
+          message('The shop is taking a moment', 'You can still browse Lindsey’s full sticker collection.', 'Open the sticker shop ↗', 'shop.html');
+        } finally {
+          grid.setAttribute('aria-busy','false');
+        }
+      }
+      loadFeatured();
+    })();
+  </script>
+
+
+
+<!-- StickerHaven: swipeable category stacks -->
+<style>
+  #shop .category-stacks-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+  #shop .stack-panel {min-width:0;display:flex;flex-direction:column;padding:16px;background:#fffaf3;border:1px solid #e8ded3;border-radius:18px;box-shadow:0 12px 28px #4b34220d}
+  #shop .stack-head {display:flex;justify-content:space-between;align-items:start;gap:10px;min-height:63px}
+  #shop .stack-head h3 {font-family:Georgia,serif;font-size:20px;line-height:1.15;margin:0;color:#49372d}
+  #shop .stack-head small {font-size:10px;color:#8f7765;white-space:nowrap}
+  #shop .stack-scene {position:relative;isolation:isolate;margin:10px 12px 24px 3px;touch-action:pan-y}
+  #shop .stack-scene::before,#shop .stack-scene::after {content:"";position:absolute;inset:0;border-radius:14px;border:1px solid #e1d3c5;z-index:-1;pointer-events:none}
+  #shop .stack-scene::before {background:#e6ded1;transform:translate(10px,11px) rotate(4deg)}
+  #shop .stack-scene::after {background:#f6ecdf;transform:translate(5px,5px) rotate(2deg)}
+  #shop .stack-link {display:block;border:1px solid #e5d7c9;border-radius:14px;overflow:hidden;background:#fff;text-decoration:none;color:#49372d;box-shadow:0 8px 24px #3626181c}
+  #shop .stack-link:focus-visible,#shop .stack-arrow:focus-visible {outline:3px solid #a16d4d;outline-offset:3px}
+  #shop .stack-picture {aspect-ratio:1;display:grid;place-items:center;background:#f6eee4;padding:13px}
+  #shop .stack-picture img {display:block;width:100%;height:100%;object-fit:contain;object-position:center;user-select:none;-webkit-user-drag:none}
+  #shop .stack-details {padding:11px 12px;display:flex;flex-direction:column;gap:4px;min-height:65px}
+  #shop .stack-name {font-size:12px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+  #shop .stack-price {font-size:12px;font-weight:700;color:#a15d42}
+  #shop .stack-controls {display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto}
+  #shop .stack-buttons {display:flex;gap:7px}
+  #shop .stack-arrow {display:grid;place-items:center;width:35px;height:35px;border:1px solid #d8c3b0;border-radius:50%;background:white;color:#76513d;font-size:20px;cursor:pointer}
+  #shop .stack-arrow:disabled {opacity:.3;cursor:default}
+  #shop .stack-position {font-size:11px;color:#897667}
+  #shop .stack-fallback {grid-column:1/-1;padding:24px;border-radius:14px;background:#fffaf3}
+  @media(max-width:1060px){#shop .category-stacks-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:560px){#shop .category-stacks-grid{grid-template-columns:1fr}#shop .stack-panel{max-width:450px;width:100%;margin:auto;box-sizing:border-box}}
+</style>
+<script>
+(() => {
+  const section = document.querySelector('#shop');
+  const grid = section?.querySelector('#category-grid, #home-featured-products');
+  if (!grid) return;
+  grid.classList.add('category-stacks-grid');
+  const heading = section.querySelector('.section-heading h2');
+  const intro = section.querySelector('.section-heading .intro');
+  if (heading) heading.textContent = 'A little something for everyone.';
+  if (intro) intro.textContent = 'Swipe through stickers in each category. Tap a design to view it in the shop.';
+  const make = (tag, cls, text) => {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  };
+  function buildStack(category, products) {
+    let active = 0, suppressClickUntil = 0, startX = 0, startY = 0;
+    const panel = make('article','stack-panel');
+    const head = make('div','stack-head');
+    head.append(make('h3','',category),make('small','',`${products.length} designs`));
+    const scene = make('div','stack-scene');
+    const link = make('a','stack-link');
+    const picture = make('div','stack-picture');
+    const img = make('img'); img.draggable = false;
+    picture.append(img);
+    const details = make('div','stack-details');
+    const name = make('span','stack-name');
+    const price = make('span','stack-price');
+    details.append(name,price);
+    link.append(picture,details); scene.append(link);
+    const controls = make('div','stack-controls');
+    const buttons = make('div','stack-buttons');
+    const prev = make('button','stack-arrow','‹');
+    const next = make('button','stack-arrow','›');
+    prev.type = next.type = 'button';
+    prev.setAttribute('aria-label',`Previous ${category} sticker`);
+    next.setAttribute('aria-label',`Next ${category} sticker`);
+    buttons.append(prev,next);
+    const position = make('span','stack-position');
+    position.setAttribute('aria-live','polite');
+    controls.append(buttons,position);
+    panel.append(head,scene,controls);
+    function render() {
+      const p = products[active];
+      img.src = p.imageUrl;
+      img.alt = `${p.title} sticker`;
+      name.textContent = p.title;
+      price.textContent = (Number(p.priceCents)/100).toLocaleString('en-US',{style:'currency',currency:'USD'});
+      link.href = `shop.html?product=${encodeURIComponent(p.id)}`;
+      link.setAttribute('aria-label',`View ${p.title} in shop`);
+      position.textContent = `${active+1} / ${products.length}`;
+      prev.disabled = next.disabled = products.length < 2;
+    }
+    function advance(direction) {active=(active+direction+products.length)%products.length;render()}
+    prev.addEventListener('click',()=>advance(-1));
+    next.addEventListener('click',()=>advance(1));
+    scene.addEventListener('touchstart',e=>{
+      if(e.touches.length!==1)return;
+      startX=e.touches[0].clientX;startY=e.touches[0].clientY;
+    },{passive:true});
+    scene.addEventListener('touchend',e=>{
+      if(products.length<2||!e.changedTouches.length)return;
+      const dx=e.changedTouches[0].clientX-startX;
+      const dy=e.changedTouches[0].clientY-startY;
+      if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.25){
+        suppressClickUntil=Date.now()+450;advance(dx<0?1:-1);
+      }
+    },{passive:true});
+    link.addEventListener('click',e=>{if(Date.now()<suppressClickUntil)e.preventDefault()});
+    render();return panel;
+  }
+  async function load() {
+    try {
+      const response = await fetch('api/products.php',{cache:'no-store'});
+      if(!response.ok)throw Error('Shop unavailable');
+      const data = await response.json();
+      if(!data.ok||!Array.isArray(data.products))throw Error('Invalid catalog');
+      const groups = new Map();
+      for(const p of data.products){
+        if(!p?.id||!p.title||!p.imageUrl||!Number.isFinite(Number(p.priceCents))||p.stock===0)continue;
+        const cats=Array.isArray(p.categories)&&p.categories.length?p.categories:[p.category];
+        for(const cat of new Set(cats)){
+          if(typeof cat!=='string'||!cat.trim())continue;
+          if(!groups.has(cat))groups.set(cat,[]);
+          groups.get(cat).push(p);
+        }
+      }
+      const top=[...groups.entries()].sort((a,b)=>b[1].length-a[1].length).slice(0,4);
+      if(!top.length)throw Error('No published stickers yet');
+      grid.replaceChildren(...top.map(([cat,items])=>buildStack(cat,[...items].sort((a,b)=>Number(!!b.featured)-Number(!!a.featured)))));
+    }catch(e){
+      const note=make('div','stack-fallback','Stickers are being added. ');
+      const link=make('a','','Browse the full shop ↗');link.href='shop.html';note.append(link);
+      grid.replaceChildren(note);
+    }
+  }
+  load();
+})();
+</script>
+<!-- End StickerHaven category stacks -->
+
+
+
+
+</body>
+</html>

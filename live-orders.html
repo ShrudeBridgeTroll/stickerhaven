@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<meta name="robots" content="noindex, nofollow">
+
+<meta name="referrer" content="no-referrer">
+
+<title>Live Orders | StickerHaven Studio</title>
+
+<style>
+
+:root {
+    --cream: #f3eee7;
+    --paper: #fffdfa;
+    --sage: #e7ebdd;
+    --clay: #95523c;
+    --ink: #49372d;
+    --border: #e6d9ce;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: var(--sage);
+    padding: 25px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h1 {
+    margin: 0;
+    font-family: Georgia, serif;
+    color: var(--clay);
+}
+
+header small {
+    display: block;
+    margin-top: 6px;
+}
+
+.header-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+main {
+    max-width: 1400px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+h1, h2, h3 {
+    font-family: Georgia, serif;
+}
+
+.kicker {
+    color: var(--clay);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin: 25px 0;
+}
+
+button, .button {
+    background: var(--clay);
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+input, select {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 14px;
+    min-width: 0;
+}
+
+#search {
+    flex: 1;
+    min-width: 180px;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(165px, 1fr));
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.metric {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.metric small {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.metric strong {
+    color: var(--clay);
+    font-family: Georgia, serif;
+    font-size: 28px;
+}
+
+.notice {
+    background: var(--sage);
+    padding: 18px;
+    border-radius: 9px;
+    margin: 15px 0;
+    line-height: 1.6;
+}
+
+.order {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 18px;
+    overflow: hidden;
+}
+
+.order-head {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.order-head h3 {
+    margin: 0 0 8px;
+}
+
+.order-body {
+    padding: 22px;
+    border-top: 1px solid var(--border);
+}
+
+.order-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.info {
+    background: var(--cream);
+    padding: 18px;
+    border-radius: 9px;
+    overflow-wrap: anywhere;
+}
+
+.info h3 {
+    margin-top: 0;
+}
+
+.info p {
+    line-height: 1.6;
+}
+
+.delivery-service {
+    padding: 16px;
+    background: var(--sage);
+    border: 1px solid #ccd7c1;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.delivery-service strong {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.delivery-service p {
+    margin: 6px 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.test-notice {
+    background: #f7e4c9;
+    border: 1px solid #e3c498;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.item {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.item img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    background: white;
+    border-radius: 7px;
+}
+
+.item-description {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.item-description small {
+    display: block;
+    margin-top: 6px;
+}
+
+.amount {
+    white-space: nowrap;
+    font-weight: bold;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 0;
+}
+
+.grand-total {
+    border-top: 2px solid var(--clay);
+    color: var(--clay);
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.controls {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    align-items: end;
+    margin-top: 20px;
+}
+
+.controls label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 13px;
+}
+
+.status {
+    display: inline-block;
+    background: var(--sage);
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status.hold {
+    background: #f4dfcb;
+}
+
+.status.completed {
+    background: #dbe8d3;
+}
+
+.status.shipped {
+    background: #dce7e9;
+}
+
+.status.test {
+    background: #f7e4c9;
+}
+
+.shipping-note {
+    color: #746052;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.empty {
+    padding: 60px 20px;
+    text-align: center;
+    background: var(--paper);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+}
+
+.error {
+    color: #a12c32;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+footer {
+    text-align: center;
+    color: var(--clay);
+    padding: 30px;
+    font-family: Georgia, serif;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+
+    main {
+        padding: 20px 12px;
+    }
+
+    .order-body {
+        padding: 16px;
+    }
+
+    .controls {
+        grid-template-columns: 1fr;
+    }
+
+    .toolbar input,
+    .toolbar select,
+    .toolbar button {
+        width: 100%;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div>
+
+        <h1>✿ StickerHaven Studio</h1>
+
+        <small>
+            One little creation at a time.
+        </small>
+
+    </div>
+
+    <div class="header-links">
+
+        <a href="/shipping-manager.html"
+           class="button">
+
+            Shipping Manager
+
+        </a>
+
+        <a href="/admin.html"
+           class="button">
+
+            ← Back to Studio
+
+        </a>
+
+    </div>
+
+</header>
+
+<main>
+
+    <div class="kicker">
+        PRODUCTION · REAL CUSTOMER ORDERS
+    </div>
+
+    <h1>Live Order Manager</h1>
+
+    <p>
+        Manage your little creations,
+        from the first purchase to the final delivery.
+    </p>
+
+    <div id="feedback"
+         class="notice"
+         role="status">
+
+        Connecting to Studio…
+
+    </div>
+
+    <section id="dashboard" hidden>
+
+        <div id="metrics" class="metrics"></div>
+
+        <div class="notice">
+
+            These totals represent gross verified
+            payments before refunds and Square fees.
+            Sandbox orders are excluded.
+
+            Administrator production test payments
+            use real money and are included.
+
+        </div>
+
+        <div class="toolbar">
+
+            <input id="search"
+                   type="search"
+                   aria-label="Search orders"
+                   placeholder="Search orders on this page…">
+
+            <select id="filter"
+                    aria-label="Filter order status">
+
+                <option value="all">All statuses</option>
+                <option value="new">New</option>
+                <option value="processing">Processing</option>
+                <option value="ready">Ready</option>
+                <option value="shipped">Shipped</option>
+                <option value="completed">Completed</option>
+                <option value="hold">On hold</option>
+
+            </select>
+
+            <select id="delivery-filter"
+                    aria-label="Filter delivery method">
+
+                <option value="all">All delivery methods</option>
+                <option value="standard_envelope">
+                    Standard envelope
+                </option>
+                <option value="tracked_bubble_mailer">
+                    Tracked shipping
+                </option>
+                <option value="pickup">Local pickup</option>
+                <option value="shipping">
+                    Other shipping
+                </option>
+
+            </select>
+
+            <button id="refresh" type="button">
+
+                ↻ Refresh Orders
+
+            </button>
+
+        </div>
+
+        <div id="orders"></div>
+
+        <div class="pagination">
+
+            <button id="previous" type="button">
+                Previous
+            </button>
+
+            <span id="page-label">Page 1</span>
+
+            <button id="next" type="button">
+                Next
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+
+    Made with heart. ♡
+
+</footer>
+
+<script>
+
+'use strict';
+
+const $ = id => document.getElementById(id);
+
+let csrf = '';
+let orders = [];
+let summary = {};
+let page = 1;
+let pageSize = 100;
+let loading = false;
+let saving = false;
+
+const expandedOrders = new Set();
+
+const statuses = [
+    ['new', 'New'],
+    ['processing', 'Processing'],
+    ['ready', 'Ready'],
+    ['shipped', 'Shipped'],
+    ['completed', 'Completed'],
+    ['hold', 'On hold']
+];
+
+const carriers = [
+    '',
+    'USPS',
+    'UPS',
+    'FedEx',
+    'Other'
+];
+
+// ==========================================
+// FORMATTING HELPERS
+// ==========================================
+
+function money(cents) {
+
+    return new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD'
+    }).format((Number(cents) || 0) / 100);
+}
+
+function esc(value) {
+
+    return String(value ?? '').replace(
+        /[&<>"']/g,
+        character => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        })[character]
+    );
+}
+
+function dateTime(value) {
+
+    if (!value) return '';
+
+    const date = new Date(value);
+
+    return Number.isNaN(date.getTime())
+        ? ''
+        : date.toLocaleString();
+}
+
+function trackingUrl(carrier, tracking) {
+
+    const number = encodeURIComponent(
+        String(tracking || '').replace(/\s+/g, '')
+    );
+
+    if (!number) return '';
+
+    const urls = {
+
+        USPS:
+            'https://tools.usps.com/go/TrackConfirmAction?tLabels=',
+
+        UPS:
+            'https://www.ups.com/track?tracknum=',
+
+        FedEx:
+            'https://www.fedex.com/fedextrack/?trknbr='
+    };
+
+    return Object.hasOwn(urls, carrier)
+        ? urls[carrier] + number
+        : '';
+}
+
+function imageUrl(item) {
+
+    const id = String(item.id || '');
+
+    if (!/^PR-[A-F0-9]+$/.test(id)) {
+        return '';
+    }
+
+    return '/api/product-image.php?id='
+        + encodeURIComponent(id);
+}
+
+function feedback(message, error = false) {
+
+    $('feedback').textContent = message;
+
+    $('feedback').classList.toggle(
+        'error',
+        error
+    );
+}
+
+// ==========================================
+// AUTHENTICATED REQUESTS
+// ==========================================
+
+async function request(url, options = {}) {
+
+    const response = await fetch(url, {
+
+        ...options,
+
+        credentials: 'same-origin',
+
+        cache: 'no-store'
+    });
+
+    const result = await response.json();
+
+    if (response.status === 401 ||
+        response.status === 403) {
+
+        $('dashboard').hidden = true;
+
+        csrf = '';
+        orders = [];
+        summary = {};
+
+        $('orders').replaceChildren();
+        $('metrics').replaceChildren();
+
+        throw new Error(
+            'Studio session unavailable. Sign in again.'
+        );
+    }
+
+    if (!response.ok || !result.ok) {
+
+        throw new Error(
+            result.error || 'Request failed.'
+        );
+    }
+
+    return result;
+}
+
+async function authenticate() {
+
+    const session = await request(
+        '/api/admin.php?action=session'
+    );
+
+    if (
+        typeof session.csrf !== 'string' ||
+        !session.csrf
+    ) {
+
+        throw new Error(
+            'Please sign in to Studio first.'
+        );
+    }
+
+    csrf = session.csrf;
+}
+
+// ==========================================
+// FINANCIAL DASHBOARD
+// ==========================================
+
+function renderMetrics() {
+
+    const metrics = [
+
+        ['Paid orders',
+            summary.orders || 0],
+
+        ['Open orders',
+            summary.openOrders || 0],
+
+        ['Merchandise',
+            money(summary.merchandiseCents)],
+
+        ['Shipping collected',
+            money(summary.shippingCents)],
+
+        ['Sales tax collected',
+            money(summary.taxCents)],
+
+        ['Gross payments',
+            money(summary.paidCents)],
+
+        ['Standard envelopes',
+            summary.envelopeOrders || 0],
+
+        ['Tracked shipments',
+            summary.trackedOrders || 0],
+
+        ['Local pickups',
+            summary.pickupOrders || 0],
+
+        ['Pending checkouts',
+            summary.pending || 0],
+
+        ['Records needing review',
+            summary.review || 0]
+    ];
+
+    $('metrics').innerHTML = metrics.map(
+        ([label, value]) => `
+
+        <div class="metric">
+
+            <small>${esc(label)}</small>
+
+            <strong>${esc(value)}</strong>
+
+        </div>
+
+    `).join('');
+}
+
+// ==========================================
+// RENDER ORDERS
+// ==========================================
+
+function renderOrders() {
+
+    const search =
+        $('search').value.trim().toLowerCase();
+
+    const filter = $('filter').value;
+
+    const deliveryFilter =
+        $('delivery-filter').value;
+
+    const filtered = orders.filter(order => {
+
+        const status =
+            order.fulfillmentDetails?.status || 'new';
+
+        const deliveryType =
+            order.deliveryDetails?.type ||
+            order.fulfillment ||
+            'shipping';
+
+        const searchable = [
+
+            order.reference,
+
+            order.customerName,
+
+            order.customerEmail,
+
+            order.shippingAddress?.city,
+
+            order.deliveryDetails?.name,
+
+            order.fulfillmentDetails?.tracking,
+
+            ...(order.items || [])
+                .map(item => item.title)
+
+        ].join(' ').toLowerCase();
+
+        return (
+
+            (filter === 'all' ||
+                filter === status) &&
+
+            (deliveryFilter === 'all' ||
+                deliveryFilter === deliveryType) &&
+
+            searchable.includes(search)
+        );
+    });
+
+    $('previous').disabled =
+        loading || saving || page <= 1;
+
+    $('next').disabled =
+        loading || saving ||
+        page * pageSize >= (summary.orders || 0);
+
+    $('page-label').textContent =
+        'Page ' + page;
+
+    if (!filtered.length) {
+
+        $('orders').innerHTML = `
+
+            <div class="empty">
+
+                <h2>
+                    Your next little creation awaits. ♡
+                </h2>
+
+                <p>
+                    No matching verified production
+                    orders on this page.
+                </p>
+
+            </div>
+        `;
+
+        return;
+    }
+
+    $('orders').innerHTML = filtered.map(order => {
+
+        const meta =
+            order.fulfillmentDetails || {};
+
+        const address =
+            order.shippingAddress || {};
+
+        const delivery =
+            order.deliveryDetails || {};
+
+        const status =
+            meta.status || 'new';
+
+        const pickup =
+            order.fulfillment === 'pickup';
+
+        const tracked =
+            !pickup &&
+            order.trackingRequired !== false;
+
+        const envelope =
+            !pickup &&
+            order.trackingRequired === false &&
+            delivery.type === 'standard_envelope';
+
+        const knownUSPS =
+            delivery.carrier === 'USPS';
+
+        const expanded =
+            expandedOrders.has(order.reference);
+
+        const statusLabel = statuses.find(
+            item => item[0] === status
+        )?.[1] || status;
+
+        const deliveryName =
+            delivery.name ||
+            (pickup ? 'Local pickup' : 'Shipping');
+
+        const track = tracked
+            ? trackingUrl(meta.carrier, meta.tracking)
+            : '';
+
+        let shippingNote = '';
+
+        if (pickup) {
+
+            shippingNote =
+                'No shipping or tracking is required.';
+
+        } else if (envelope) {
+
+            shippingNote =
+                'Mail using the configured standard envelope. ' +
+                'No tracking number is required.';
+
+        } else {
+
+            shippingNote =
+                'Enter the carrier and tracking number ' +
+                'before marking this order shipped or completed.';
+        }
+
+        const items = (order.items || [])
+            .map(item => {
+
+                const src = imageUrl(item);
+
+                return `
+
+                <div class="item">
+
+                    ${src ? `
+                        <img src="${esc(src)}"
+                             alt=""
+                             loading="lazy">
+                    ` : ''}
+
+                    <div class="item-description">
+
+                        <strong>
+                            ${esc(item.title)}
+                        </strong>
+
+                        <small>
+                            Quantity: ${esc(item.qty)}
+                            · ${money(item.priceCents)}
+                            each
+                        </small>
+
+                    </div>
+
+                    <div class="amount">
+
+                        ${money(
+                            item.qty * item.priceCents
+                        )}
+
+                    </div>
+
+                </div>
+                `;
+
+            }).join('');
+
+        const statusOptions = statuses
+
+            .filter(([value]) =>
+                !pickup || value !== 'shipped'
+            )
+
+            .map(([value, label]) => `
+
+                <option value="${esc(value)}"
+                    ${value === status
+                        ? 'selected' : ''}>
+
+                    ${esc(label)}
+
+                </option>
+
+            `).join('');
+
+        const selectedCarrier =
+            knownUSPS
+                ? 'USPS'
+                : (meta.carrier || '');
+
+        const carrierOptions = carriers.map(
+            carrier => `
+
+                <option value="${esc(carrier)}"
+                    ${carrier === selectedCarrier
+                        ? 'selected' : ''}>
+
+                    ${esc(carrier || 'Select carrier')}
+
+                </option>
+
+            `
+        ).join('');
+
+        return `
+
+        <article class="order"
+                 data-reference="${esc(order.reference)}">
+
+            <div class="order-head">
+
+                <div>
+
+                    <h3>
+                        ${esc(
+                            order.customerName
+                            || 'StickerHaven customer'
+                        )}
+                    </h3>
+
+                    <small>
+                        ${esc(order.reference)}
+                        · ${esc(dateTime(order.paidAt))}
+                    </small>
+
+                </div>
+
+                <span class="status">
+                    ${esc(deliveryName)}
+                </span>
+
+                ${order.adminTest === true ? `
+
+                    <span class="status test">
+                        ADMIN TEST
+                    </span>
+
+                ` : ''}
+
+                <span class="status ${esc(status)}">
+
+                    ${esc(statusLabel)}
+
+                </span>
+
+                <strong>
+
+                    ${money(order.verifiedAmountCents)}
+
+                </strong>
+
+                <button type="button"
+                        class="expand"
+                        aria-expanded="${expanded}">
+
+                    ${expanded
+                        ? 'Hide Order ↑'
+                        : 'View Order ↓'}
+
+                </button>
+
+            </div>
+
+            <div class="order-body"
+                 ${expanded ? '' : 'hidden'}>
+
+                ${order.adminTest === true ? `
+
+                    <div class="test-notice">
+
+                        <strong>Production administrator test</strong>
+
+                        <p>
+                            This order was paid using real money
+                            during administrator testing.
+                            Do not treat it as an ordinary
+                            customer order without reviewing it.
+                        </p>
+
+                    </div>
+
+                ` : ''}
+
+                <div class="order-grid">
+
+                    <div class="info">
+
+                        <h3>Customer</h3>
+
+                        <p>
+                            ${esc(order.customerName)}
+                        </p>
+
+                        <p>
+                            ${esc(order.customerEmail)}
+                        </p>
+
+                        <p>
+                            ${esc(deliveryName)}
+                        </p>
+
+                    </div>
+
+                    <div class="info">
+
+                        <h3>Delivery details</h3>
+
+                        ${pickup ? `
+
+                            <p>
+                                Coordinate local pickup
+                                with the customer.
+                            </p>
+
+                        ` : `
+
+                            <p>
+
+                                ${esc(address.name)}<br>
+
+                                ${esc(address.street)}<br>
+
+                                ${address.unit
+                                    ? esc(address.unit) + '<br>'
+                                    : ''}
+
+                                ${esc(address.city)}
+                                ${esc(address.state)}
+                                ${esc(address.zip)}
+
+                            </p>
+
+                        `}
+
+                    </div>
+
+                </div>
+
+                <div class="delivery-service">
+
+                    <strong>
+
+                        ${esc(deliveryName)}
+
+                    </strong>
+
+                    <p>
+
+                        ${esc(delivery.carrier || '')}
+
+                        ${esc(delivery.service || '')}
+
+                    </p>
+
+                    <p>
+
+                        Shipping paid:
+                        ${money(order.shippingCents)}
+
+                    </p>
+
+                    <p>
+
+                        ${esc(shippingNote)}
+
+                    </p>
+
+                </div>
+
+                <h3>
+                    Your customer's little creations
+                </h3>
+
+                ${items}
+
+                <div class="total-row">
+
+                    <span>Merchandise</span>
+
+                    <strong>
+                        ${money(order.subtotalCents)}
+                    </strong>
+
+                </div>
+
+                <div class="total-row">
+
+                    <span>Shipping</span>
+
+                    <strong>
+                        ${money(order.shippingCents)}
+                    </strong>
+
+                </div>
+
+                <div class="total-row">
+
+                    <span>Sales tax</span>
+
+                    <strong>
+                        ${money(order.taxCents)}
+                    </strong>
+
+                </div>
+
+                <div class="total-row grand-total">
+
+                    <span>Total paid</span>
+
+                    <span>
+                        ${money(order.verifiedAmountCents)}
+                    </span>
+
+                </div>
+
+                <h3>Fulfillment</h3>
+
+                <p class="shipping-note">
+
+                    ${esc(shippingNote)}
+
+                </p>
+
+                <div class="controls">
+
+                    <label>
+
+                        Order status
+
+                        <select class="order-status">
+
+                            ${statusOptions}
+
+                        </select>
+
+                    </label>
+
+                    <label ${tracked ? '' : 'hidden'}>
+
+                        Shipping carrier
+
+                        <select class="carrier"
+                                ${knownUSPS
+                                    ? 'disabled'
+                                    : ''}>
+
+                            ${carrierOptions}
+
+                        </select>
+
+                    </label>
+
+                    <label ${tracked ? '' : 'hidden'}>
+
+                        Tracking number
+
+                        <input class="tracking"
+                               maxlength="100"
+                               value="${esc(
+                                   meta.tracking || ''
+                               )}"
+                               placeholder="Tracking number">
+
+                    </label>
+
+                    <button class="save"
+                            type="button"
+                            ${saving ? 'disabled' : ''}>
+
+                        Save Fulfillment
+
+                    </button>
+
+                </div>
+
+                ${track ? `
+
+                    <p>
+
+                        <a href="${esc(track)}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            Track Package ↗
+
+                        </a>
+
+                    </p>
+
+                ` : ''}
+
+                <p class="save-feedback"
+                   role="status"></p>
+
+                <small>
+
+                    Payment ID:
+
+                    ${esc(order.squarePaymentId)}
+
+                </small>
+
+            </div>
+
+        </article>
+        `;
+
+    }).join('');
+}
+
+// ==========================================
+// LOAD VERIFIED PRODUCTION ORDERS
+// ==========================================
+
+async function loadOrders(successMessage = '') {
+
+    if (loading) return;
+
+    loading = true;
+
+    $('refresh').disabled = true;
+    $('previous').disabled = true;
+    $('next').disabled = true;
+
+    feedback('Loading verified production orders…');
+
+    try {
+
+        const result = await request(
+
+            '/api/live-orders.php?action=list&page='
+
+            + encodeURIComponent(page)
+        );
+
+        if (result.environment !== 'production') {
+
+            throw new Error(
+                'Unexpected order environment.'
+            );
+        }
+
+        orders = result.rows || [];
+
+        summary = result.summary || {};
+
+        pageSize = result.pageSize || 100;
+
+        renderMetrics();
+
+        $('dashboard').hidden = false;
+
+        feedback(
+
+            typeof successMessage === 'string' &&
+            successMessage
+
+                ? successMessage
+
+                : 'Live orders refreshed at '
+                    + new Date().toLocaleTimeString()
+        );
+
+    } catch (error) {
+
+        feedback(error.message, true);
+
+    } finally {
+
+        loading = false;
+
+        $('refresh').disabled = false;
+
+        if (!$('dashboard').hidden) {
+            renderOrders();
+        }
+    }
+}
+
+// ==========================================
+// ORDER EXPANSION AND FULFILLMENT
+// ==========================================
+
+$('orders').addEventListener('click', async event => {
+
+    const button = event.target.closest('button');
+
+    if (!button) return;
+
+    const card = button.closest('.order');
+
+    if (!card) return;
+
+    const reference = card.dataset.reference;
+
+    if (button.classList.contains('expand')) {
+
+        const body =
+            card.querySelector('.order-body');
+
+        body.hidden = !body.hidden;
+
+        if (body.hidden) {
+
+            expandedOrders.delete(reference);
+
+        } else {
+
+            expandedOrders.add(reference);
+        }
+
+        button.textContent = body.hidden
+
+            ? 'View Order ↓'
+
+            : 'Hide Order ↑';
+
+        button.setAttribute(
+            'aria-expanded',
+            String(!body.hidden)
+        );
+
+        return;
+    }
+
+    if (!button.classList.contains('save')) {
+        return;
+    }
+
+    if (saving || loading || !csrf) return;
+
+    const order = orders.find(
+        item => item.reference === reference
+    );
+
+    if (!order) return;
+
+    const message =
+        card.querySelector('.save-feedback');
+
+    const pickup =
+        order.fulfillment === 'pickup';
+
+    const tracked =
+        !pickup &&
+        order.trackingRequired !== false;
+
+    const status =
+        card.querySelector('.order-status').value;
+
+    const carrier = pickup
+
+        ? ''
+
+        : order.deliveryDetails?.carrier === 'USPS'
+
+            ? 'USPS'
+
+            : card.querySelector('.carrier').value;
+
+    const tracking = tracked
+
+        ? card.querySelector('.tracking').value.trim()
+
+        : '';
+
+    if (
+        tracked &&
+        ['shipped', 'completed'].includes(status) &&
+        (!carrier || !/[A-Za-z0-9]/.test(tracking))
+    ) {
+
+        message.textContent =
+            'Enter the carrier and tracking number first.';
+
+        message.classList.add('error');
+
+        return;
+    }
+
+    saving = true;
+
+    $('refresh').disabled = true;
+    $('previous').disabled = true;
+    $('next').disabled = true;
+
+    document.querySelectorAll('.save')
+        .forEach(element => {
+            element.disabled = true;
+        });
+
+    message.classList.remove('error');
+
+    message.textContent = 'Saving fulfillment…';
+
+    try {
+
+        const result = await request(
+
+            '/api/live-orders.php?action=save',
+
+            {
+
+                method: 'POST',
+
+                body: new URLSearchParams({
+
+                    csrf,
+
+                    reference,
+
+                    status,
+
+                    carrier,
+
+                    tracking
+                })
+            }
+        );
+
+        if (result.environment !== 'production') {
+
+            throw new Error(
+                'Unexpected order environment.'
+            );
+        }
+
+        expandedOrders.add(reference);
+
+        order.fulfillmentDetails = result.fulfillment;
+
+        saving = false;
+
+        await loadOrders(
+            'Fulfillment saved successfully for ' + reference
+        );
+
+    } catch (error) {
+
+        message.textContent = error.message;
+
+        message.classList.add('error');
+
+        feedback(error.message, true);
+
+    } finally {
+
+        saving = false;
+
+        $('refresh').disabled = false;
+
+        $('previous').disabled = page <= 1;
+
+        $('next').disabled =
+            page * pageSize >= (summary.orders || 0);
+
+        document.querySelectorAll('.save')
+            .forEach(element => {
+                element.disabled = false;
+            });
+    }
+});
+
+// ==========================================
+// SEARCH AND PAGINATION
+// ==========================================
+
+$('search').addEventListener('input', () => {
+
+    if (!saving && !loading) renderOrders();
+});
+
+$('filter').addEventListener('change', () => {
+
+    if (!saving && !loading) renderOrders();
+});
+
+$('delivery-filter').addEventListener('change', () => {
+
+    if (!saving && !loading) renderOrders();
+});
+
+$('refresh').addEventListener('click', () => {
+
+    if (!saving) loadOrders();
+});
+
+$('previous').addEventListener('click', () => {
+
+    if (!loading && !saving && page > 1) {
+
+        page--;
+
+        loadOrders();
+    }
+});
+
+$('next').addEventListener('click', () => {
+
+    if (
+        !loading &&
+        !saving &&
+        page * pageSize < summary.orders
+    ) {
+
+        page++;
+
+        loadOrders();
+    }
+});
+
+// ==========================================
+// INITIALIZE STUDIO
+// ==========================================
+
+(async () => {
+
+    try {
+
+        await authenticate();
+
+        await loadOrders();
+
+    } catch (error) {
+
+        feedback(
+
+            error.message
+
+            + ' Return to Studio and sign in.',
+
+            true
+        );
+    }
+
+})();
+
+</script>
+
+</body>
+
+</html>

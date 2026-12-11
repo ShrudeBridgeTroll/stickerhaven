@@ -1,0 +1,2836 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f4ed">
+  <meta name="description" content="Shop Lindsey's ready-made stickers at StickerHaven.">
+
+  <title>Shop Stickers | StickerHaven</title>
+
+  <link rel="icon" href="assets/flower.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=1">
+
+  <style>
+    /* MAIN SHOP */
+
+    .shop-page {
+      background: #fcfaf6;
+      min-height: 65vh;
+    }
+
+    .shop-hero {
+      background: #e8eadf;
+      border-bottom: 1px solid #d7ded0;
+      overflow: hidden;
+    }
+
+    .shop-hero-inner {
+      min-height: 315px;
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap: 25px;
+      align-items: center;
+      padding-top: 40px;
+      padding-bottom: 40px;
+    }
+
+    .shop-hero h1 {
+      font-size: clamp(43px, 5.4vw, 77px);
+      line-height: 1.08;
+      letter-spacing: -.055em;
+      margin: 0 0 16px;
+    }
+
+    .shop-hero h1 em {
+      color: var(--terra);
+    }
+
+    .shop-hero p:not(.eyebrow) {
+      max-width: 580px;
+      color: #65715c;
+      margin-bottom: 24px;
+    }
+
+    .shop-art {
+      position: relative;
+      min-height: 260px;
+      display: grid;
+      place-items: center;
+    }
+
+    .shop-art i {
+      display: grid;
+      place-items: center;
+      width: 185px;
+      height: 185px;
+      background: #f5d8ca;
+      color: #a64f3e;
+      border: 9px solid #fff9f3;
+      border-radius: 45%;
+      box-shadow: 0 20px 40px #4c514a28;
+      transform: rotate(-13deg);
+      font-size: 90px;
+      font-style: normal;
+    }
+
+    .shop-main {
+      padding-top: 67px;
+      padding-bottom: 98px;
+    }
+
+    .shop-intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 22px;
+      margin-bottom: 27px;
+    }
+
+    .shop-intro h2 {
+      font-size: clamp(30px, 3.3vw, 44px);
+      letter-spacing: -.04em;
+      margin-bottom: 4px;
+    }
+
+    .shop-intro p,
+    .shop-count {
+      font-size: 12px;
+      color: #86796a;
+      margin: 0;
+    }
+
+    /* CATEGORY SIDEBAR */
+
+    .sh-shop-layout {
+      display: grid;
+      grid-template-columns: 225px minmax(0, 1fr);
+      gap: 26px;
+      align-items: start;
+    }
+
+    .sh-shop-products {
+      min-width: 0;
+    }
+
+    .sh-category-panel {
+      position: sticky;
+      top: 90px;
+      max-height: calc(100vh - 110px);
+      overflow-y: auto;
+      padding: 16px 12px;
+      background: #fffaf3;
+      border: 1px solid #e6d9cc;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px #4830200b;
+    }
+
+    .sh-category-panel h3 {
+      font: 700 22px Georgia, serif;
+      color: #49372d;
+      margin: 0 8px 14px;
+    }
+
+    .sh-category-nav {
+      display: grid;
+      gap: 3px;
+    }
+
+    .sh-category-nav button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 11px 12px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      background: transparent;
+      color: #5d493d;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.4;
+      cursor: pointer;
+    }
+
+    .sh-category-nav button:hover {
+      background: #f5e8db;
+    }
+
+    .sh-category-nav button[aria-pressed="true"] {
+      color: #884b36;
+      background: #f7e1d4;
+      border-color: #e8bfab;
+      font-weight: 800;
+    }
+
+    .sh-category-nav button:focus-visible,
+    .sh-category-toggle:focus-visible {
+      outline: 3px solid #a76e4b;
+      outline-offset: 2px;
+    }
+
+    .sh-category-toggle {
+      display: none;
+    }
+
+    .sh-shop-products #category-filter,
+    .sh-shop-products label[for="category-filter"] {
+      display: none;
+    }
+
+    /* SEARCH */
+
+    .shop-tools {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+
+    .shop-tools input,
+    .shop-tools select {
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 12px 14px;
+      background: white;
+      color: var(--brown);
+      min-height: 46px;
+    }
+
+    .shop-tools input {
+      flex: 1 1 290px;
+    }
+
+    /* PRODUCTS */
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .product-card {
+      background: white;
+      border: 1px solid #e8ded4;
+      border-radius: 13px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 25px #46302308;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 34px #46302315;
+    }
+
+    .product-image {
+      aspect-ratio: 1 / 1.15;
+      min-height: 260px;
+      background: #f8f4ee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      padding: 16px;
+      box-sizing: border-box;
+    }
+
+    .product-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      object-position: center;
+      cursor: zoom-in;
+    }
+
+    .product-body {
+      padding: 17px 17px 19px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+
+    .product-category {
+      text-transform: uppercase;
+      font-size: 9px;
+      letter-spacing: .17em;
+      color: var(--sage);
+      font-weight: 700;
+    }
+
+    .product-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 21px;
+      line-height: 1.24;
+      margin: 0;
+    }
+
+    .product-description {
+      font-size: 11px;
+      line-height: 1.7;
+      color: #89796b;
+      margin: 0;
+      flex: 1;
+    }
+
+    .product-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .product-price {
+      font: 700 19px Georgia, serif;
+      color: var(--terraDark);
+    }
+
+    .product-select {
+      border: 1px solid var(--terra);
+      color: var(--terraDark);
+      font-size: 11px;
+      font-weight: 700;
+      background: white;
+      padding: 9px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .product-select:hover {
+      background: var(--terra);
+      color: white;
+    }
+
+    .shop-empty {
+      grid-column: 1 / -1;
+      min-height: 230px;
+      border: 1px dashed #d7c5b6;
+      border-radius: 13px;
+      background: white;
+      padding: 45px 24px;
+      text-align: center;
+    }
+
+    .shop-empty h3 {
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    .shop-empty p {
+      color: #89796b;
+      font-size: 13px;
+    }
+
+    .shop-footnote {
+      margin-top: 25px;
+      color: #89796b;
+      font-size: 11px;
+    }
+
+    /* CUSTOM STICKERS */
+
+    .shop-custom {
+      background: var(--sage);
+      color: white;
+      padding: 45px 0;
+    }
+
+    .shop-custom .shell {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .shop-custom h2 {
+      font-size: 33px;
+      margin: 0 0 5px;
+    }
+
+    .shop-custom p {
+      color: #e1e8db;
+      margin: 0;
+      font-size: 12px;
+    }
+
+    /* PRODUCT REQUEST MODAL */
+
+    .shop-overlay {
+      position: fixed;
+      inset: 0;
+      background: #251f1bd1;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .shop-overlay.hidden {
+      display: none !important;
+    }
+
+    .shop-dialog {
+      width: min(790px, 100%);
+      background: #fffaf3;
+      border-radius: 15px;
+      position: relative;
+      box-shadow: 0 25px 100px #0004;
+      padding: 29px;
+    }
+
+    .shop-dialog-inner {
+      display: grid;
+      grid-template-columns: minmax(0,.75fr) minmax(0,1fr);
+      gap: 25px;
+      align-items: start;
+    }
+
+    .dialog-photo {
+      background: #f8f4ee;
+      border-radius: 10px;
+      aspect-ratio: 1 / 1.1;
+      min-height: 320px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .dialog-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .dialog-close {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      border: 0;
+      background: transparent;
+      color: var(--brown);
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+    .dialog-content h2 {
+      font-size: 29px;
+      margin: 5px 0 10px;
+    }
+
+    .dialog-note,
+    .dialog-disclaimer {
+      font-size: 11px;
+      color: #827468;
+    }
+
+    .dialog-price {
+      font: 700 23px Georgia, serif;
+      color: var(--terraDark);
+      margin-bottom: 12px;
+    }
+
+    .dialog-content form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .dialog-content form label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .dialog-content form label.full,
+    .dialog-content form button,
+    .dialog-content form .dialog-feedback {
+      grid-column: 1 / -1;
+    }
+
+    .dialog-content input,
+    .dialog-content select,
+    .dialog-content textarea {
+      padding: 10px;
+      border: 1px solid #ded2c6;
+      border-radius: 6px;
+      width: 100%;
+      font-size: 12px;
+      background: white;
+      min-width: 0;
+    }
+
+    .dialog-content textarea {
+      min-height: 66px;
+      resize: vertical;
+    }
+
+    .dialog-feedback {
+      font-size: 12px;
+      min-height: 17px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+    }
+
+    /* FULL IMAGE PREVIEW */
+
+    .sticker-preview-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(15,12,10,.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px 25px;
+      box-sizing: border-box;
+    }
+
+    .sticker-preview-overlay[hidden] {
+      display: none !important;
+    }
+
+    .sticker-preview-overlay img {
+      display: block;
+      max-width: 95vw;
+      max-height: calc(100vh - 100px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    .sticker-preview-close {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      width: 48px;
+      height: 48px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255,255,255,.18);
+      color: white;
+      font-size: 32px;
+      cursor: pointer;
+    }
+
+    /* RESPONSIVE SHOP */
+
+    @media (max-width: 1120px) {
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+    }
+
+    @media (max-width: 850px) {
+      .sh-shop-layout {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .sh-category-panel {
+        position: static;
+        max-height: none;
+        overflow: visible;
+        padding: 10px;
+      }
+
+      .sh-category-panel h3 {
+        display: none;
+      }
+
+      .sh-category-toggle {
+        display: block;
+        width: 100%;
+        padding: 14px;
+        border: 0;
+        border-radius: 9px;
+        background: #f6e8db;
+        color: #704534;
+        text-align: left;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .sh-category-nav {
+        display: none;
+        margin-top: 8px;
+      }
+
+      .sh-category-nav.is-open {
+        display: grid;
+      }
+
+      .shop-hero-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .shop-art {
+        display: none;
+      }
+
+      .shop-custom .shell {
+        flex-direction: column;
+        align-items: start;
+      }
+
+      .shop-dialog-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .shop-intro {
+        align-items: start;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .shop-main {
+        padding-top: 45px;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 10px;
+      }
+
+      .product-image {
+        min-height: 160px;
+        padding: 10px;
+      }
+
+      .product-body {
+        padding: 12px;
+      }
+
+      .product-title {
+        font-size: 17px;
+      }
+
+      .product-price {
+        font-size: 16px;
+      }
+
+      .shop-dialog {
+        padding: 20px;
+      }
+
+      .dialog-content form {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <!-- EXTERNAL CART AND CHECKOUT STYLES -->
+
+  <link rel="stylesheet" href="/cart.css?v=20261126-153">
+
+  <style id="stickerhaven-checkout-layout">
+
+    .cart-drawer {
+      width: min(520px, 100vw);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      box-sizing: border-box;
+    }
+
+    .cart-drawer-header {
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #fffaf5;
+    }
+
+    .cart-drawer .cart-scroll {
+      flex: 0 0 auto;
+      overflow: visible;
+      min-height: 24px;
+    }
+
+    .cart-drawer .cart-footer {
+      flex: 0 0 auto;
+      max-height: none;
+      overflow: visible;
+      padding: 22px 24px 28px;
+      margin-top: auto;
+    }
+
+    .cart-drawer .cart-line img {
+      max-width: 82px;
+      max-height: 82px;
+    }
+
+    .cart-drawer .sh-tax-panel {
+      display: grid;
+      gap: 14px;
+      margin: 18px 0 12px;
+      padding: 18px;
+      border: 1px solid #e6d9cc;
+      border-radius: 14px;
+      background: #f7efe6;
+      color: #4c382c;
+      font-size: 13px;
+    }
+
+    .cart-drawer .sh-tax-kicker {
+      margin: 0;
+      color: #86543e;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .085em;
+      line-height: 1.6;
+    }
+
+    .cart-drawer .sh-tax-panel label {
+      display: grid;
+      gap: 6px;
+      min-width: 0;
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #594338;
+    }
+
+    .cart-drawer .sh-tax-panel input,
+    .cart-drawer .sh-tax-panel select {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      margin: 0;
+      border: 1px solid #d6c6b6;
+      border-radius: 8px;
+      background: #fffdfb;
+      color: #4c382c;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 400;
+    }
+
+    .cart-drawer .sh-tax-panel input:focus,
+    .cart-drawer .sh-tax-panel select:focus {
+      outline: 2px solid #95674c;
+      outline-offset: 2px;
+    }
+
+    .cart-drawer .sh-address {
+      display: grid;
+      gap: 12px;
+      padding-top: 13px;
+      border-top: 1px solid #e3d5c6;
+    }
+
+    .cart-drawer .sh-address-grid {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+      gap: 12px;
+    }
+
+    .cart-drawer .sh-tax-panel [hidden] {
+      display: none !important;
+    }
+
+    .cart-drawer .sh-quote-button {
+      display: block;
+      width: 100%;
+      min-height: 46px;
+      padding: 12px 14px;
+      border: 1px solid #9b5942;
+      border-radius: 9px;
+      background: #9b5942;
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background .18s ease;
+    }
+
+    .cart-drawer .sh-quote-button:hover:not(:disabled) {
+      background: #824632;
+    }
+
+    .cart-drawer .sh-quote-button:disabled {
+      opacity: .65;
+      cursor: not-allowed;
+    }
+
+    .cart-drawer .sh-quote-summary {
+      display: grid;
+      gap: 5px;
+      padding: 14px;
+      border: 1px solid #dfd3c5;
+      border-radius: 10px;
+      background: #fffdf9;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cart-drawer .sh-quote-summary > div {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 0;
+    }
+
+    .cart-drawer .sh-quote-summary > div:last-child {
+      border-top: 1px solid #dfd3c5;
+      padding-top: 12px;
+      margin-top: 4px;
+      font-size: 17px;
+      color: #2f6654;
+    }
+
+    .cart-drawer .cart-checkout {
+      min-height: 50px;
+      font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .cart-drawer .cart-checkout:disabled {
+      cursor: not-allowed;
+    }
+
+    .cart-drawer .cart-feedback {
+      overflow-wrap: anywhere;
+      margin: 8px 0 14px;
+    }
+
+    /* SHIPPING RADIO BUTTON CORRECTION */
+
+    .cart-drawer .sh-tax-panel .sh-shipping-option {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+      padding: 15px;
+      border: 1px solid #d9d2c5;
+      border-radius: 12px;
+      background: #fffdf9;
+      cursor: pointer;
+    }
+
+    .cart-drawer .sh-tax-panel .sh-shipping-option input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      min-height: 18px;
+      min-width: 18px;
+      padding: 0;
+      flex: 0 0 18px;
+      margin: 0;
+      accent-color: #788c6d;
+    }
+
+    .cart-drawer .sh-tax-panel .sh-shipping-option:has(input:checked) {
+      background: #edf2e8;
+      border-color: #788c6d;
+    }
+
+    @media (max-width: 560px) {
+      .cart-drawer .cart-footer {
+        padding: 16px 16px 24px;
+      }
+
+      .cart-drawer .sh-tax-panel {
+        padding: 14px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ANNOUNCEMENT -->
+
+  <div class="announcement">
+    <span aria-hidden="true">✦</span>
+    Handmade with heart • Find us at local markets & shows
+    <span aria-hidden="true">✦</span>
+  </div>
+
+  <!-- HEADER -->
+
+  <header class="site-header">
+    <div class="shell header-main">
+
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✿</span>
+
+        <span class="brand-copy">
+          <strong>
+            StickerHaven<span class="brand-dot">.</span>
+          </strong>
+          <small>small stickers, big vibes</small>
+        </span>
+      </a>
+
+      <nav id="primary-nav"
+           class="primary-nav"
+           aria-label="Main navigation">
+
+        <a href="index.html">Home</a>
+
+        <a class="nav-feature"
+           href="shop.html"
+           aria-current="page">
+          Shop stickers
+        </a>
+
+        <a href="index.html#design">Create custom</a>
+        <a href="index.html#shows">Upcoming shows</a>
+        <a href="index.html#faq">FAQs</a>
+
+      </nav>
+
+      <div class="header-actions">
+
+        <a class="button button-small button-outline desktop-action"
+           href="index.html#design">
+          Design your own ↗
+        </a>
+
+        <button class="menu-button"
+                id="menu-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="primary-nav"
+                aria-label="Toggle menu">
+
+          <span></span>
+          <span></span>
+          <span></span>
+
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN PAGE -->
+
+  <main class="shop-page">
+
+    <section class="shop-hero">
+      <div class="shell shop-hero-inner">
+
+        <div>
+          <p class="eyebrow">
+            THE STICKERHAVEN COLLECTION
+          </p>
+
+          <h1>
+            Little things, <em>big joy.</em>
+          </h1>
+
+          <p>
+            Stickers Lindsey has already dreamed up,
+            designed, and made. Browse the collection,
+            pick your favorites, and ask about shipping
+            or pickup at a craft show.
+          </p>
+
+          <a class="button button-primary"
+             href="#all-stickers">
+            Explore the collection ↘
+          </a>
+        </div>
+
+        <div class="shop-art" aria-hidden="true">
+          <i>✿</i>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SHOP COLLECTION -->
+
+    <section class="shell shop-main" id="all-stickers">
+
+      <div class="shop-intro">
+
+        <div>
+          <p class="eyebrow">
+            FIND YOUR NEW FAVORITE
+          </p>
+
+          <h2>
+            Ready to <em>stick</em> with you.
+          </h2>
+
+          <p>
+            Real designs from Lindsey's collection,
+            updated as she adds new creations.
+          </p>
+        </div>
+
+        <span class="shop-count"
+              id="product-count"
+              aria-live="polite">
+          Loading collection…
+        </span>
+
+        <button type="button"
+                id="cart-open"
+                class="shop-cart-open"
+                aria-label="Open shopping cart">
+
+          🛒 Cart (<span id="cart-count">0</span>)
+
+        </button>
+
+      </div>
+
+      <!-- CATEGORY SIDEBAR AND PRODUCTS -->
+
+      <div class="sh-shop-layout">
+
+        <aside class="sh-category-panel"
+               aria-label="Sticker categories">
+
+          <h3>Browse Categories</h3>
+
+          <button type="button"
+                  id="sh-category-toggle"
+                  class="sh-category-toggle"
+                  aria-expanded="false"
+                  aria-controls="sh-category-nav">
+
+            Browse Categories ▾
+
+          </button>
+
+          <nav id="sh-category-nav"
+               class="sh-category-nav"
+               aria-label="Filter stickers by category">
+          </nav>
+
+        </aside>
+
+        <div class="sh-shop-products">
+
+          <div class="shop-tools">
+
+            <label class="sr-only"
+                   for="product-search">
+              Search stickers
+            </label>
+
+            <input id="product-search"
+                   type="search"
+                   placeholder="Search stickers by name or theme…">
+
+            <label class="sr-only"
+                   for="category-filter">
+              Filter by category
+            </label>
+
+            <select id="category-filter">
+
+              <option value="">All categories</option>
+              <option>Cute &amp; fun</option>
+              <option>Animals &amp; nature</option>
+              <option>Faith &amp; inspiration</option>
+              <option>Seasonal &amp; holidays</option>
+              <option>Names &amp; lettering</option>
+              <option>Business &amp; branding</option>
+              <option>TV Shows &amp; Movies</option>
+              <option value="X-Mas">Christmas</option>
+              <option>Mother's Day / Mom Stickers</option>
+              <option>Father's Day / Dad Stickers</option>
+              <option>Humor / Comedy</option>
+              <option>Reading / Book Lover</option>
+              <option>Naughty Stickers</option>
+              <option>Political</option>
+              <option>90s</option>
+              <option>HomeSchool</option>
+              <option>Pride</option>
+              <option>Other</option>
+
+            </select>
+
+          </div>
+
+          <!-- LIVE STICKER INVENTORY -->
+
+          <div class="product-grid"
+               id="product-grid"
+               aria-live="polite">
+
+            <div class="shop-empty">
+              <h3>Gathering the good stuff…</h3>
+              <p>Loading Lindsey's collection.</p>
+            </div>
+
+          </div>
+
+          <p class="shop-footnote">
+            Prices shown are per sticker unless the listing
+            says otherwise. A request is not a purchase or
+            reservation; Lindsey will confirm totals,
+            availability, and pickup/shipping details.
+          </p>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- CUSTOM STICKERS -->
+
+    <section class="shop-custom">
+      <div class="shell">
+
+        <div>
+          <h2>Have your own idea?</h2>
+
+          <p>
+            Upload your artwork, choose your options,
+            and request a personalized sticker made
+            just for you.
+          </p>
+        </div>
+
+        <a href="index.html#design"
+           class="button button-cream">
+          Make a custom sticker ↗
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+    <div class="shell footer-main">
+
+      <div>
+
+        <a class="brand footer-brand"
+           href="index.html">
+
+          <span class="brand-mark">✿</span>
+
+          <span class="brand-copy">
+
+            <strong>
+              StickerHaven<span class="brand-dot">.</span>
+            </strong>
+
+            <small>small stickers, big vibes</small>
+
+          </span>
+
+        </a>
+
+        <p>
+          Personalized stickers and little joys,
+          made with heart by Lindsey.
+        </p>
+
+      </div>
+
+      <div>
+        <h4>Explore</h4>
+        <a href="shop.html">Ready-made stickers</a>
+        <a href="index.html#design">Create your own</a>
+        <a href="index.html#shows">Find us at shows</a>
+      </div>
+
+      <div>
+        <h4>Need help?</h4>
+        <a href="index.html#faq">FAQs</a>
+        <a href="index.html#design">Custom orders</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+
+      <div>
+        <h4>Find us</h4>
+        <p>At local craft fairs &amp; pop-up markets.</p>
+        <span class="footer-heart">♡</span>
+      </div>
+
+    </div>
+
+    <div class="shell footer-bottom">
+      <span>© 2026 StickerHaven. Made with heart.</span>
+    </div>
+
+  </footer>
+
+  <!-- PRODUCT REQUEST MODAL -->
+
+  <div class="shop-overlay hidden"
+       id="product-modal"
+       role="presentation">
+
+    <div class="shop-dialog"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="dialog-title">
+
+      <button type="button"
+              class="dialog-close"
+              id="close-dialog"
+              aria-label="Close product request">
+
+        &times;
+
+      </button>
+
+      <div class="shop-dialog-inner">
+
+        <div class="dialog-photo">
+          <img id="dialog-image" alt="">
+        </div>
+
+        <div class="dialog-content">
+
+          <span class="product-category"
+                id="dialog-category">
+          </span>
+
+          <h2 id="dialog-title"></h2>
+
+          <p class="product-description"
+             id="dialog-description">
+          </p>
+
+          <p class="dialog-price"
+             id="dialog-price">
+          </p>
+
+          <p class="dialog-note">
+            Request this design—no payment or commitment
+            today. Lindsey will confirm the final total
+            and availability.
+          </p>
+
+          <form id="inquiry-form">
+
+            <input type="hidden"
+                   name="productId"
+                   id="dialog-id">
+
+            <input class="sr-only"
+                   name="website"
+                   autocomplete="off"
+                   tabindex="-1"
+                   aria-hidden="true">
+
+            <label>
+              Quantity
+
+              <input name="quantity"
+                     type="number"
+                     value="1"
+                     min="1"
+                     max="500"
+                     required>
+            </label>
+
+            <label>
+              Delivery
+
+              <select name="fulfillment" required>
+
+                <option value="Shipping">
+                  Shipping
+                </option>
+
+                <option value="Local show pickup">
+                  Pickup at a show
+                </option>
+
+              </select>
+            </label>
+
+            <label>
+              Your name
+
+              <input name="name"
+                     maxlength="100"
+                     autocomplete="name"
+                     required>
+            </label>
+
+            <label>
+              Email
+
+              <input name="email"
+                     type="email"
+                     maxlength="200"
+                     autocomplete="email"
+                     required>
+            </label>
+
+            <label class="full">
+              Phone (optional)
+
+              <input name="phone"
+                     type="tel"
+                     maxlength="30"
+                     autocomplete="tel">
+            </label>
+
+            <label class="full">
+              Notes (optional)
+
+              <textarea name="notes"
+                        maxlength="1200"
+                        placeholder="Preferred show, mailing area, questions, etc."></textarea>
+            </label>
+
+            <button class="button button-primary button-wide"
+                    type="submit"
+                    id="inquiry-submit">
+
+              Send product request ↗
+
+            </button>
+
+            <p class="dialog-feedback"
+               id="inquiry-feedback"
+               role="status"
+               aria-live="polite">
+            </p>
+
+          </form>
+
+          <p class="dialog-disclaimer">
+            We'll only use your details to respond about
+            your sticker request.
+            <a href="privacy.html">Privacy policy</a>.
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMAGE ENLARGEMENT -->
+
+  <div id="sticker-preview-overlay"
+       class="sticker-preview-overlay"
+       role="dialog"
+       aria-modal="true"
+       aria-label="Enlarged sticker image"
+       hidden>
+
+    <button type="button"
+            id="sticker-preview-close"
+            class="sticker-preview-close"
+            aria-label="Close image">
+
+      &times;
+
+    </button>
+
+    <img id="sticker-preview-image" alt="">
+
+  </div>
+
+  <!-- SHOPPING CART -->
+
+  <div class="cart-backdrop"
+       id="cart-backdrop"
+       hidden>
+  </div>
+
+  <aside class="cart-drawer"
+         id="cart-drawer"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="cart-title"
+         hidden>
+
+    <div class="cart-drawer-header">
+
+      <div>
+        <p class="eyebrow">YOUR STICKER PICKS</p>
+        <h2 id="cart-title">Your Cart 🛒</h2>
+      </div>
+
+      <button type="button"
+              id="cart-close"
+              class="cart-close"
+              aria-label="Close cart">
+
+        &times;
+
+      </button>
+
+    </div>
+
+    <div class="cart-scroll"
+         id="cart-lines"
+         aria-live="polite">
+    </div>
+
+    <div class="cart-footer">
+
+      <div class="cart-summary">
+        <span>Subtotal</span>
+        <strong id="cart-subtotal">$0.00</strong>
+      </div>
+
+      <p class="cart-caveat">
+        Shipping and applicable taxes are calculated at
+        checkout. Adding items does not reserve inventory.
+      </p>
+
+      <!--
+        Checkout JavaScript inserts the customer details,
+        shipping selection and calculated totals here.
+      -->
+
+      <button type="button"
+              id="square-checkout"
+              class="cart-checkout"
+              disabled>
+
+        Secure Checkout — Coming Soon
+
+      </button>
+
+      <p id="cart-feedback"
+         class="cart-feedback"
+         role="status">
+
+        Online checkout will be enabled once our
+        Square payment integration is complete.
+
+      </p>
+
+      <a href="index.html#design"
+         class="cart-custom-link">
+
+        Need custom stickers? Create your own ↗
+
+      </a>
+
+    </div>
+
+  </aside>
+
+  <!-- PRODUCT LOADING SCRIPT -->
+
+  <script>
+    (() => {
+      "use strict";
+
+      const $ = selector =>
+        document.querySelector(selector);
+
+      const grid = $("#product-grid");
+
+      let products = [];
+      let activeProduct = null;
+
+      const currency = cents =>
+        (Number(cents) / 100).toLocaleString("en-US", {
+          style: "currency",
+          currency: "USD"
+        });
+
+      function node(tag, className = "", text) {
+        const element = document.createElement(tag);
+
+        if (className) {
+          element.className = className;
+        }
+
+        if (text !== undefined) {
+          element.textContent = String(text);
+        }
+
+        return element;
+      }
+
+      /* MOBILE MENU */
+
+      const menuButton = $("#menu-toggle");
+      const navigation = $("#primary-nav");
+
+      if (menuButton && navigation) {
+
+        menuButton.addEventListener("click", () => {
+
+          const opened =
+            navigation.classList.toggle("open");
+
+          menuButton.setAttribute(
+            "aria-expanded",
+            String(opened)
+          );
+
+        });
+
+      }
+
+      /* DISPLAY INVENTORY */
+
+      function render() {
+
+        const search = (
+          $("#product-search")?.value || ""
+        ).trim().toLowerCase();
+
+        const category =
+          $("#category-filter")?.value || "";
+
+        const filtered = products.filter(product => {
+
+          const categories =
+            Array.isArray(product.categories) &&
+            product.categories.length
+
+              ? product.categories
+
+              : [product.category];
+
+          const categoryMatches =
+            !category || categories.includes(category);
+
+          const searchable = [
+
+            product.title || "",
+            product.description || "",
+            ...categories
+
+          ].join(" ").toLowerCase();
+
+          return categoryMatches &&
+            (!search || searchable.includes(search));
+
+        });
+
+        const count = $("#product-count");
+
+        if (count) {
+
+          count.textContent =
+            filtered.length +
+            (filtered.length === 1
+              ? " sticker"
+              : " stickers");
+
+        }
+
+        grid.replaceChildren();
+
+        if (!filtered.length) {
+
+          const empty = node("div", "shop-empty");
+
+          empty.append(
+
+            node(
+              "h3",
+              "",
+              products.length
+                ? "No matching stickers yet"
+                : "Fresh designs are on the way ♡"
+            ),
+
+            node(
+              "p",
+              "",
+              products.length
+                ? "Try another category or search."
+                : "Lindsey is adding new sticker designs."
+            )
+
+          );
+
+          grid.append(empty);
+          return;
+
+        }
+
+        for (const product of filtered) {
+
+          const card = node("article", "product-card");
+
+          /* PRODUCT IMAGE */
+
+          const photo = node("div", "product-image");
+          const image = node("img");
+
+          image.loading = "lazy";
+          image.src = product.imageUrl;
+          image.alt = product.title + " sticker";
+
+          photo.append(image);
+
+          if (product.featured) {
+
+            photo.append(
+              node("span", "product-tag", "Lindsey's pick")
+            );
+
+          }
+
+          /* PRODUCT DETAILS */
+
+          const body = node("div", "product-body");
+
+          const categories =
+            Array.isArray(product.categories) &&
+            product.categories.length
+
+              ? product.categories
+
+              : [product.category || "Stickers"];
+
+          const displayCategories = categories.map(name =>
+            name === "X-Mas" ? "Christmas" : name
+          );
+
+          body.append(
+
+            node(
+              "span",
+              "product-category",
+              displayCategories.join(" · ")
+            ),
+
+            node(
+              "h3",
+              "product-title",
+              product.title
+            ),
+
+            node(
+              "p",
+              "product-description",
+              product.description ||
+                "A little something made with love."
+            )
+
+          );
+
+          const bottom = node("div", "product-bottom");
+
+          bottom.append(
+
+            node(
+              "span",
+              "product-price",
+              currency(product.priceCents)
+            )
+
+          );
+
+          /* REQUEST STICKER */
+
+          const requestButton = node(
+            "button",
+            "product-select",
+            product.stock === 0
+              ? "Sold out"
+              : "Request sticker ↗"
+          );
+
+          requestButton.type = "button";
+          requestButton.disabled = product.stock === 0;
+
+          requestButton.addEventListener("click", () => {
+            openProduct(product);
+          });
+
+          bottom.append(requestButton);
+          body.append(bottom);
+
+          /* ADD TO CART */
+
+          const addButton = node(
+            "button",
+            "cart-add-button",
+            product.stock === 0
+              ? "Sold out"
+              : "🛒 Add to Cart"
+          );
+
+          addButton.type = "button";
+          addButton.disabled = product.stock === 0;
+
+          addButton.addEventListener("click", () => {
+
+            if (
+              window.StickerHavenCart &&
+              typeof window.StickerHavenCart.add === "function"
+            ) {
+
+              window.StickerHavenCart.add(product);
+
+            } else {
+
+              alert(
+                "Shopping cart unavailable. Please refresh."
+              );
+
+            }
+
+          });
+
+          body.append(addButton);
+          card.append(photo, body);
+          grid.append(card);
+
+        }
+
+      }
+
+      /* LOAD LIVE STICKERS */
+
+      async function loadProducts() {
+
+        try {
+
+          const response = await fetch(
+            "api/products.php",
+            { cache: "no-store" }
+          );
+
+          if (!response.ok) {
+
+            throw new Error(
+              "Inventory server returned " + response.status
+            );
+
+          }
+
+          const data = await response.json();
+
+          if (!data.ok || !Array.isArray(data.products)) {
+
+            throw new Error(
+              data.error || "Could not load the collection."
+            );
+
+          }
+
+          products = data.products;
+
+          render();
+
+          /* HOMEPAGE PRODUCT LINKS */
+
+          const requestedId = new URLSearchParams(
+            window.location.search
+          ).get("product");
+
+          if (requestedId) {
+
+            const selected = products.find(
+              product => product.id === requestedId
+            );
+
+            if (selected && selected.stock !== 0) {
+              openProduct(selected);
+            }
+
+          }
+
+        } catch (error) {
+
+          console.error("StickerHaven:", error);
+
+          grid.replaceChildren();
+
+          const empty = node("div", "shop-empty");
+
+          empty.append(
+            node("h3", "", "We couldn't load the stickers"),
+            node("p", "", error.message)
+          );
+
+          const retry = node(
+            "button",
+            "button button-outline",
+            "Try again"
+          );
+
+          retry.type = "button";
+
+          retry.addEventListener("click", loadProducts);
+
+          empty.append(retry);
+          grid.append(empty);
+
+          const count = $("#product-count");
+
+          if (count) {
+            count.textContent = "Collection unavailable";
+          }
+
+        }
+
+      }
+
+      /* SEARCH AND FILTER EVENTS */
+
+      $("#product-search")?.addEventListener(
+        "input",
+        render
+      );
+
+      $("#category-filter")?.addEventListener(
+        "change",
+        render
+      );
+
+      /* PRODUCT REQUEST MODAL */
+
+      function openProduct(product) {
+
+        activeProduct = product;
+
+        $("#dialog-id").value = product.id;
+        $("#dialog-image").src = product.imageUrl;
+        $("#dialog-image").alt = product.title + " sticker";
+        $("#dialog-title").textContent = product.title;
+
+        const categories =
+          Array.isArray(product.categories) &&
+          product.categories.length
+
+            ? product.categories
+
+            : [product.category || "Stickers"];
+
+        $("#dialog-category").textContent = categories
+
+          .map(name => name === "X-Mas" ? "Christmas" : name)
+
+          .join(" · ");
+
+        $("#dialog-description").textContent =
+          product.description || "";
+
+        $("#dialog-price").textContent =
+          currency(product.priceCents) + " / sticker";
+
+        $("#inquiry-form").reset();
+
+        $("#dialog-id").value = product.id;
+
+        $("#inquiry-feedback").textContent = "";
+
+        const quantity =
+          $("#inquiry-form [name=quantity]");
+
+        if (quantity) {
+
+          quantity.max =
+            Number.isInteger(product.stock) &&
+            product.stock > 0
+
+              ? Math.min(product.stock, 500)
+
+              : 500;
+
+        }
+
+        $("#product-modal").classList.remove("hidden");
+
+        document.body.style.overflow = "hidden";
+
+        $("#close-dialog").focus();
+
+      }
+
+      function closeProduct() {
+
+        activeProduct = null;
+
+        $("#product-modal").classList.add("hidden");
+
+        document.body.style.overflow = "";
+
+        const url = new URL(window.location.href);
+
+        if (url.searchParams.has("product")) {
+
+          url.searchParams.delete("product");
+
+          history.replaceState(
+            null,
+            "",
+            url.pathname + url.search + url.hash
+          );
+
+        }
+
+      }
+
+      $("#close-dialog")?.addEventListener(
+        "click",
+        closeProduct
+      );
+
+      $("#product-modal")?.addEventListener(
+        "click",
+        event => {
+
+          if (event.target.id === "product-modal") {
+            closeProduct();
+          }
+
+        }
+      );
+
+      document.addEventListener("keydown", event => {
+
+        if (
+          event.key === "Escape" &&
+          !$("#product-modal").classList.contains("hidden")
+        ) {
+          closeProduct();
+        }
+
+      });
+
+      /* SEND PRODUCT REQUEST */
+
+      $("#inquiry-form")?.addEventListener(
+        "submit",
+        async event => {
+
+          event.preventDefault();
+
+          if (!activeProduct) return;
+
+          const button = $("#inquiry-submit");
+          const feedback = $("#inquiry-feedback");
+
+          button.disabled = true;
+          button.textContent = "Sending request…";
+          feedback.textContent = "";
+
+          try {
+
+            const response = await fetch(
+              "api/product-inquiry.php",
+              {
+                method: "POST",
+                body: new FormData(event.target)
+              }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || !data.ok) {
+
+              throw new Error(
+                data.error || "Unable to send request."
+              );
+
+            }
+
+            event.target.reset();
+
+            $("#dialog-id").value = activeProduct.id;
+
+            feedback.style.color = "#4b6945";
+
+            feedback.textContent =
+              "Request received! Your reference is " +
+              data.orderId +
+              ". Lindsey will follow up.";
+
+          } catch (error) {
+
+            feedback.style.color = "#a4382e";
+            feedback.textContent = error.message;
+
+          } finally {
+
+            button.disabled = false;
+            button.textContent = "Send product request ↗";
+
+          }
+
+        }
+      );
+
+      loadProducts();
+
+    })();
+  </script>
+
+  <!-- CATEGORY SIDEBAR SCRIPT -->
+
+  <script>
+    (() => {
+      "use strict";
+
+      document.addEventListener("DOMContentLoaded", () => {
+
+        const filter = document.getElementById(
+          "category-filter"
+        );
+
+        const nav = document.getElementById(
+          "sh-category-nav"
+        );
+
+        const toggle = document.getElementById(
+          "sh-category-toggle"
+        );
+
+        if (!filter || !nav || !toggle) return;
+
+        function updateActive() {
+
+          for (const button of nav.querySelectorAll("button")) {
+
+            button.setAttribute(
+              "aria-pressed",
+              String(button.dataset.category === filter.value)
+            );
+
+          }
+
+        }
+
+        for (const option of filter.options) {
+
+          const button = document.createElement("button");
+
+          button.type = "button";
+          button.dataset.category = option.value;
+
+          button.textContent =
+            option.value === ""
+
+              ? "All Stickers"
+
+              : option.value === "X-Mas"
+
+                ? "Christmas"
+
+                : option.textContent;
+
+          button.addEventListener("click", () => {
+
+            filter.value = button.dataset.category;
+
+            const search = document.getElementById(
+              "product-search"
+            );
+
+            if (search) search.value = "";
+
+            filter.dispatchEvent(
+              new Event("change", { bubbles: true })
+            );
+
+            updateActive();
+
+            nav.classList.remove("is-open");
+
+            toggle.setAttribute(
+              "aria-expanded",
+              "false"
+            );
+
+            toggle.textContent = "Browse Categories ▾";
+
+          });
+
+          nav.append(button);
+
+        }
+
+        toggle.addEventListener("click", () => {
+
+          const opened =
+            nav.classList.toggle("is-open");
+
+          toggle.setAttribute(
+            "aria-expanded",
+            String(opened)
+          );
+
+          toggle.textContent = opened
+
+            ? "Browse Categories ▴"
+
+            : "Browse Categories ▾";
+
+        });
+
+        filter.addEventListener(
+          "change",
+          updateActive
+        );
+
+        updateActive();
+
+      });
+
+    })();
+  </script>
+
+  <!-- STICKER IMAGE ZOOM SCRIPT -->
+
+  <script>
+    (() => {
+
+      const overlay = document.getElementById(
+        "sticker-preview-overlay"
+      );
+
+      const image = document.getElementById(
+        "sticker-preview-image"
+      );
+
+      const closeButton = document.getElementById(
+        "sticker-preview-close"
+      );
+
+      let previousFocus = null;
+      let previousOverflow = "";
+
+      function openPreview(source) {
+
+        previousFocus = document.activeElement;
+
+        previousOverflow =
+          document.body.style.overflow;
+
+        image.src = source.currentSrc || source.src;
+
+        image.alt = source.alt || "Sticker image";
+
+        overlay.hidden = false;
+
+        document.body.style.overflow = "hidden";
+
+        closeButton.focus();
+
+      }
+
+      function closePreview() {
+
+        if (overlay.hidden) return;
+
+        overlay.hidden = true;
+
+        image.removeAttribute("src");
+
+        document.body.style.overflow =
+          previousOverflow;
+
+        if (previousFocus && previousFocus.isConnected) {
+          previousFocus.focus();
+        }
+
+      }
+
+      document.addEventListener(
+        "click",
+        event => {
+
+          const target = event.target;
+
+          if (!(target instanceof Element)) return;
+
+          const sticker = target.closest(
+            ".product-image img"
+          );
+
+          if (!sticker) return;
+
+          event.preventDefault();
+          event.stopPropagation();
+
+          openPreview(sticker);
+
+        },
+        true
+      );
+
+      closeButton.addEventListener(
+        "click",
+        closePreview
+      );
+
+      overlay.addEventListener("click", event => {
+
+        if (event.target === overlay) {
+          closePreview();
+        }
+
+      });
+
+      document.addEventListener("keydown", event => {
+
+        if (overlay.hidden) return;
+
+        if (event.key === "Escape") {
+
+          event.preventDefault();
+
+          closePreview();
+
+        }
+
+        if (event.key === "Tab") {
+
+          event.preventDefault();
+
+          closeButton.focus();
+
+        }
+
+      });
+
+    })();
+  </script>
+
+  <!-- SHOPPING CART SCRIPT -->
+
+  <script id="stickerhaven-cart-script">
+
+    (() => {
+
+      "use strict";
+
+      const STORAGE_KEY = "stickerhaven_cart_v1";
+
+      const $ = id => document.getElementById(id);
+
+      const drawer = $("cart-drawer");
+      const backdrop = $("cart-backdrop");
+      const count = $("cart-count");
+
+      const currency = cents =>
+
+        (cents / 100).toLocaleString("en-US", {
+
+          style: "currency",
+
+          currency: "USD"
+
+        });
+
+      let products = new Map();
+
+      let lastFocus = null;
+
+      let lastOverflow = "";
+
+      let cart = [];
+
+      /* RESTORE SAVED CART */
+
+      try {
+
+        const saved = JSON.parse(
+          localStorage.getItem(STORAGE_KEY) || "[]"
+        );
+
+        if (Array.isArray(saved)) {
+
+          cart = saved.filter(item =>
+
+            /^PR-[A-F0-9]{12}$/.test(item.id) &&
+
+            Number.isInteger(item.qty) &&
+
+            item.qty > 0 &&
+
+            item.qty <= 500
+
+          ).slice(0, 100);
+
+        }
+
+      } catch {
+
+        cart = [];
+
+      }
+
+      /* SAVE CART */
+
+      function save() {
+
+        try {
+
+          localStorage.setItem(
+
+            STORAGE_KEY,
+
+            JSON.stringify(cart)
+
+          );
+
+        } catch {}
+
+        updateCounter();
+
+        document.dispatchEvent(
+          new Event("stickerhaven:cart-changed")
+        );
+
+      }
+
+      function updateCounter() {
+
+        count.textContent = String(
+
+          cart.reduce(
+            (total, item) => total + item.qty,
+            0
+          )
+
+        );
+
+      }
+
+      function clamp(product, quantity) {
+
+        return Math.max(
+
+          1,
+
+          Math.min(
+
+            quantity,
+
+            product.stock === null
+
+              ? 500
+
+              : Number(product.stock)
+
+          )
+
+        );
+
+      }
+
+      function productValid(product) {
+
+        return product &&
+
+          product.stock !== 0 &&
+
+          Number.isSafeInteger(
+            Number(product.priceCents)
+          ) &&
+
+          Number(product.priceCents) > 0;
+
+      }
+
+      /* REFRESH LIVE CATALOG */
+
+      async function refreshCatalog() {
+
+        const response = await fetch(
+          "api/products.php",
+          { cache: "no-store" }
+        );
+
+        const data = await response.json();
+
+        if (
+          !response.ok ||
+          !data.ok ||
+          !Array.isArray(data.products)
+        ) {
+
+          throw new Error(
+            "Could not refresh products."
+          );
+
+        }
+
+        products = new Map(
+
+          data.products.map(product => [
+
+            product.id,
+
+            product
+
+          ])
+
+        );
+
+        cart = cart
+
+          .filter(item =>
+            productValid(products.get(item.id))
+          )
+
+          .map(item => ({
+
+            id: item.id,
+
+            qty: clamp(
+              products.get(item.id),
+              item.qty
+            )
+
+          }));
+
+        save();
+
+        render();
+
+      }
+
+      /* OPEN CART */
+
+      function open() {
+
+        lastFocus = document.activeElement;
+
+        lastOverflow =
+          document.body.style.overflow;
+
+        drawer.hidden = false;
+
+        backdrop.hidden = false;
+
+        document.body.style.overflow = "hidden";
+
+        $("cart-close").focus();
+
+        refreshCatalog().catch(error => {
+
+          $("cart-feedback").textContent =
+            error.message + " Please try again.";
+
+        });
+
+      }
+
+      /* CLOSE CART */
+
+      function close() {
+
+        drawer.hidden = true;
+
+        backdrop.hidden = true;
+
+        document.body.style.overflow =
+          lastOverflow;
+
+        if (lastFocus && lastFocus.isConnected) {
+
+          lastFocus.focus();
+
+        }
+
+      }
+
+      /* ADD PRODUCT */
+
+      function add(product) {
+
+        if (!productValid(product)) return;
+
+        const item = cart.find(row =>
+          row.id === product.id
+        );
+
+        if (item) {
+
+          if (
+            product.stock !== null &&
+            item.qty >= product.stock
+          ) {
+
+            open();
+
+            return;
+
+          }
+
+          item.qty = clamp(
+            product,
+            item.qty + 1
+          );
+
+        } else {
+
+          cart.push({
+
+            id: product.id,
+
+            qty: 1
+
+          });
+
+        }
+
+        products.set(
+          product.id,
+          product
+        );
+
+        save();
+
+        render();
+
+        open();
+
+      }
+
+      /* CHANGE QUANTITY */
+
+      function change(id, delta) {
+
+        const product = products.get(id);
+
+        const item = cart.find(row =>
+          row.id === id
+        );
+
+        if (!product || !item) return;
+
+        if (item.qty + delta <= 0) {
+
+          cart = cart.filter(row =>
+            row.id !== id
+          );
+
+        } else {
+
+          item.qty = clamp(
+            product,
+            item.qty + delta
+          );
+
+        }
+
+        save();
+
+        render();
+
+      }
+
+      /* REMOVE PRODUCT */
+
+      function remove(id) {
+
+        cart = cart.filter(item =>
+          item.id !== id
+        );
+
+        save();
+
+        render();
+
+      }
+
+      /* RENDER SHOPPING CART */
+
+      function render() {
+
+        const target = $("cart-lines");
+
+        target.replaceChildren();
+
+        if (!cart.length) {
+
+          const empty = document.createElement("p");
+
+          empty.className = "cart-empty";
+
+          empty.textContent =
+
+            "Your cart is empty. Browse Lindsey's shop " +
+
+            "and add a few favorites!";
+
+          target.append(empty);
+
+        }
+
+        let subtotal = 0;
+
+        for (const item of cart) {
+
+          const product = products.get(item.id);
+
+          if (!productValid(product)) continue;
+
+          subtotal +=
+            product.priceCents * item.qty;
+
+          const line =
+            document.createElement("section");
+
+          line.className = "cart-line";
+
+          const image =
+            document.createElement("img");
+
+          image.src = product.imageUrl;
+
+          image.alt =
+            product.title + " sticker";
+
+          image.loading = "lazy";
+
+          const details =
+            document.createElement("div");
+
+          const title =
+            document.createElement("h3");
+
+          title.textContent = product.title;
+
+          const price =
+            document.createElement("p");
+
+          price.className = "cart-line-price";
+
+          price.textContent =
+
+            currency(product.priceCents) + " each";
+
+          const controls =
+            document.createElement("div");
+
+          controls.className = "cart-line-controls";
+
+          /* MINUS BUTTON */
+
+          const minus =
+            document.createElement("button");
+
+          minus.type = "button";
+
+          minus.textContent = "-";
+
+          minus.setAttribute(
+
+            "aria-label",
+
+            "Remove one " + product.title
+
+          );
+
+          minus.onclick = () =>
+            change(product.id, -1);
+
+          /* QUANTITY */
+
+          const quantity =
+            document.createElement("strong");
+
+          quantity.textContent = item.qty;
+
+          /* PLUS BUTTON */
+
+          const plus =
+            document.createElement("button");
+
+          plus.type = "button";
+
+          plus.textContent = "+";
+
+          plus.disabled =
+
+            product.stock !== null &&
+
+            item.qty >= product.stock;
+
+          plus.setAttribute(
+
+            "aria-label",
+
+            "Add one " + product.title
+
+          );
+
+          plus.onclick = () =>
+            change(product.id, 1);
+
+          /* REMOVE BUTTON */
+
+          const removeButton =
+            document.createElement("button");
+
+          removeButton.type = "button";
+
+          removeButton.className = "cart-remove";
+
+          removeButton.textContent = "Remove";
+
+          removeButton.onclick = () =>
+            remove(product.id);
+
+          controls.append(
+
+            minus,
+
+            quantity,
+
+            plus,
+
+            removeButton
+
+          );
+
+          details.append(
+
+            title,
+
+            price,
+
+            controls
+
+          );
+
+          line.append(image, details);
+
+          target.append(line);
+
+        }
+
+        $("cart-subtotal").textContent =
+          currency(subtotal);
+
+      }
+
+      /* CART EVENTS */
+
+      $("cart-open").addEventListener(
+        "click",
+        open
+      );
+
+      $("cart-close").addEventListener(
+        "click",
+        close
+      );
+
+      backdrop.addEventListener(
+        "click",
+        close
+      );
+
+      document.addEventListener("keydown", event => {
+
+        if (drawer.hidden) return;
+
+        if (event.key === "Escape") {
+
+          event.preventDefault();
+
+          close();
+
+        }
+
+        if (event.key === "Tab") {
+
+          const focusable = [
+
+            ...drawer.querySelectorAll(
+
+              "button:not(:disabled), " +
+
+              "a[href], " +
+
+              "input:not(:disabled), " +
+
+              "select:not(:disabled), " +
+
+              "textarea:not(:disabled)"
+
+            )
+
+          ].filter(el =>
+            el.getClientRects().length > 0
+          );
+
+          if (!focusable.length) return;
+
+          const first = focusable[0];
+
+          const last =
+            focusable[focusable.length - 1];
+
+          if (
+            event.shiftKey &&
+            document.activeElement === first
+          ) {
+
+            event.preventDefault();
+
+            last.focus();
+
+          } else if (
+            !event.shiftKey &&
+            document.activeElement === last
+          ) {
+
+            event.preventDefault();
+
+            first.focus();
+
+          }
+
+        }
+
+      });
+
+      /* PUBLIC CART INTERFACE */
+
+      window.StickerHavenCart = { add };
+
+      updateCounter();
+
+      render();
+
+    })();
+
+  </script>
+
+<!-- ======================================
+     STICKERHAVEN LIVE PRODUCTION CHECKOUT
+     Wisconsin Shipping + Local Pickup
+     Square + USPS + Sales Tax
+     ====================================== -->
+
+<script
+  id="stickerhaven-checkout-script"
+  src="/square-checkout.js?v=20261210-195">
+</script>
+
+</body>
+</html>

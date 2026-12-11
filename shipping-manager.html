@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- ==================================================
+     STICKERHAVEN SHIPPING MANAGER V2
+
+     SOURCE MAP
+     01. Document metadata
+     02. Styles and responsive layout
+     03. General shipping preferences
+     04. Standard envelope configuration
+     05. Tracked mailer configuration
+     06. Administrator pricing preview
+     07. JavaScript and authenticated API integration
+     ================================================== -->
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <meta name="referrer" content="no-referrer">
+
+    <title>Shipping Manager | StickerHaven Studio</title>
+
+    <style>
+
+        /* ==========================================
+           01. STICKERHAVEN DESIGN SYSTEM
+           ========================================== */
+
+        :root {
+            --cream: #f3eee7;
+            --paper: #fffdfa;
+            --sage: #e7ebdd;
+            --clay: #95523c;
+            --ink: #49372d;
+            --border: #e6d9ce;
+            --muted: #75675f;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--cream);
+            color: var(--ink);
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background: var(--sage);
+            padding: 25px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        h1, h2, h3 {
+            font-family: Georgia, serif;
+        }
+
+        header h1 {
+            margin: 0;
+            color: var(--clay);
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 30px 20px;
+        }
+
+        .kicker {
+            color: var(--clay);
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .card {
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: var(--clay);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .summary-card {
+            background: var(--paper);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .summary-card strong {
+            display: block;
+            margin-top: 12px;
+            font-family: Georgia, serif;
+            color: var(--clay);
+            font-size: 24px;
+        }
+
+        label {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            border: 1px solid var(--border);
+            background: white;
+            color: var(--ink);
+            border-radius: 7px;
+            padding: 13px;
+            font-size: 15px;
+        }
+
+        .toggle {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        input[type="checkbox"] {
+            width: 19px;
+            height: 19px;
+            flex-shrink: 0;
+            accent-color: var(--clay);
+        }
+
+        .notice {
+            background: var(--sage);
+            padding: 18px;
+            border-radius: 8px;
+            margin: 15px 0;
+            line-height: 1.6;
+        }
+
+        .warning {
+            background: #f8e8d3;
+            border: 1px solid #e5ceb0;
+        }
+
+        .price-control {
+            background: var(--cream);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px;
+            margin: 20px 0;
+        }
+
+        button, .button {
+            display: inline-block;
+            background: var(--clay);
+            color: white;
+            border: 0;
+            border-radius: 8px;
+            padding: 14px 22px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible {
+            outline: 3px solid #bf947e;
+            outline-offset: 3px;
+        }
+
+        small {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        .error {
+            color: #a12c32;
+        }
+
+        .success {
+            color: #526149;
+        }
+
+        .preview-option {
+            border: 1px solid var(--border);
+            background: var(--paper);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 14px 0;
+        }
+
+        .preview-option h3 {
+            margin-top: 0;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 8px 0;
+        }
+
+        .preview-total {
+            border-top: 1px solid var(--border);
+            font-weight: bold;
+            margin-top: 8px;
+            padding-top: 12px;
+            color: var(--clay);
+        }
+
+        .save-bar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        footer {
+            padding: 25px;
+            text-align: center;
+            font-family: Georgia, serif;
+            color: var(--clay);
+        }
+
+        @media (max-width: 600px) {
+
+            main {
+                padding: 20px 12px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- ==================================================
+     PAGE HEADER
+     ================================================== -->
+
+<header>
+
+    <div>
+
+        <h1>✿ StickerHaven Studio</h1>
+
+        <small>
+            Made with heart. Shipped with care.
+        </small>
+
+    </div>
+
+    <a href="/admin.html" class="button">
+        ← Back to Studio
+    </a>
+
+</header>
+
+<main>
+
+    <div class="kicker">
+        STICKERHAVEN · SHIPPING &amp; DELIVERY
+    </div>
+
+    <h1>Shipping Manager</h1>
+
+    <p>
+        Choose how your little creations make their way
+        to your customers.
+    </p>
+
+    <div id="feedback"
+         class="notice"
+         role="status">
+
+        Loading shipping settings…
+
+    </div>
+
+    <form id="shipping-form" hidden>
+
+        <!-- ==========================================
+             CURRENT SAVED SHIPPING STATUS
+             ========================================== -->
+
+        <div class="summary-grid">
+
+            <article class="summary-card">
+
+                <small>Standard shipping</small>
+
+                <strong id="standard-summary">—</strong>
+
+            </article>
+
+            <article class="summary-card">
+
+                <small>Tracked shipping</small>
+
+                <strong id="tracked-summary">—</strong>
+
+            </article>
+
+            <article class="summary-card">
+
+                <small>Local pickup</small>
+
+                <strong id="pickup-summary">—</strong>
+
+            </article>
+
+        </div>
+
+        <!-- ==========================================
+             GENERAL SETTINGS
+             ========================================== -->
+
+        <section class="card">
+
+            <h2>⚙ General settings</h2>
+
+            <label class="toggle">
+
+                <input type="checkbox" id="enabled">
+
+                Enable configured shipping profiles
+
+            </label>
+
+            <label class="toggle">
+
+                <input type="checkbox" id="pickup">
+
+                Request free local pickup
+
+            </label>
+
+            <div class="notice warning">
+
+                Shipping requires verified packaging
+                measurements before it can be enabled.
+
+                Local pickup also requires a verified
+                pickup location and checkout configuration.
+
+                Saving these preferences does not activate
+                public Square payments.
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+             STANDARD ENVELOPE SHIPPING
+             ========================================== -->
+
+        <section class="card">
+
+            <h2>✉ Standard envelope</h2>
+
+            <p>
+                Affordable stamped-letter delivery for
+                eligible small sticker orders.
+                No package tracking.
+            </p>
+
+            <label class="toggle">
+
+                <input type="checkbox"
+                       id="envelope-enabled">
+
+                Enable standard envelope shipping
+
+            </label>
+
+            <div class="price-control">
+
+                <h3>Customer pricing</h3>
+
+                <label class="toggle">
+
+                    <input type="checkbox"
+                           id="free-envelope">
+
+                    Always offer free standard shipping
+
+                </label>
+
+                <div class="grid">
+
+                    <label>
+
+                        Actual stamp postage ($)
+
+                        <input type="number"
+                               id="stamp-price"
+                               min="0.01"
+                               max="10"
+                               step="0.01"
+                               required>
+
+                        <small>
+                            Enter the actual postage cost,
+                            even when customers receive
+                            free shipping.
+                        </small>
+
+                    </label>
+
+                    <label>
+
+                        Envelope handling fee ($)
+
+                        <input type="number"
+                               id="envelope-handling"
+                               min="0"
+                               max="100"
+                               step="0.01"
+                               required>
+
+                    </label>
+
+                </div>
+
+                <small>
+                    Free shipping waives both postage
+                    and handling charges for the customer.
+                </small>
+
+            </div>
+
+            <h3>Packaging measurements</h3>
+
+            <div class="grid">
+
+                <label>
+
+                    Maximum stickers per envelope
+
+                    <input type="number"
+                           id="envelope-max"
+                           min="0"
+                           max="500"
+                           step="1"
+                           required>
+
+                </label>
+
+                <label>
+
+                    Fully packed weight (oz)
+
+                    <input type="number"
+                           id="envelope-weight"
+                           min="0"
+                           max="1"
+                           step="0.001"
+                           required>
+
+                    <small>
+                        Include the largest permitted
+                        sticker order and all packaging.
+                    </small>
+
+                </label>
+
+                <label>
+
+                    Envelope length (inches)
+
+                    <input type="number"
+                           id="envelope-length"
+                           min="0"
+                           max="11.5"
+                           step="0.001"
+                           required>
+
+                </label>
+
+                <label>
+
+                    Envelope height (inches)
+
+                    <input type="number"
+                           id="envelope-height"
+                           min="0"
+                           max="6.125"
+                           step="0.001"
+                           required>
+
+                </label>
+
+                <label>
+
+                    Packed thickness (inches)
+
+                    <input type="number"
+                           id="envelope-thickness"
+                           min="0"
+                           max="0.25"
+                           step="0.001"
+                           required>
+
+                </label>
+
+            </div>
+
+            <label class="toggle">
+
+                <input type="checkbox"
+                       id="envelope-confirmed">
+
+                I have verified that all eligible
+                sticker combinations fit this envelope
+                and qualify for regular stamped postage.
+
+            </label>
+
+        </section>
+
+        <!-- ==========================================
+             TRACKED SHIPPING
+             ========================================== -->
+
+        <section class="card">
+
+            <h2>📦 Tracked bubble mailer</h2>
+
+            <p>
+                USPS Ground Advantage delivery with
+                package tracking and destination-based
+                postage calculations.
+            </p>
+
+            <label class="toggle">
+
+                <input type="checkbox"
+                       id="bubble-enabled">
+
+                Enable tracked bubble mailer shipping
+
+            </label>
+
+            <div class="price-control">
+
+                <h3>Customer pricing</h3>
+
+                <label class="toggle">
+
+                    <input type="checkbox"
+                           id="free-tracked">
+
+                    Always offer free tracked shipping
+
+                </label>
+
+                <div class="grid">
+
+                    <label>
+
+                        Free tracked shipping threshold ($)
+
+                        <input type="number"
+                               id="tracked-threshold"
+                               min="0"
+                               max="1000"
+                               step="0.01"
+                               required>
+
+                        <small>
+                            Example: 35 means eligible
+                            tracked shipping becomes free
+                            on orders of $35 or more.
+                            Zero disables this promotion.
+                        </small>
+
+                    </label>
+
+                    <label>
+
+                        Tracked shipping handling fee ($)
+
+                        <input type="number"
+                               id="tracked-handling"
+                               min="0"
+                               max="100"
+                               step="0.01"
+                               required>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+            <h3>Packaging measurements</h3>
+
+            <div class="grid">
+
+                <label>
+
+                    Empty mailer and packing weight (oz)
+
+                    <input type="number"
+                           id="bubble-weight"
+                           min="0"
+                           max="32"
+                           step="0.001"
+                           required>
+
+                </label>
+
+                <label>
+
+                    Conservative weight per sticker (oz)
+
+                    <input type="number"
+                           id="sticker-weight"
+                           min="0"
+                           max="16"
+                           step="0.001"
+                           required>
+
+                    <small>
+                        Use a conservative estimate based
+                        on the heaviest eligible stickers.
+                    </small>
+
+                </label>
+
+                <label>
+
+                    Packed length (inches)
+
+                    <input type="number"
+                           id="bubble-length"
+                           min="0"
+                           max="36"
+                           step="0.001"
+                           required>
+
+                </label>
+
+                <label>
+
+                    Packed width (inches)
+
+                    <input type="number"
+                           id="bubble-width"
+                           min="0"
+                           max="36"
+                           step="0.001"
+                           required>
+
+                </label>
+
+                <label>
+
+                    Packed thickness (inches)
+
+                    <input type="number"
+                           id="bubble-height"
+                           min="0"
+                           max="18"
+                           step="0.001"
+                           required>
+
+                </label>
+
+                <label>
+
+                    Maximum stickers per mailer
+
+                    <input type="number"
+                           id="bubble-max"
+                           min="0"
+                           max="500"
+                           step="1"
+                           required>
+
+                </label>
+
+            </div>
+
+            <label class="toggle">
+
+                <input type="checkbox"
+                       id="bubble-confirmed">
+
+                I have verified the packed dimensions,
+                weight, capacity and eligibility of
+                this USPS package.
+
+            </label>
+
+            <div class="notice">
+
+                Actual tracked postage is calculated
+                through USPS during checkout.
+                If a verified rate cannot be obtained,
+                the system will not invent a price.
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+             SAVE PRODUCTION PREFERENCES
+             ========================================== -->
+
+        <div class="save-bar">
+
+            <button type="submit" id="save">
+
+                Save Shipping Settings ♡
+
+            </button>
+
+            <p id="save-feedback"
+               role="status"></p>
+
+        </div>
+
+    </form>
+
+    <!-- ==============================================
+         ISOLATED ADMINISTRATOR TESTING
+         ============================================== -->
+
+    <section id="preview-panel"
+             class="card"
+             hidden>
+
+        <div class="kicker">
+            STUDIO · ADMINISTRATOR TESTING
+        </div>
+
+        <h2>Shipping Price Preview</h2>
+
+        <p>
+            Test shipping preferences before activating
+            actual packaging profiles.
+        </p>
+
+        <div class="notice warning">
+
+            Demonstration only.
+
+            This preview assumes envelopes hold up to
+            five stickers and mailers hold up to
+            twenty-five stickers.
+
+            Tracked postage uses an illustrative
+            $9.70 price, not a live USPS quote.
+
+            No orders, payments, tax records or shipping
+            settings will be created or changed.
+
+        </div>
+
+        <form id="preview-form">
+
+            <div class="grid">
+
+                <label>
+
+                    Example sticker quantity
+
+                    <input type="number"
+                           id="preview-quantity"
+                           min="1"
+                           max="500"
+                           step="1"
+                           value="1"
+                           required>
+
+                </label>
+
+                <label>
+
+                    Example merchandise subtotal ($)
+
+                    <input type="number"
+                           id="preview-subtotal"
+                           min="0.01"
+                           max="5000"
+                           step="0.01"
+                           value="4.99"
+                           required>
+
+                </label>
+
+            </div>
+
+            <p>
+
+                <button type="submit"
+                        id="preview-button">
+
+                    Calculate Example Shipping
+
+                </button>
+
+            </p>
+
+        </form>
+
+        <p id="preview-feedback"
+           role="status"></p>
+
+        <div id="preview-results"></div>
+
+    </section>
+
+</main>
+
+<footer>
+
+    Made with heart. ♡
+
+</footer>
+
+<script>
+
+// ======================================================
+// STICKERHAVEN SHIPPING MANAGER JAVASCRIPT
+// ======================================================
+// The interface uses asynchronous fetch requests to
+// communicate with PHP endpoints without reloading.
+// ======================================================
+
+'use strict';
+
+const $ = id => document.getElementById(id);
+
+let csrf = '';
+
+// ======================================================
+// 01. FORMATTING AND INPUT HELPERS
+// ======================================================
+
+const number = id => Number($(id).value);
+
+const checked = id => $(id).checked;
+
+const cents = id => Math.round(number(id) * 100);
+
+function money(value) {
+
+    return new Intl.NumberFormat('en-US', {
+
+        style: 'currency',
+
+        currency: 'USD'
+
+    }).format(Number(value) / 100);
+}
+
+function element(tag, text, className = '') {
+
+    const node = document.createElement(tag);
+
+    node.textContent = text;
+
+    if (className) {
+        node.className = className;
+    }
+
+    return node;
+}
+
+// ======================================================
+// 02. AUTHENTICATED API REQUESTS
+// ======================================================
+
+async function request(url, options = {}) {
+
+    const response = await fetch(url, {
+
+        ...options,
+
+        credentials: 'same-origin',
+
+        cache: 'no-store'
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.ok) {
+
+        throw new Error(
+            result.error || 'Request failed.'
+        );
+    }
+
+    return result;
+}
+
+// ======================================================
+// 03. UPDATE SAVED CONFIGURATION SUMMARY
+// ======================================================
+
+function updateSummary(settings) {
+
+    const active = settings.enabled === true;
+
+    const envelope =
+        settings.envelope?.enabled === true &&
+        settings.envelope?.confirmed === true;
+
+    const bubble =
+        settings.bubbleMailer?.enabled === true &&
+        settings.bubbleMailer?.confirmed === true;
+
+    $('standard-summary').textContent =
+
+        !active || !envelope
+
+            ? 'Disabled'
+
+            : settings.freeEnvelopeShipping
+
+                ? 'FREE'
+
+                : 'Postage + fees';
+
+    $('tracked-summary').textContent =
+
+        !active || !bubble
+
+            ? 'Disabled'
+
+            : settings.freeTrackedShipping
+
+                ? 'FREE'
+
+                : 'Live USPS rates';
+
+    $('pickup-summary').textContent =
+
+        settings.pickupEnabled
+
+            ? 'Requested · FREE'
+
+            : 'Disabled';
+}
+
+// ======================================================
+// 04. POPULATE FORM FROM SERVER SETTINGS
+// ======================================================
+
+function fill(settings) {
+
+    const e = settings.envelope || {};
+
+    const b = settings.bubbleMailer || {};
+
+    $('enabled').checked =
+        settings.enabled === true;
+
+    $('pickup').checked =
+        settings.pickupEnabled === true;
+
+    $('free-envelope').checked =
+        settings.freeEnvelopeShipping !== false;
+
+    $('free-tracked').checked =
+        settings.freeTrackedShipping === true;
+
+    $('tracked-threshold').value =
+        (settings.freeTrackedThresholdCents || 0) / 100;
+
+    $('envelope-handling').value =
+        (settings.envelopeHandlingFeeCents || 0) / 100;
+
+    $('tracked-handling').value =
+        (settings.trackedHandlingFeeCents || 0) / 100;
+
+    $('envelope-enabled').checked =
+        e.enabled === true;
+
+    $('envelope-confirmed').checked =
+        e.confirmed === true;
+
+    $('stamp-price').value =
+        (e.postageCents ?? 82) / 100;
+
+    $('envelope-max').value =
+        e.maxStickers ?? 0;
+
+    $('envelope-weight').value =
+        e.packedWeightOz ?? 0;
+
+    $('envelope-length').value =
+        e.lengthIn ?? 0;
+
+    $('envelope-height').value =
+        e.heightIn ?? 0;
+
+    $('envelope-thickness').value =
+        e.thicknessIn ?? 0;
+
+    $('bubble-enabled').checked =
+        b.enabled === true;
+
+    $('bubble-confirmed').checked =
+        b.confirmed === true;
+
+    $('bubble-weight').value =
+        b.emptyWeightOz ?? 0;
+
+    $('sticker-weight').value =
+        b.stickerWeightOz ?? 0;
+
+    $('bubble-length').value =
+        b.lengthIn ?? 0;
+
+    $('bubble-width').value =
+        b.widthIn ?? 0;
+
+    $('bubble-height').value =
+        b.heightIn ?? 0;
+
+    $('bubble-max').value =
+        b.maxStickers ?? 0;
+
+    updateSummary(settings);
+}
+
+// ======================================================
+// 05. BUILD CONFIGURATION OBJECT
+// ======================================================
+// Convert form fields into the JSON structure expected
+// by the shipping manager PHP endpoint.
+
+function collectSettings() {
+
+    return {
+
+        enabled:
+            checked('enabled'),
+
+        pickupEnabled:
+            checked('pickup'),
+
+        freeEnvelopeShipping:
+            checked('free-envelope'),
+
+        freeTrackedShipping:
+            checked('free-tracked'),
+
+        freeTrackedThresholdCents:
+            cents('tracked-threshold'),
+
+        envelopeHandlingFeeCents:
+            cents('envelope-handling'),
+
+        trackedHandlingFeeCents:
+            cents('tracked-handling'),
+
+        envelope: {
+
+            enabled:
+                checked('envelope-enabled'),
+
+            confirmed:
+                checked('envelope-confirmed'),
+
+            postageCents:
+                cents('stamp-price'),
+
+            maxStickers:
+                number('envelope-max'),
+
+            packedWeightOz:
+                number('envelope-weight'),
+
+            lengthIn:
+                number('envelope-length'),
+
+            heightIn:
+                number('envelope-height'),
+
+            thicknessIn:
+                number('envelope-thickness')
+        },
+
+        bubbleMailer: {
+
+            enabled:
+                checked('bubble-enabled'),
+
+            confirmed:
+                checked('bubble-confirmed'),
+
+            emptyWeightOz:
+                number('bubble-weight'),
+
+            stickerWeightOz:
+                number('sticker-weight'),
+
+            lengthIn:
+                number('bubble-length'),
+
+            widthIn:
+                number('bubble-width'),
+
+            heightIn:
+                number('bubble-height'),
+
+            maxStickers:
+                number('bubble-max')
+        }
+    };
+}
+
+// ======================================================
+// 06. INVALIDATE PACKAGING CONFIRMATION
+// ======================================================
+// Changing a measurement requires the administrator
+// to confirm the new packaging configuration again.
+
+[
+    'envelope-max',
+    'envelope-weight',
+    'envelope-length',
+    'envelope-height',
+    'envelope-thickness'
+].forEach(id => {
+
+    $(id).addEventListener('input', () => {
+
+        $('envelope-confirmed').checked = false;
+    });
+});
+
+[
+    'bubble-weight',
+    'sticker-weight',
+    'bubble-length',
+    'bubble-width',
+    'bubble-height',
+    'bubble-max'
+].forEach(id => {
+
+    $(id).addEventListener('input', () => {
+
+        $('bubble-confirmed').checked = false;
+    });
+});
+
+// ======================================================
+// 07. SAVE SHIPPING PREFERENCES
+// ======================================================
+
+$('shipping-form').addEventListener(
+    'submit',
+    async event => {
+
+        event.preventDefault();
+
+        $('save').disabled = true;
+
+        $('save-feedback').textContent =
+            'Saving shipping settings…';
+
+        $('save-feedback').className = '';
+
+        try {
+
+            const settings = collectSettings();
+
+            const result = await request(
+
+                '/api/shipping-manager.php',
+
+                {
+
+                    method: 'POST',
+
+                    body: new URLSearchParams({
+
+                        csrf,
+
+                        action: 'save',
+
+                        settings:
+                            JSON.stringify(settings)
+                    })
+                }
+            );
+
+            fill(result.settings);
+
+            $('save-feedback').textContent =
+                result.message;
+
+            $('save-feedback').className =
+                'success';
+
+        } catch (error) {
+
+            $('save-feedback').textContent =
+                error.message;
+
+            $('save-feedback').className =
+                'error';
+
+        } finally {
+
+            $('save').disabled = false;
+        }
+    }
+);
+
+// ======================================================
+// 08. RENDER DEMONSTRATION SHIPPING PRICES
+// ======================================================
+
+function priceRow(label, value, total = false) {
+
+    const row = element(
+        'div',
+        '',
+        total
+            ? 'price-row preview-total'
+            : 'price-row'
+    );
+
+    row.append(
+
+        element('span', label),
+
+        element('strong', value)
+    );
+
+    return row;
+}
+
+function renderPreview(result) {
+
+    const container = $('preview-results');
+
+    container.replaceChildren();
+
+    if (result.testOnly !== true) {
+
+        throw new Error(
+            'Unexpected preview response.'
+        );
+    }
+
+    if (!result.options.length) {
+
+        container.append(
+
+            element(
+                'p',
+                'No eligible demonstration shipping options.'
+            )
+        );
+
+        return;
+    }
+
+    for (const option of result.options) {
+
+        const card = element(
+            'article',
+            '',
+            'preview-option'
+        );
+
+        card.append(
+
+            element('h3', option.name),
+
+            element(
+                'small',
+                'DEMONSTRATION — NOT A LIVE QUOTE'
+            ),
+
+            priceRow(
+                'Merchandise',
+                money(result.subtotalCents)
+            ),
+
+            priceRow(
+                'Example postage',
+                money(option.postageCents)
+            ),
+
+            priceRow(
+                'Handling fee',
+                money(option.handlingCents)
+            ),
+
+            priceRow(
+                'Shipping discount',
+                '-' + money(option.discountCents)
+            ),
+
+            priceRow(
+                'Customer shipping charge',
+                option.shippingCents === 0
+                    ? 'FREE'
+                    : money(option.shippingCents)
+            ),
+
+            priceRow(
+                'Order subtotal before tax',
+                money(option.subtotalBeforeTaxCents),
+                true
+            )
+        );
+
+        container.append(card);
+    }
+}
+
+// ======================================================
+// 09. RUN ADMINISTRATOR PRICING PREVIEW
+// ======================================================
+
+$('preview-form').addEventListener(
+    'submit',
+    async event => {
+
+        event.preventDefault();
+
+        if (!$('shipping-form').reportValidity()) {
+            return;
+        }
+
+        $('preview-button').disabled = true;
+
+        $('preview-feedback').textContent =
+            'Calculating demonstration prices…';
+
+        $('preview-feedback').className = '';
+
+        $('preview-results').replaceChildren();
+
+        try {
+
+            const result = await request(
+
+                '/api/shipping-manager.php',
+
+                {
+
+                    method: 'POST',
+
+                    body: new URLSearchParams({
+
+                        csrf,
+
+                        action: 'preview',
+
+                        quantity:
+                            String(number('preview-quantity')),
+
+                        subtotalCents:
+                            String(cents('preview-subtotal')),
+
+                        settings:
+                            JSON.stringify(collectSettings())
+                    })
+                }
+            );
+
+            renderPreview(result);
+
+            $('preview-feedback').textContent =
+                result.message;
+
+            $('preview-feedback').className =
+                'success';
+
+        } catch (error) {
+
+            $('preview-feedback').textContent =
+                error.message;
+
+            $('preview-feedback').className =
+                'error';
+
+        } finally {
+
+            $('preview-button').disabled = false;
+        }
+    }
+);
+
+// Clear outdated preview results when preferences change.
+
+$('shipping-form').addEventListener('input', () => {
+
+    $('preview-results').replaceChildren();
+
+    $('preview-feedback').textContent = '';
+});
+
+// ======================================================
+// 10. INITIALIZE AUTHENTICATED STUDIO PAGE
+// ======================================================
+
+(async () => {
+
+    try {
+
+        const session = await request(
+            '/api/admin.php?action=session'
+        );
+
+        if (
+            typeof session.csrf !== 'string' ||
+            !session.csrf
+        ) {
+
+            throw new Error(
+                'Please sign in to Studio.'
+            );
+        }
+
+        csrf = session.csrf;
+
+        const result = await request(
+            '/api/shipping-manager.php'
+        );
+
+        fill(result.settings);
+
+        $('shipping-form').hidden = false;
+
+        $('preview-panel').hidden = false;
+
+        $('feedback').textContent =
+            'Shipping settings loaded successfully.';
+
+    } catch (error) {
+
+        $('feedback').textContent =
+            error.message;
+
+        $('feedback').classList.add('error');
+    }
+
+})();
+
+</script>
+
+</body>
+</html>
